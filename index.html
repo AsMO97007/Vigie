@@ -6,7 +6,7 @@
 <title>Vigie Contrôle Interne</title>
 <meta name="description" content="Pilotage du contrôle interne : risques, contrôles, tests, plans d'action, conformité, équipe, formations et veille.">
 <meta name="theme-color" content="#003865">
-<script>window.VIGIE_VERSION = "6.9 du 26 novembre 2026";</script>
+<script>window.VIGIE_VERSION = "7.0 du 3 décembre 2026";</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -1731,6 +1731,61 @@ tr.grouprow .sub{color:var(--muted) !important; opacity:1}
 .jr-filt select{background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:7px 10px}
 .jr-day{font-size:.74rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin:16px 0 2px; font-family:var(--f-body)}
 @media (max-width:640px){ .jr-it{grid-template-columns:auto minmax(0,1fr)} .jr-who{grid-column:2} }
+
+/* ---- processus de contrôle ---- */
+.cp{margin:-6px 0 20px; background:var(--surface); border:1px solid var(--line); border-radius:var(--r); padding:14px 16px; box-shadow:var(--sh-1)}
+.cp-h{display:flex; justify-content:space-between; align-items:center; gap:10px}
+.cp-h b{font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+.cp-exp{margin:8px 0 2px; font-size:.9rem; color:var(--ink-2); max-width:110ch; line-height:1.55}
+.cp-steps{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; margin-top:12px; counter-reset:cp}
+.cp-st{position:relative; display:flex; gap:10px; align-items:flex-start; text-align:left; border:1px solid var(--line); background:var(--surface-2); border-radius:12px; padding:10px 12px; cursor:pointer; color:var(--ink)}
+.cp-st:not(:last-child)::after{content:""; position:absolute; right:-7px; top:50%; width:6px; height:6px; border-top:2px solid var(--line-2); border-right:2px solid var(--line-2); transform:translateY(-50%) rotate(45deg); z-index:1}
+.cp-st:hover{border-color:var(--accent)}
+.cp-st.on{border-color:var(--accent); background:var(--accent-soft)}
+.cp-n{flex:none; width:22px; height:22px; border-radius:50%; background:var(--accent); color:#fff; font-size:.75rem; font-weight:700; display:grid; place-items:center; margin-top:2px}
+.cp-st.warn .cp-n{background:var(--warn)} .cp-st.crit .cp-n{background:var(--crit)} .cp-st.ok .cp-n{background:var(--ok)}
+.cp-t b{display:block; font-family:var(--f-display); font-size:1.25rem; line-height:1.1; color:var(--heading,var(--ink)); font-variant-numeric:tabular-nums}
+.cp-t small{display:block; font-size:.78rem; color:var(--muted)}
+.cp-t em{display:block; font-style:normal; font-size:.74rem; font-weight:700; margin-top:2px; color:var(--warn)}
+.cp-st.crit .cp-t em{color:var(--crit)}
+.cp-cta{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+.cp-help{grid-column:1 / -1; background:var(--accent-soft); border-radius:12px; padding:12px 14px; font-size:.9rem; line-height:1.5}
+.cp-help em{font-style:normal; font-weight:700}
+.cp-two{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+.cp-two b{display:block; color:var(--heading,var(--ink))}
+.cp-two span{font-size:.86rem}
+.cp-mod{display:flex; flex-direction:column; gap:4px; margin-top:10px}
+.cp-mod label{font-size:.8rem; font-weight:700}
+.cp-mod select{background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:8px 10px}
+.cp-auto{font-size:.68rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--ok); background:var(--ok-soft); border-radius:5px; padding:1px 6px; margin-left:4px}
+.cp-code{font-family:var(--f-mono); background:var(--surface-2) !important; color:var(--heading,var(--ink))}
+/* grille d'évaluation */
+.gr{grid-column:1 / -1}
+.gr-src{font-size:.78rem; color:var(--muted); margin-bottom:6px}
+.gr-rows{display:flex; flex-direction:column; border:1px solid var(--line); border-radius:12px; overflow:hidden}
+.gr-row{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:6px 12px; align-items:center; padding:10px 12px; border-top:1px solid var(--line); background:var(--surface)}
+.gr-row:first-child{border-top:0}
+.gr-row.c{background:color-mix(in srgb, var(--ok-soft) 55%, var(--surface))} .gr-row.nc{background:color-mix(in srgb, var(--crit-soft) 55%, var(--surface))} .gr-row.na{opacity:.7}
+.gr-p{font-size:.9rem; line-height:1.4}
+.gr-b{display:inline-flex; border:1px solid var(--line-2); border-radius:9px; overflow:hidden; background:var(--surface)}
+.gr-b button{display:inline-flex; align-items:center; gap:4px; border:0; border-right:1px solid var(--line); background:none; padding:6px 10px; font-size:.78rem; font-weight:650; color:var(--muted); cursor:pointer; white-space:nowrap}
+.gr-b button:last-child{border-right:0}
+.gr-b button.gr-C[aria-pressed="true"]{background:var(--ok); color:#fff}
+.gr-b button.gr-NC[aria-pressed="true"]{background:var(--crit); color:#fff}
+.gr-b button.gr-NA[aria-pressed="true"]{background:var(--surface-3); color:var(--ink)}
+.gr-c{grid-column:1 / -1; border:1px solid var(--line); border-radius:8px; padding:7px 10px; font-size:.86rem; background:var(--surface)}
+.gr-sum{display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; margin-top:8px; font-size:.84rem; color:var(--muted)}
+.gr-sum b{color:var(--ink); font-variant-numeric:tabular-nums}
+.gr-sum .nc b{color:var(--crit)}
+.gr-todo{font-weight:600}
+.gr-prop{display:flex; align-items:center; gap:8px; flex-basis:100%; padding:8px 10px; border-radius:10px; background:var(--surface-2); color:var(--ink)}
+/* échelle de cotation */
+.scale-def{font-size:.8rem; color:var(--muted); margin-top:4px}
+.mini-mx{display:inline-grid; grid-template-columns:repeat(5,9px); gap:2px; margin-left:8px; vertical-align:middle}
+.mini-mx i{width:9px; height:9px; border-radius:2px; opacity:.55}
+.mini-mx i.on{opacity:1; outline:2px solid var(--ink); outline-offset:0}
+@media (max-width:900px){ .cp-steps{grid-template-columns:repeat(2,minmax(0,1fr))} .cp-st::after{display:none} }
+@media (max-width:560px){ .cp-two{grid-template-columns:1fr} .gr-row{grid-template-columns:1fr} }
 /* ---- identification des risques majeurs ---- */
 .mj-opts{display:flex; flex-wrap:wrap; gap:12px 22px; padding:12px 22px; border-bottom:1px solid var(--line); background:var(--surface-2)}
 .mj-opts > div{display:flex; flex-direction:column; gap:6px}
@@ -6189,7 +6244,7 @@ function banners(){
   return b+ex;
 }
 function headerBlock(id, eyebrow, title, lede, right){
-  return `${banners()}${backBar()}<div class="head" style="--c:${NAVC[id]||"var(--accent)"}"><div class="head-l">${tile(id,"lg")}<div><div class="eyebrow">${eyebrow}</div><h1>${title}</h1>${lede?`<p class="lede">${lede}</p>`:""}</div></div><div class="actions-row">${right||""}</div></div>${insightsHtml(id)}`;
+  return `${banners()}${backBar()}<div class="head" style="--c:${NAVC[id]||"var(--accent)"}"><div class="head-l">${tile(id,"lg")}<div><div class="eyebrow">${eyebrow}</div><h1>${title}</h1>${lede?`<p class="lede">${lede}</p>`:""}</div></div><div class="actions-row">${right||""}</div></div>${cpBar(id)}${insightsHtml(id)}`;
 }
 
 /* ---------- Aujourd'hui ---------- */
@@ -6380,7 +6435,7 @@ function renderListShell(col){
     cats = `<div class="cats" role="group" aria-label="Catégories de risques">${list.map(c=>{ const rs=S.risques.filter(r=>catOf(r)===c); const L=level(rs.reduce((m,r)=>Math.max(m,cur(r)),0));
       return `<button class="cat" data-cat="${esc(c)}" aria-pressed="${F.cat===c}"><span class="ci">${svg(CAT_ICON[c],19)}</span><b>${esc(c)}</b><small>${rs.length} ${plural(rs.length,"risque")}${L?` · <span class="dot c${L.c}"></span>${L.n.toLowerCase()}`:""}</small></button>`; }).join("")}</div>`;
   }
-  return headerBlock(col, `${S[col].length} ${plural(S[col].length, sc.sing)}`, sc.title, LEDE[col],
+  return headerBlock(col, `${S[col].length} ${plural(S[col].length, sc.sing, sc.plur)}`, sc.title, LEDE[col],
     `${col==="actions"&&S.actions.some(isLate)?`<button class="btn" data-relances>${svg('<path d="M4 4h16v12H5.2L4 17.2z"/><path d="M8 9h8M8 12h5"/>',16)}Relancer les retards</button>`:""}${col==="risques"&&canWrite?`<button class="btn" data-import-risques>${svg('<path d="M12 21V9M7 14l5-5 5 5M5 3h14"/>',16)}Importer</button>`:""}<button class="btn" data-export-menu="${col}">${svg('<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>',16)}Exporter</button>${canWrite?`<button class="btn primary" data-new="${col}">${plus}${nouveau(col)}</button>`:""}`)
   + cats + (LIST_TOP[col]?LIST_TOP[col]():"") + `<div class="toolbar">
       <label class="search">${svg('<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',16)}<input id="q" type="search" placeholder="Filtrer par référence, intitulé, responsable…" value="${esc(F.q)}" aria-label="Filtrer"></label>
@@ -6439,10 +6494,10 @@ const TABLES = {
   controles:{ h:["Réf.","Contrôle","Risque couvert","Responsable","Type · Fréquence","Dernier test"],
     r:o=>{ const r=byId("risques",o.risqueId), t=lastTest(o.id);
       return `<td class="mono">${esc(o.ref)}</td><td><b>${esc(o.titre)}</b>${o.cle?'<span class="keytag">Clé</span>':""}${exTag(o)}<span class="sub">${esc(o.nature||"")}</span></td><td>${r?`<span class="mono">${esc(r.ref)}</span> ${esc(r.titre)}`:"—"}<span class="sub">${esc(r?.categorie||"")}</span></td><td>${who(o.proprietaire)}</td><td>${esc(o.type||"")}<span class="sub">${esc(o.frequence||"")}</span></td><td>${t?`${pill(t.resultat,RESULT_PILL[t.resultat])}<span class="sub">${fmtD(t.date)}</span>`:'<span class="pill p-neutral">Non testé</span>'}</td>`; } },
-  tests:{ h:["Réf.","Contrôle testé","Type","Période","Date","Testeur","Exceptions","Résultat"],
+  tests:{ h:["Réf.","Contrôle","Nature","Période","Date","Testeur","Exceptions","Résultat"],
     sort:(a,b)=>String(b.date||"").localeCompare(String(a.date||"")),
     r:o=>{ const c=byId("controles",o.controleId);
-      return `<td class="mono">${esc(o.ref)}</td><td><b>${c?esc(c.titre):"Contrôle supprimé"}</b>${exTag(o)}${clipCount(o.preuves)}<span class="sub">${c?esc(c.ref):""} · ${esc(procOf(o,"tests")||"")}</span></td><td>${esc(o.typeTest==="Efficacité opérationnelle"?"Efficacité":o.typeTest||"")}<span class="sub">${esc(o.methode||"")}</span></td><td>${esc(o.periode||"—")}</td><td class="num">${fmtD(o.date)}</td><td>${who(o.testeur)}</td><td class="num">${o.echantillon?`${o.exceptions||0} / ${o.echantillon}`:"—"}</td><td>${pill(o.resultat,RESULT_PILL[o.resultat])}</td>`; } },
+      return `<td class="mono">${esc(o.ref)}</td><td><b>${c?esc(c.titre):"Contrôle supprimé"}</b>${exTag(o)}${clipCount(o.preuves)}<span class="sub">${c?esc(c.ref):""} · ${esc(procOf(o,"tests")||"")}</span></td><td>${pill(natCourte(o), natCourte(o)==="Test"?"p-accent":"p-neutral")}<span class="sub">${esc([natCourte(o)==="Test"?(o.typeTest==="Efficacité opérationnelle"?"Efficacité":o.typeTest||""):"", o.methode||""].filter(Boolean).join(" · "))}${o.actionId?" · constat créé":""}</span></td><td>${esc(o.periode||"—")}</td><td class="num">${fmtD(o.date)}</td><td>${who(o.testeur)}</td><td class="num">${o.echantillon?`${o.exceptions||0} / ${o.echantillon}`:"—"}</td><td>${pill(o.resultat,RESULT_PILL[o.resultat])}</td>`; } },
   actions:{ h:["Réf.","Constat","Gravité","Responsable","Échéance","Avancement","Statut"],
     sort:(a,b)=>(isLate(b)-isLate(a)) || (isOpen(b)-isOpen(a)) || String(a.echeance||"9").localeCompare(String(b.echeance||"9")),
     r:o=>{ const c=byId("controles",o.controleId), r=byId("risques",o.risqueId); const pct=Math.max(0,Math.min(100,Number(o.avancement)||0));
@@ -7171,6 +7226,9 @@ function paintDrawer(){
     if(f.sec) return `<div class="section-lbl" ${f.when?`data-when="${f.when[0]}" data-when-v="${[].concat(f.when[1]).join("|")}" ${whenOn(f,draft)?"":"hidden"}`:""}>${f.sec}</div>`;
     if(f.t==="refs") return refsField(f, draft, "drawer", ro);
     if(f.t==="files") return filesField(draft, ro);
+    if(f.t==="selplus") return selplusField(f, draft[f.k], ro);
+    if(f.t==="code") return codeField(f, draft, ro);
+    if(f.t==="grille") return grilleField(f, draft, ro);
     const v = draft[f.k], fid="f_"+f.k, req=f.req?' <span aria-hidden="true" style="color:var(--crit)">*</span>':"";
     let input="";
     const hint = f.hint?`<span class="hint">${f.hint}</span>`:"";
@@ -7198,6 +7256,7 @@ function paintDrawer(){
       <span class="actions-row"><button class="btn" data-close>${ro?"Fermer":"Annuler"}</button>${!ro?`<button class="btn primary" id="dSave">${id||drawer.isMe?"Enregistrer":"Créer"}</button>`:""}</span></footer>
   </aside>`;
   whenApply(sc, draft);
+  enhanceDrawer(col, draft);
   const first = host.querySelector(".body input, .body select, .body textarea"); if(first && !id) first.focus();
 }
 function workloadBlock(m){ if(!m) return ""; const l=loadOf(m); return `<div class="workload"><div><b>${l.risques.length}</b><small>risques possédés</small></div><div><b>${l.controles.length}</b><small>contrôles</small></div><div><b>${l.actions.length}</b><small>actions ouvertes</small></div><div><b style="${l.late.length?"color:var(--crit)":""}">${l.late.length}</b><small>en retard</small></div></div>`; }
@@ -7241,6 +7300,7 @@ async function saveDrawer(){
   if(col==="campagnes" && !id){ data.controleIds = (data.perimetre==="Tous les contrôles"?S.controles:S.controles.filter(k=>k.cle)).map(k=>k.id); }
   if(col==="incidents" && !data.processus && data.risqueId){ data.processus = byId("risques",data.risqueId)?.processus||""; }
   let docLinks=null; if(col==="documents"){ docLinks={r:data.risqueIds||[], c:data.controleIds||[]}; delete data.risqueIds; delete data.controleIds; if(!data.prochaineRevue && data.dateApprobation) data.prochaineRevue=docNextReview(data.dateApprobation, data.periodicite||"Tous les 2 ans"); if(!Array.isArray(data.fichiers)) data.fichiers=[]; }
+  hookAvantSave(col, data, id);
   const avant = id ? byId(col,id) : null;
   if(col==="actualites"){ data.actions = texteVersActions(data.actionsTexte, data.actions); delete data.actionsTexte; }
   delete data.id;
@@ -7248,7 +7308,7 @@ async function saveDrawer(){
   data.modifieLe=new Date().toISOString();
   const btn=$("#dSave"); btn.disabled=true; btn.textContent="Enregistrement…";
   try{
-    if(mode==="db"){ const ref = id ? db.collection(col).doc(id) : db.collection(col).doc(); await ref.set(data); logHist(col, ref.id, data, id?"modification":"creation", diffFields(col, avant, data)); if(docLinks) await docSyncLinks(ref.id, docLinks); }
+    if(mode==="db"){ const ref = id ? db.collection(col).doc(id) : db.collection(col).doc(); await ref.set(data); logHist(col, ref.id, data, id?"modification":"creation", diffFields(col, avant, data)); if(docLinks) await docSyncLinks(ref.id, docLinks); await hookApresSave(col, ref.id, data, id); }
     else { if(id){ const i=S[col].findIndex(x=>x.id===id); S[col][i]={...data,id}; } else S[col].push({...data,id:"m"+Math.random().toString(36).slice(2,9)}); render(); }
     drawer=null; paintDrawer(); toast(id?"Modifications enregistrées":`${data.ref||label(col,data)} ${SCHEMA[col].fem?"créée":"créé"}`);
   }catch(e){
@@ -8012,6 +8072,288 @@ document.addEventListener("click", e=>{
 document.addEventListener("change", e=>{ const t=e.target; if(t instanceof Element && t.matches("[data-mjv-sel]")){ MJV[t.dataset.mjvSel]=t.value; mjvSave(); render(); } });
 document.addEventListener("input", e=>{ const t=e.target; if(t instanceof Element && t.id==="mjQ"){ MJV.q=t.value; clearTimeout(mjqT); mjqT=setTimeout(()=>{ const pos=t.selectionStart; render(); const n=document.getElementById("mjQ"); if(n){ n.focus(); try{ n.setSelectionRange(pos,pos); }catch(_){} } }, 220); } });
 
+
+/* =========================================================
+   Processus de contrôle : fiches, réalisations, grille d'évaluation, constats
+   ========================================================= */
+const NAT_CTL = "Contrôle (respect de la procédure)", NAT_TEST = "Test (robustesse de la procédure)";
+const estTest = t => t.nature ? String(t.nature).startsWith("Test") : !!t.typeTest;
+const natCourte = t => estTest(t) ? "Test" : "Contrôle";
+
+/* ---------- types de processus et codes automatiques ---------- */
+const PROC_CODES = {"Direction générale":"DG","Stratégie & marketing":"STR","Stratégie et marketing":"STR","Achats":"ACH","Ventes":"VEN","Trésorerie":"TRE","Paie & RH":"RH","Ressources humaines":"RH","Stocks":"STK","Logistique":"LOG","Production":"PRD","Immobilisations":"IMM","Clôture comptable":"CPT","Comptabilité":"CPT","Systèmes d'information":"SI","Conformité & juridique":"JUR","Juridique":"JUR","RSE":"RSE","Qualité":"QUA","Fiscalité":"FIS","Communication":"COM","Finance":"FIN","Services généraux":"SG","Commercial":"COM"};
+const PROC_DEFAUT = ["Direction générale","Stratégie & marketing","Achats","Ventes","Production","Logistique","Stocks","Trésorerie","Clôture comptable","Fiscalité","Immobilisations","Paie & RH","Systèmes d'information","Conformité & juridique","Qualité","RSE","Services généraux"];
+function procTypes(){
+  const s=new Set(PROC_DEFAUT);
+  [...S.risques, ...S.controles].forEach(o=>{ const v=String(o.typeProcessus||"").trim(); if(v) s.add(v); });
+  return [...s].sort((a,b)=>a.localeCompare(b,"fr"));
+}
+function procPrefixe(type){
+  const t=String(type||"").trim(); if(!t) return "";
+  if(PROC_CODES[t]) return PROC_CODES[t];
+  const n=norm(t).toUpperCase().replace(/[^A-Z0-9 ]/g," ");
+  const mots=n.split(/\s+/).filter(w=>w.length>2 && !["DES","LES","AUX","POUR","AVEC"].includes(w));
+  let p = mots.length>=2 ? mots.slice(0,3).map(w=>w[0]).join("") : (mots[0]||n.replace(/\s/g,"")).slice(0,3);
+  return p || "PRC";
+}
+function procCode(type, proc, selfCol, selfId){
+  const P=procPrefixe(type); if(!P) return "";
+  const nomP=norm(String(proc||"").trim());
+  if(!nomP) return P;
+  const tous=[...S.risques.map(o=>["risques",o]), ...S.controles.map(o=>["controles",o])].filter(([c,o])=>!(c===selfCol && o.id===selfId));
+  const memeType=tous.filter(([,o])=>norm(o.typeProcessus||"")===norm(type));
+  const deja=memeType.find(([,o])=>norm(o.processusDetail||o.macroProcessus||"")===nomP && String(o.codeProcessus||"").startsWith(P+"-"));
+  if(deja) return deja[1].codeProcessus;
+  let m=0; memeType.forEach(([,o])=>{ const x=String(o.codeProcessus||""); if(x.startsWith(P+"-")){ const n=parseInt(x.slice(P.length+1),10); if(n>m) m=n; } });
+  return `${P}-${String(m+1).padStart(2,"0")}`;
+}
+const sansCode = o => String(o.typeProcessus||"").trim() && !String(o.codeProcessus||"").trim();
+async function attribuerCodes(){
+  const L=[...S.risques.filter(sansCode).map(o=>["risques",o]), ...S.controles.filter(sansCode).map(o=>["controles",o])];
+  let n=0;
+  for(const [c,o] of L){ const code=procCode(o.typeProcessus, o.processusDetail||o.macroProcessus, c, o.id); if(!code) continue; o.codeProcessus=code; await W.update(c, o.id, {codeProcessus:code, codeAuto:true}); n++; }
+  toast(`${n} ${plural(n,"code processus attribué","codes processus attribués")}`); render();
+}
+
+/* ---------- modèles de fiches de contrôle ---------- */
+const MODELES_CTL = [
+ {t:"Rapprochement bancaire mensuel", proc:"Trésorerie", obj:"S'assurer que tous les mouvements bancaires sont comptabilisés et que les écarts sont expliqués et régularisés.", mo:"Extraire les relevés bancaires du mois\nÉditer le grand livre des comptes 512\nPointer chaque mouvement\nExpliquer et documenter chaque écart\nFaire viser le rapprochement par le responsable comptable", pts:"Le rapprochement est réalisé pour chaque compte bancaire\nLe rapprochement est fait dans les 10 jours après la fin du mois\nChaque écart est expliqué et documenté\nLes écarts de plus de 30 jours sont régularisés\nLe rapprochement est visé par une personne différente de celle qui l'a préparé", type:"Détectif", nature:"Manuel", freq:"Mensuelle", preuve:"État de rapprochement signé, avec les justificatifs des écarts", ech:"Tous les comptes, 3 mois tirés au sort", anom:"Tout écart non expliqué est remonté au directeur financier."},
+ {t:"Validation des modifications de RIB fournisseurs", proc:"Achats", obj:"S'assurer qu'aucun RIB fournisseur n'est créé ou modifié sans vérification de son authenticité (prévention de la fraude au faux RIB).", mo:"Recevoir la demande de modification et son justificatif\nAppeler le fournisseur à un numéro déjà connu (pas celui de la demande)\nFaire saisir la modification par une personne habilitée\nFaire valider la modification par une seconde personne\nArchiver la demande, le compte rendu d'appel et la validation", pts:"La demande est accompagnée d'un RIB officiel\nUn contre-appel a été fait à un numéro déjà connu\nLa personne qui valide est différente de celle qui saisit\nLa modification est tracée dans l'outil\nLe premier paiement après modification a été vérifié", type:"Préventif", nature:"Manuel", freq:"À chaque opération", preuve:"Fiche de modification signée et compte rendu du contre-appel", ech:"25 modifications par an, ou toutes si moins", anom:"Bloquer le paiement et alerter le directeur financier."},
+ {t:"Revue des habilitations aux outils", proc:"Systèmes d'information", obj:"S'assurer que chaque utilisateur n'a que les droits nécessaires à sa fonction et que les comptes des personnes parties sont désactivés.", mo:"Extraire la liste des comptes et de leurs droits\nLa transmettre à chaque responsable de service\nFaire valider ou corriger les droits par le responsable\nSupprimer les comptes inutiles et les droits excessifs\nArchiver les validations", pts:"Tous les outils sensibles sont couverts (ERP, banque, paie)\nChaque responsable a validé la liste de son équipe\nLes comptes des personnes parties sont désactivés\nLes droits incompatibles (saisir et valider) sont supprimés\nLes corrections demandées ont été faites", type:"Détectif", nature:"Semi-automatique", freq:"Semestrielle", preuve:"Extractions annotées et validations des responsables", ech:"Toute la population des outils sensibles", anom:"Supprimer immédiatement les accès injustifiés."},
+ {t:"Contrôle des notes de frais", proc:"Paie & RH", obj:"S'assurer que les notes de frais remboursées sont justifiées, conformes à la politique et validées.", mo:"Sélectionner un échantillon de notes de frais du mois\nVérifier chaque justificatif\nVérifier le respect des plafonds de la politique\nVérifier la validation par le manager\nSignaler les anomalies", pts:"Chaque dépense a un justificatif original\nLes plafonds de la politique sont respectés\nLa note est validée par le manager\nLe motif professionnel est indiqué\nAucune dépense n'est remboursée deux fois", type:"Détectif", nature:"Manuel", freq:"Mensuelle", preuve:"Grille de contrôle et liste des anomalies", ech:"10 notes par mois", anom:"Demander un remboursement au salarié et informer son manager."},
+ {t:"Mise en concurrence des achats", proc:"Achats", obj:"S'assurer que les achats au-delà du seuil ont fait l'objet d'une mise en concurrence et d'un choix objectif et tracé.", mo:"Extraire les commandes au-dessus du seuil\nVérifier la présence de plusieurs devis\nVérifier la grille de comparaison et la justification du choix\nVérifier la validation selon la délégation de pouvoirs", pts:"Au moins trois devis ont été demandés au-dessus du seuil\nLe choix est justifié par écrit\nLa commande est validée par une personne habilitée\nAucun conflit d'intérêts n'a été déclaré\nLa commande précède la facture", type:"Préventif", nature:"Manuel", freq:"Trimestrielle", preuve:"Devis, grille de comparaison et bon de commande validé", ech:"15 commandes par trimestre", anom:"Documenter l'exception et la faire valider par la direction."},
+ {t:"Revue des écritures manuelles", proc:"Clôture comptable", obj:"S'assurer que les écritures comptables manuelles sont justifiées et revues par une personne indépendante.", mo:"Extraire les écritures manuelles de la période\nSélectionner les plus significatives\nVérifier les justificatifs\nVérifier la revue par une seconde personne", pts:"Chaque écriture a un justificatif\nLe libellé est explicite\nL'écriture est revue par une personne différente du saisisseur\nLes écritures de fin de période sont expliquées", type:"Détectif", nature:"Manuel", freq:"Mensuelle", preuve:"Liste des écritures revues, visée", ech:"Les 20 plus gros montants", anom:"Corriger l'écriture et en informer le responsable comptable."},
+ {t:"Contrôle de la paie avant virement", proc:"Paie & RH", obj:"S'assurer que la paie versée correspond aux salariés présents et aux éléments variables validés.", mo:"Comparer la masse salariale au mois précédent\nExpliquer les écarts significatifs\nVérifier les entrées et sorties\nVérifier les éléments variables (primes, heures)\nValider le fichier de virement", pts:"Les variations de plus de 5 % sont expliquées\nLes entrées et sorties correspondent aux contrats\nLes primes sont validées par le manager\nLe fichier de virement correspond au journal de paie\nLe virement est validé par deux personnes", type:"Préventif", nature:"Manuel", freq:"Mensuelle", preuve:"Tableau d'analyse des écarts validé", ech:"Chaque mois", anom:"Suspendre le virement concerné jusqu'à correction."},
+ {t:"Suivi des sauvegardes informatiques", proc:"Systèmes d'information", obj:"S'assurer que les données sont sauvegardées et qu'elles peuvent être restaurées.", mo:"Consulter le journal des sauvegardes\nVérifier les échecs et leur traitement\nRéaliser un test de restauration\nDocumenter le résultat", pts:"Les sauvegardes du mois ont toutes réussi ou ont été relancées\nLes échecs ont été traités sous 24 h\nUn test de restauration a été réalisé avec succès\nUne copie est conservée hors site", type:"Détectif", nature:"Semi-automatique", freq:"Mensuelle", preuve:"Journal de sauvegarde et compte rendu du test", ech:"Un test par trimestre", anom:"Ouvrir un incident et relancer la sauvegarde."}
+];
+const GRILLE_TEST = ["Conception : le contrôle, tel qu'il est décrit, couvre bien le risque","Mise en œuvre : le contrôle est réellement réalisé à la fréquence prévue","Exécution : sur l'échantillon, le contrôle est correctement effectué","Preuve : chaque réalisation laisse une trace exploitable","Anomalies : les écarts détectés sont traités et suivis","Procédure : la procédure de référence est à jour et connue des équipes"];
+const GRILLE_CTL_DEF = ["La procédure de référence a été appliquée","Les validations requises ont été obtenues","Les pièces justificatives sont présentes","Les délais prévus ont été respectés"];
+
+/* ---------- champs ajoutés aux fiches ---------- */
+(function(){
+  const VC=VIEWS.find(v=>v.id==="controles"), VT=VIEWS.find(v=>v.id==="tests");
+  if(VC){ VC.l="Fiches de contrôle"; VNAME.controles=VC.l; }
+  if(VT){ VT.l="Contrôles et tests réalisés"; VNAME.tests=VT.l; }
+  SCHEMA.controles.title="Fiches de contrôle"; SCHEMA.controles.sing="fiche de contrôle"; SCHEMA.controles.plur="fiches de contrôle"; SCHEMA.controles.fem=true;
+  SCHEMA.tests.title="Contrôles et tests réalisés"; SCHEMA.tests.sing="contrôle ou test"; SCHEMA.tests.plur="contrôles et tests";
+  const C=SCHEMA.controles.fields, get=(F,k)=>F.find(f=>f.k===k);
+  const desc=get(C,"description"); if(desc){ desc.l="Description synthétique"; desc.hint="En deux ou trois phrases : qui fait quoi, quand et comment."; }
+  const prop=get(C,"proprietaire"); if(prop) prop.l="Responsable de l'exécution";
+  SCHEMA.controles.fields = [
+    {sec:"Identification"}, get(C,"titre"), get(C,"risqueId"),
+    {k:"typeProcessus",l:"Type de processus",t:"selplus",half:1}, {k:"codeProcessus",l:"Code processus",t:"code",half:1},
+    {k:"processusDetail",l:"Processus",t:"text",half:1,ph:"ex. Paiement des fournisseurs"}, prop,
+    {sec:"Objectif du contrôle"},
+    {k:"objectif",l:"Objectif : s'assurer que…",t:"textarea",ph:"ex. S'assurer que tous les mouvements bancaires sont comptabilisés et que les écarts sont expliqués."},
+    desc,
+    {sec:"Procédure et mode opératoire"},
+    get(C,"documentIds"),
+    {k:"modeOperatoire",l:"Mode opératoire (une étape par ligne)",t:"textarea",ph:"1. Extraire…\n2. Vérifier…\n3. Documenter…"},
+    {sec:"Grille de contrôle"},
+    {k:"pointsControle",l:"Points de contrôle (un par ligne)",t:"textarea",hint:"Ce que l'on vérifie à chaque réalisation. Ces lignes forment la grille d'évaluation : conforme, non conforme ou non applicable.",ph:"La pièce justificative est présente\nLa validation a été faite par une personne habilitée"},
+    {sec:"Caractéristiques"},
+    get(C,"type"), get(C,"nature"), get(C,"frequence"),
+    {k:"echantillonnage",l:"Échantillon recommandé",t:"text",half:1,ph:"ex. 25 opérations par an"},
+    get(C,"preuve"),
+    {k:"traitementAnomalies",l:"Que faire en cas d'anomalie ?",t:"textarea",ph:"ex. Bloquer le paiement et alerter le directeur financier."},
+    get(C,"cle")
+  ].filter(Boolean);
+  const T=SCHEMA.tests.fields;
+  const typeTest=get(T,"typeTest"); if(typeTest){ typeTest.when=["nature",NAT_TEST]; typeTest.req=0; }
+  const res=get(T,"resultat"); if(res) res.hint="Efficace = conforme · Partiellement efficace = quelques écarts · Inefficace = non conforme.";
+  const com=get(T,"commentaire"); if(com) com.l="Travaux réalisés et conclusion";
+  SCHEMA.tests.fields = [
+    {k:"nature",l:"Je réalise…",t:"select",o:[NAT_CTL,NAT_TEST]},
+    get(T,"controleId"), typeTest, get(T,"methode"),
+    get(T,"periode"), get(T,"date"), get(T,"testeur"), get(T,"echantillon"), get(T,"exceptions"),
+    {sec:"Grille d'évaluation"},
+    {k:"grille",l:"Grille",t:"grille"},
+    res,
+    {sec:"Constats et suite à donner"},
+    {k:"constats",l:"Constats : ce que j'ai observé",t:"textarea",hint:"Les faits : écarts, anomalies, pièces manquantes. Un constat par ligne.",ph:"ex. 3 modifications de RIB sur 25 sans contre-appel"},
+    {k:"recommandation",l:"Recommandation",t:"textarea",ph:"ex. Rappeler la procédure et bloquer la saisie sans double validation"},
+    {k:"creerAction",l:"Créer automatiquement le constat et son plan d'action à l'enregistrement",t:"check",hint:"Le constat apparaîtra dans « Plans d'action », relié à ce contrôle."},
+    {k:"respAction",l:"Responsable du plan d'action",t:"person",half:1},
+    {k:"echAction",l:"Échéance du plan d'action",t:"date",half:1},
+    com, get(T,"preuves"), get(T,"documentIds")
+  ].filter(Boolean);
+  const R=SCHEMA.risques.fields, tp=R.find(f=>f.k==="typeProcessus"), cp=R.find(f=>f.k==="codeProcessus");
+  if(tp){ tp.t="selplus"; delete tp.ph; }
+  if(cp){ cp.t="code"; }
+})();
+const _defaultsAvant = defaults;
+defaults = function(col){
+  const d=_defaultsAvant(col);
+  if(col==="tests"){ d.nature=NAT_CTL; d.creerAction=true; d.grille=[]; }
+  return d;
+};
+
+/* ---------- rendu des champs particuliers ---------- */
+function selplusField(f, v, ro){
+  const fid="f_"+f.k, L=procTypes(); const val=String(v||"");
+  return `<div class="field ${f.half?"half":""}"><label for="${fid}">${f.l}</label><select id="${fid}" data-selplus ${ro?"disabled":""}><option value="">Choisir…</option>${val&&!L.includes(val)?`<option selected>${esc(val)}</option>`:""}${L.map(o=>`<option ${val===o?"selected":""}>${esc(o)}</option>`).join("")}<option value="__nouveau__">+ Nouveau type de processus…</option></select></div>`;
+}
+function codeField(f, draft, ro){
+  const fid="f_"+f.k, v=draft[f.k]||"";
+  return `<div class="field ${f.half?"half":""}"><label for="${fid}">${f.l} <span class="cp-auto">automatique</span></label><input type="text" id="${fid}" value="${esc(v)}" readonly class="cp-code" placeholder="Choisissez un type de processus" ${ro?"disabled":""}><span class="hint">Attribué selon le type de processus et le processus. Ex. ACH-01, ACH-02…</span></div>`;
+}
+function grillePoints(draft){
+  if(estTest(draft)) return GRILLE_TEST;
+  const k=byId("controles", draft.controleId); const P=String(k?.pointsControle||"").split(/\n+/).map(s=>s.replace(/^\s*[-•\d.)]+\s*/,"").trim()).filter(Boolean);
+  return P.length?P:GRILLE_CTL_DEF;
+}
+function grilleSync(draft){
+  const P=grillePoints(draft), old=Array.isArray(draft.grille)?draft.grille:[];
+  draft.grille = P.map(p=>{ const o=old.find(x=>x.p===p); return o?{...o}:{p, r:"", c:""}; });
+  return draft.grille;
+}
+function grilleBilan(G){
+  const ev=G.filter(x=>x.r), nc=G.filter(x=>x.r==="NC").length, c=G.filter(x=>x.r==="C").length, appl=G.filter(x=>x.r && x.r!=="NA").length;
+  let prop=null; if(ev.length===G.length && G.length){ prop = !appl ? null : nc===0 ? "Efficace" : nc/appl>=0.5 ? "Inefficace" : "Partiellement efficace"; }
+  return {ev:ev.length, nc, c, na:G.filter(x=>x.r==="NA").length, tot:G.length, prop};
+}
+function grilleHtml(draft, ro){
+  const G=grilleSync(draft), B=grilleBilan(G), k=byId("controles",draft.controleId);
+  const source = estTest(draft) ? "Critères de robustesse d'un contrôle" : (k && String(k.pointsControle||"").trim() ? `Points de contrôle de la fiche ${esc(k.ref)}` : "Points génériques : ajoutez vos propres points dans la fiche de contrôle");
+  return `<div class="gr-src">${source}</div>
+    <div class="gr-rows">${G.map((x,i)=>`<div class="gr-row ${x.r==="NC"?"nc":x.r==="C"?"c":x.r==="NA"?"na":""}"><div class="gr-p">${esc(x.p)}</div>
+      <div class="gr-b" role="group" aria-label="${esc(x.p)}">${[["C","Conforme"],["NC","Non conforme"],["NA","N/A"]].map(([v,l])=>`<button type="button" data-gr="${i}:${v}" aria-pressed="${x.r===v}" class="gr-${v}" ${ro?"disabled":""}>${v==="C"?svg('<path d="M20 6 9 17l-5-5"/>',13,2.6):v==="NC"?svg('<path d="M18 6 6 18M6 6l12 12"/>',13,2.6):""}${l}</button>`).join("")}</div>
+      ${x.r==="NC"||x.c?`<input type="text" class="gr-c" data-grc="${i}" value="${esc(x.c||"")}" placeholder="Précisez l'écart observé" ${ro?"disabled":""}>`:""}</div>`).join("")}</div>
+    <div class="gr-sum"><span><b>${B.c}</b> conforme${B.c>1?"s":""}</span><span class="nc"><b>${B.nc}</b> non conforme${B.nc>1?"s":""}</span><span><b>${B.na}</b> N/A</span><span class="gr-todo">${B.ev<B.tot?`${B.tot-B.ev} point${B.tot-B.ev>1?"s":""} à évaluer`:"Grille complète"}</span>
+      ${B.prop?`<span class="gr-prop">Résultat proposé : ${pill(B.prop,RESULT_PILL[B.prop])}${!ro&&draft.resultat!==B.prop?`<button type="button" class="btn sm" data-gr-apply="${B.prop}">Appliquer</button>`:""}</span>`:""}
+      ${!ro&&B.nc?`<button type="button" class="linkbtn" data-gr-constats>Reporter les non-conformités dans les constats</button>`:""}</div>`;
+}
+function grilleField(f, draft, ro){ return `<div class="field gr" id="f_grille_box">${grilleHtml(draft, ro)}</div>`; }
+function grilleRepaint(){ const b=document.getElementById("f_grille_box"); if(b && drawer) b.innerHTML=grilleHtml(drawer.draft, !canWrite); }
+
+/* ---------- échelle de cotation : définition du niveau choisi ---------- */
+const PROBA_D = ["Moins d'une fois tous les 5 ans","Une fois tous les 2 à 5 ans","Environ une fois par an","Plusieurs fois par an","Chaque mois, ou presque"];
+const IMPACT_D = ["Effet négligeable, moins de 10 k€, aucune conséquence externe","Gêne interne, 10 à 50 k€, rattrapable rapidement","Retard ou plainte client, 50 à 250 k€, image écornée localement","Sanction, perte de client, 250 k€ à 1 M€, médiatisation","Crise, sanction lourde, plus de 1 M€, mise en cause de la direction"];
+function enhanceDrawer(col, draft){
+  if(col==="risques"){
+    document.querySelectorAll("#drawerHost [data-scale]").forEach(g=>{
+      const k=g.dataset.scale, D=/^proba/.test(k)?PROBA_D:IMPACT_D, v=Number(draft[k])||0;
+      g.querySelectorAll("button").forEach((b,i)=>b.title=D[i]);
+      const fld=g.closest(".field"); if(fld && !fld.querySelector(".scale-def")){ const p=document.createElement("span"); p.className="scale-def"; p.textContent=v?`${v} · ${D[v-1]}`:"Survolez un niveau pour voir sa définition."; fld.appendChild(p); }
+    });
+    const cmp=document.querySelector("#drawerHost .computed"); if(cmp && !cmp.querySelector(".mini-mx")){ const p=Number(draft.probaR||draft.proba)||0, i=Number(draft.impactR||draft.impact)||0; cmp.insertAdjacentHTML("beforeend", miniMatrice(p,i)); }
+  }
+}
+function miniMatrice(p,i){
+  let h='<span class="mini-mx" aria-hidden="true" title="Position sur la matrice probabilité × impact">';
+  for(let y=5;y>=1;y--) for(let x=1;x<=5;x++){ const s=x*y, c=s>=15?4:s>=10?3:s>=5?2:1; h+=`<i class="c${c} ${x===p&&y===i?"on":""}"></i>`; }
+  return h+"</span>";
+}
+
+/* ---------- textes d'aide dans les fiches ---------- */
+function cpIntro(col, draft){
+  if(col==="controles"){
+    const modeles = !drawer?.id && canWrite ? `<div class="cp-mod"><label for="cpModele">Partir d'un modèle de fiche</label><select id="cpModele"><option value="">Fiche vierge</option>${MODELES_CTL.map((m,i)=>`<option value="${i}">${esc(m.t)}</option>`).join("")}</select></div>` : "";
+    return `<div class="cp-help"><b>Une fiche de contrôle</b> décrit un contrôle une fois pour toutes : ce qu'il vérifie, qui le fait, quand, comment, et quelle preuve il laisse. On s'en sert ensuite à chaque réalisation.${modeles}</div>`;
+  }
+  if(col==="tests"){
+    return `<div class="cp-help cp-two"><div><b>Contrôle</b><span>Je vérifie sur des opérations réelles que la procédure a été <em>respectée</em>.</span></div><div><b>Test</b><span>J'éprouve la <em>robustesse</em> de la procédure : est-elle bien conçue, appliquée, difficile à contourner ?</span></div></div>`;
+  }
+  return "";
+}
+
+/* ---------- avant et après enregistrement ---------- */
+function hookAvantSave(col, data, id){
+  if((col==="risques"||col==="controles") && String(data.typeProcessus||"").trim()){
+    const proc=data.processusDetail||data.macroProcessus||"";
+    if(!String(data.codeProcessus||"").trim() || data.codeAuto){ data.codeProcessus=procCode(data.typeProcessus, proc, col, id); data.codeAuto=true; }
+  }
+  if(col==="tests"){ if(!data.nature) data.nature=data.typeTest?NAT_TEST:NAT_CTL; if(Array.isArray(data.grille)) data.grille=data.grille.map(x=>({p:x.p, r:x.r||"", c:x.c||""})); }
+}
+async function hookApresSave(col, newId, data, id){
+  if(col!=="tests" || !data.creerAction || data.actionId) return;
+  const txt=String(data.constats||"").trim(); if(!txt) return;
+  const k=byId("controles", data.controleId);
+  const grav = data.resultat==="Inefficace" ? "Élevée" : data.resultat==="Partiellement efficace" ? "Modérée" : "Faible";
+  const titre = txt.split(/\n/)[0].slice(0,140);
+  const a = {ref:nextRef("actions"), titre, controleId:data.controleId||"", risqueId:k?.risqueId||"", description:`Constaté lors ${natCourte(data)==="Test"?"du test":"du contrôle"} ${data.ref||""} du ${fmtD(data.date)}${k?` sur « ${k.titre} »`:""}.\n\n${txt}`,
+    gravite:grav, source: natCourte(data)==="Test"?"Test de contrôle":"Test de contrôle", recommandation:data.recommandation||"", responsable:data.respAction||k?.proprietaire||byId("risques",k?.risqueId)?.proprietaire||"", echeance:data.echAction||addDays(60),
+    statut:"À lancer", avancement:0, exemple:false, creeLe:new Date().toISOString(), modifieLe:new Date().toISOString()};
+  try{ const aid=await W.add("actions", a); logHist("actions", aid, a, "creation"); await W.update("tests", newId, {actionId:aid}); setTimeout(()=>toast(`Constat ${a.ref} créé dans « Plans d'action »`), 900); }catch(_){}
+}
+
+/* ---------- parcours du processus de contrôle ---------- */
+const CP_LS="vigie.cp.aide";
+function cpBar(v){
+  if(!["controles","tests","actions"].includes(v) || !loaded.controles || !loaded.tests || !loaded.actions) return "";
+  const Y=String(YEAR);
+  const fiches=S.controles.length, incompl=S.controles.filter(k=>!String(k.objectif||"").trim()||!String(k.pointsControle||"").trim()).length;
+  const plan=S.tests.filter(t=>["Planifié","En cours"].includes(t.resultat)).length;
+  const real=S.tests.filter(t=>!["Planifié","En cours"].includes(t.resultat) && String(t.date||"").startsWith(Y)).length;
+  const ko=S.tests.filter(t=>/Inefficace|Partiellement/.test(t.resultat||"") && String(t.date||"").startsWith(Y)).length;
+  const ouverts=S.actions.filter(isOpen).length, retard=S.actions.filter(isLate).length, clos=S.actions.filter(a=>["Réalisé","Clôturé"].includes(a.statut)).length;
+  const st=(n,v2,t,big,sub,tone,act)=>`<button class="cp-st ${v===v2?"on":""} ${tone||""}" data-cp-go="${v2}${act?":"+act:""}"><span class="cp-n">${n}</span><span class="cp-t"><b>${big}</b><small>${t}</small>${sub?`<em>${sub}</em>`:""}</span></button>`;
+  let aide=true; try{ aide = localStorage.getItem(CP_LS)!=="0"; }catch(_){}
+  return `<section class="cp" aria-label="Processus de contrôle"><div class="cp-h"><b>Le processus de contrôle</b><button class="linkbtn" data-cp-aide>${aide?"Masquer l'explication":"Comment ça marche ?"}</button></div>
+    ${aide?`<p class="cp-exp">On décrit d'abord chaque contrôle dans une <b>fiche</b>. On le <b>réalise</b> ensuite régulièrement : un <b>contrôle</b> vérifie que la procédure a été respectée, un <b>test</b> éprouve sa robustesse. La <b>grille d'évaluation</b> donne le résultat ; les écarts deviennent des <b>constats</b>, chacun avec son <b>plan d'action</b>, suivi jusqu'à sa clôture.</p>`:""}
+    <div class="cp-steps">
+      ${st(1,"controles","Fiches de contrôle",fiches,incompl?`${incompl} à compléter`:"", incompl?"warn":"")}
+      ${st(2,"tests","Planifiés",plan,"","", "")}
+      ${st(3,"tests",`Réalisés en ${Y}`,real,ko?`${ko} avec écarts`:"", ko?"warn":"")}
+      ${st(4,"actions","Constats ouverts",ouverts,retard?`${retard} en retard`:"", retard?"crit":"")}
+      ${st(5,"actions","Plans d'action clos",clos,"","ok")}
+    </div>
+    <div class="cp-cta">${canWrite?`<button class="btn sm" data-new="controles">+ Nouvelle fiche de contrôle</button><button class="btn sm primary" data-cp-new="${NAT_CTL}">+ Réaliser un contrôle</button><button class="btn sm" data-cp-new="${NAT_TEST}">+ Réaliser un test</button>`:""}</div></section>`;
+}
+
+/* ---------- points d'attention complémentaires ---------- */
+const _insAvant = insightsFor;
+insightsFor = function(v){
+  const I=_insAvant(v);
+  const it=(col,L)=>L.map(x=>({col,id:x.id}));
+  if(v==="risques" || v==="controles"){
+    const col=v, L=S[col].filter(sansCode);
+    if(L.length) I.push({lvl:"info", n:L.length, t:plural(L.length, v==="risques"?"risque sans code processus":"fiche sans code processus", v==="risques"?"risques sans code processus":"fiches sans code processus"), s:"Vigie peut les attribuer automatiquement à partir du type de processus.", items:it(col,L), act:{k:"codes", l:"Attribuer les codes"}});
+  }
+  if(v==="controles"){
+    const L=S.controles.filter(k=>!String(k.objectif||"").trim()||!String(k.pointsControle||"").trim());
+    if(L.length) I.push({lvl:"warn", n:L.length, t:plural(L.length,"fiche de contrôle incomplète","fiches de contrôle incomplètes"), s:"Il manque l'objectif ou les points de contrôle qui forment la grille d'évaluation.", items:it("controles",L)});
+  }
+  if(v==="tests"){
+    const L=S.tests.filter(t=>/Inefficace|Partiellement/.test(t.resultat||"") && !String(t.constats||"").trim() && !t.actionId);
+    if(L.length) I.push({lvl:"warn", n:L.length, t:plural(L.length,"réalisation défavorable sans constat","réalisations défavorables sans constat"), s:"Décrivez ce qui a été observé : le constat et son plan d'action seront créés.", items:it("tests",L)});
+  }
+  return I.sort((a,b)=>({crit:0,warn:1,info:2}[a.lvl]-{crit:0,warn:1,info:2}[b.lvl]));
+};
+
+/* ---------- événements ---------- */
+document.addEventListener("change", e=>{
+  const t=e.target; if(!(t instanceof Element) || !drawer) return;
+  if(t.matches("select[data-selplus]") && t.value==="__nouveau__"){
+    const inp=document.createElement("input"); inp.type="text"; inp.id=t.id; inp.placeholder="Nom du nouveau type de processus"; inp.dataset.selplusNew="1"; t.replaceWith(inp); inp.focus(); return;
+  }
+  const {col}=drawer;
+  if((col==="risques"||col==="controles") && ["f_typeProcessus","f_processusDetail","f_macroProcessus"].includes(t.id)){
+    const c=document.getElementById("f_codeProcessus"); const type=document.getElementById("f_typeProcessus")?.value||"";
+    if(c && (!drawer.draft.codeProcessus || drawer.draft.codeAuto || !c.value)){ const v=procCode(type, document.getElementById("f_processusDetail")?.value||document.getElementById("f_macroProcessus")?.value||"", col, drawer.id); c.value=v; drawer.draft.codeProcessus=v; drawer.draft.codeAuto=true; }
+  }
+  if(col==="controles" && t.id==="f_risqueId"){
+    const r=byId("risques", t.value), tp=document.getElementById("f_typeProcessus");
+    if(r && tp && !tp.value && r.typeProcessus){ Object.assign(drawer.draft, readForm(), {typeProcessus:r.typeProcessus, processusDetail:drawer.draft.processusDetail||r.processusDetail||""}); drawer.draft.codeProcessus=procCode(r.typeProcessus, drawer.draft.processusDetail, "controles", drawer.id); drawer.draft.codeAuto=true; paintDrawer(); }
+  }
+  if(col==="controles" && t.id==="cpModele" && t.value!==""){
+    const m=MODELES_CTL[+t.value]; Object.assign(drawer.draft, readForm(), {titre:m.t, typeProcessus:m.proc, objectif:m.obj, modeOperatoire:m.mo, pointsControle:m.pts, type:m.type, nature:m.nature, frequence:m.freq, preuve:m.preuve, echantillonnage:m.ech, traitementAnomalies:m.anom});
+    drawer.draft.codeProcessus=procCode(m.proc, drawer.draft.processusDetail, "controles", drawer.id); drawer.draft.codeAuto=true; paintDrawer(); toast("Modèle appliqué : adaptez-le à votre organisation"); return;
+  }
+  if(col==="tests" && (t.id==="f_controleId" || t.id==="f_nature")){ Object.assign(drawer.draft, readForm()); grilleRepaint(); }
+});
+document.addEventListener("input", e=>{ const t=e.target; if(t instanceof Element && drawer && t.matches("[data-grc]")){ const g=drawer.draft.grille||[]; const i=+t.dataset.grc; if(g[i]) g[i].c=t.value; } });
+document.addEventListener("click", e=>{
+  const t=e.target; if(!(t instanceof Element)) return;
+  const gb=t.closest("[data-gr]"); if(gb && drawer){ const [i,v]=gb.dataset.gr.split(":"); const g=drawer.draft.grille||[]; if(g[+i]){ g[+i].r = g[+i].r===v ? "" : v; } grilleRepaint(); const B=grilleBilan(drawer.draft.grille); const rs=document.getElementById("f_resultat"); if(B.prop && rs && ["","Planifié","En cours"].includes(rs.value)){ rs.value=B.prop; drawer.draft.resultat=B.prop; grilleRepaint(); } return; }
+  const ga=t.closest("[data-gr-apply]"); if(ga && drawer){ const rs=document.getElementById("f_resultat"); if(rs){ rs.value=ga.dataset.grApply; drawer.draft.resultat=ga.dataset.grApply; } grilleRepaint(); return; }
+  if(t.closest("[data-gr-constats]") && drawer){ const ta=document.getElementById("f_constats"); const L=(drawer.draft.grille||[]).filter(x=>x.r==="NC").map(x=>`Non conforme : ${x.p}${x.c?` (${x.c})`:""}`); if(ta){ const cur0=ta.value.trim(); ta.value=[cur0, ...L.filter(l=>!cur0.includes(l))].filter(Boolean).join("\n"); drawer.draft.constats=ta.value; ta.focus(); } return; }
+  const cg=t.closest("[data-cp-go]"); if(cg){ go(cg.dataset.cpGo.split(":")[0]); return; }
+  const cn=t.closest("[data-cp-new]"); if(cn){ e.stopPropagation(); openDrawer("tests", null, {nature:cn.dataset.cpNew}); return; }
+  if(t.closest("[data-cp-aide]")){ try{ localStorage.setItem(CP_LS, localStorage.getItem(CP_LS)==="0"?"1":"0"); }catch(_){} render(); return; }
+  const ia=t.closest("[data-ins-act]"); if(ia){ const [v,i]=ia.dataset.insAct.split(":"); const x=(INS_CACHE[v]||[])[+i]; if(x && x.act && x.act.k==="codes"){ e.stopPropagation(); attribuerCodes(); } }
+}, true);
+
 /* ---------- incidents ---------- */
 function incNet(x){ return Math.max(0,(Number(x.perte)||0)-(Number(x.recupere)||0)); }
 function incidentsTop(){
@@ -8594,6 +8936,7 @@ const PCIF_ON = LOCAL && typeof window.VigiePCIF !== "undefined";
 
 /* ---------- blocs ajoutés au tiroir ---------- */
 function drawerIntro(col, draft){
+  if(col==="controles"||col==="tests") return cpIntro(col, draft);
   if(col==="documents") return docsDrawerIntro(col, draft);
   if(col==="reponses"){ const k=byId("controles",draft.controleId), c=byId("campagnes",draft.campagneId); if(!k) return "";
     return `<div class="computed" style="flex-direction:column;align-items:flex-start;gap:4px"><span class="eyebrow">${esc(c?.titre||"Auto-évaluation")}</span><b style="color:var(--ink);font-size:14.5px">${esc(k.ref)} · ${esc(k.titre)}</b>${k.description?`<span>${esc(k.description)}</span>`:""}${k.preuve?`<span>Preuve attendue : ${esc(k.preuve)}</span>`:""}${k.frequence?`<span>Fréquence : ${esc(k.frequence)}</span>`:""}</div>`; }

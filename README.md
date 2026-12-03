@@ -99,9 +99,27 @@ Dans la fiche d'un risque, le choix de la stratégie fait apparaître les inform
 
 Ces informations s'affichent dans le registre (carte « Dispositif de maîtrise »), avec la mention « À documenter » quand l'essentiel manque, et dans la colonne « MODALITES DU TRAITEMENT » de l'export Excel.
 
+## Le processus de contrôle
+
+Vigie suit le processus de contrôle en cinq étapes. Il est affiché en haut des pages **Fiches de contrôle**, **Contrôles et tests réalisés** et **Plans d'action**.
+
+1. **Fiche de contrôle.** Elle décrit le contrôle une fois pour toutes : objectif (« s'assurer que… »), procédure de référence, mode opératoire, points de contrôle, type, nature, fréquence, responsable, preuve attendue, échantillon recommandé et conduite à tenir en cas d'anomalie. Huit modèles prêts à adapter sont proposés : rapprochement bancaire, modification de RIB, habilitations, notes de frais, mise en concurrence, écritures manuelles, paie, sauvegardes.
+2. **Planification.** Une réalisation est créée avec le résultat « Planifié ».
+3. **Réalisation.** Deux natures existent :
+   - un **contrôle** vérifie, sur des opérations réelles, que la procédure a été respectée ;
+   - un **test** éprouve la robustesse de la procédure : conception, mise en œuvre, exécution, preuve, traitement des anomalies.
+
+   La **grille d'évaluation** reprend les points de contrôle de la fiche, ou les critères de robustesse pour un test. Chaque point est noté *Conforme*, *Non conforme* ou *N/A*, et Vigie propose le résultat : Efficace, Partiellement efficace ou Inefficace.
+4. **Constats.** Le champ « Constats » décrit ce qui a été observé. Un bouton y reporte les non-conformités de la grille. À l'enregistrement, Vigie crée automatiquement le constat et son plan d'action dans « Plans d'action », relié au contrôle, avec un responsable et une échéance. Cette création automatique peut être désactivée.
+5. **Suivi.** Le plan d'action est suivi jusqu'à sa clôture, sur preuve.
+
+**Codes processus.** Le type de processus se choisit dans une liste déroulante. « + Nouveau type de processus… » permet d'en ajouter un. Le code processus est attribué automatiquement : un préfixe par type (ACH pour Achats, VEN pour Ventes, SI pour Systèmes d'information…), puis un numéro par processus (ACH-01, ACH-02…). Les codes déjà saisis sont conservés. Le point d'attention « sans code processus » attribue en un clic les codes manquants.
+
+**Grille de cotation des risques.** Sous chaque échelle de probabilité et d'impact s'affiche la définition du niveau choisi, par exemple « 4 · Plusieurs fois par an ». Une mini-matrice situe le risque. Les seuils financiers proposés pour l'impact sont indicatifs : adaptez-les à votre organisation.
+
 ## Points d'attention
 
-En haut des pages Risques majeurs, Risques opérationnels, Incidents, Indicateurs, Contrôles, Tests, Plans d'action et Tâches, Vigie signale ce qui demande une action : risques critiques sans contrôle, risques non cotés, contrôles jamais testés, tests en retard, actions en retard ou sans responsable, indicateurs en alerte… **Voir** liste les éléments concernés, et un clic ouvre leur fiche. **Masquer** replie le bandeau (le choix est mémorisé page par page).
+En haut des pages Risques majeurs, Risques opérationnels, Incidents, Indicateurs, Fiches de contrôle, Contrôles et tests réalisés, Plans d'action et Tâches, Vigie signale ce qui demande une action : risques critiques sans contrôle, risques non cotés, contrôles jamais testés, tests en retard, actions en retard ou sans responsable, indicateurs en alerte… **Voir** liste les éléments concernés, et un clic ouvre leur fiche. **Masquer** replie le bandeau (le choix est mémorisé page par page).
 
 ## Risques majeurs
 La page présente quatre indicateurs (nombre, part des risques rattachés, part des risques majeurs cotés, propriétaires) et trois vues : **Cartes**, **Carte** (matrice probabilité × impact) et **Tableau**. Vous pouvez filtrer par niveau ou par catégorie, chercher, y compris dans les risques rattachés, et trier. Chaque carte montre la répartition des risques rattachés par niveau, leur couverture par des contrôles, les actions et incidents, et la **prochaine étape** recommandée.

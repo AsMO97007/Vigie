@@ -6,7 +6,7 @@
 <title>Vigie Contrôle Interne</title>
 <meta name="description" content="Pilotage du contrôle interne : risques, contrôles, tests, plans d'action, conformité, équipe, formations et veille.">
 <meta name="theme-color" content="#003865">
-<script>window.VIGIE_VERSION = "7.0 du 3 décembre 2026";</script>
+<script>window.VIGIE_VERSION = "7.1 du 4 décembre 2026";</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -1786,6 +1786,9 @@ tr.grouprow .sub{color:var(--muted) !important; opacity:1}
 .mini-mx i.on{opacity:1; outline:2px solid var(--ink); outline-offset:0}
 @media (max-width:900px){ .cp-steps{grid-template-columns:repeat(2,minmax(0,1fr))} .cp-st::after{display:none} }
 @media (max-width:560px){ .cp-two{grid-template-columns:1fr} .gr-row{grid-template-columns:1fr} }
+.imp-fus{align-items:flex-start; background:var(--accent-soft); border-radius:10px; padding:10px 12px; margin-top:8px; line-height:1.45}
+.imp-fus input{margin-top:3px; flex:none}
+.imp-warn{margin:6px 0 0; padding:8px 12px; border-radius:10px; background:var(--crit-soft); color:var(--crit); font-size:.86rem; font-weight:600}
 /* ---- identification des risques majeurs ---- */
 .mj-opts{display:flex; flex-wrap:wrap; gap:12px 22px; padding:12px 22px; border-bottom:1px solid var(--line); background:var(--surface-2)}
 .mj-opts > div{display:flex; flex-direction:column; gap:6px}
@@ -8707,6 +8710,70 @@ function toCat(v, def){ const s=norm(v); if(!s) return def; if(/strateg/.test(s)
 function toProc(v){ const s=String(v||"").trim(); if(!s) return ""; const n=norm(s); return PROCESSUS.find(p=>norm(p)===n) || PROCESSUS.find(p=>n.includes(norm(p).split(/[ &]/)[0])) || s; }
 function toTrait(v){ const n=norm(v); return /redu|attenu|maitris/.test(n)?"Réduire":/accep|toler/.test(n)?"Accepter":/transf|assur/.test(n)?"Transférer":/evit|supprim|arret/.test(n)?"Éviter":""; }
 let IMP=null;
+
+/* ---------- import : appliquer les regroupements et supprimer les risques absents ---------- */
+function lireFusions(sheets){
+  for(const s of sheets){
+    for(let h=0; h<Math.min(5,s.rows.length); h++){
+      const H=s.rows[h].map(x=>norm(String(x||"")));
+      const io=H.findIndex(x=>/ref.*origine/.test(x)), id=H.findIndex(x=>/^decision/.test(x)), ic=H.findIndex(x=>/regroupe dans/.test(x));
+      if(io>=0 && id>=0 && ic>=0){
+        const L=s.rows.slice(h+1).map(r=>({orig:String(r[io]||"").trim(), decision:String(r[id]||"").trim(), cible:String(r[ic]||"").trim()})).filter(x=>x.orig && /regroup|retir/i.test(x.decision));
+        if(L.length) return {sheet:s.n, L};
+      }
+    }
+  }
+  return null;
+}
+const impCle = r => [norm(r.ref||""), norm(r.titre||"")];
+function impPlan(R){
+  const refs=new Set(R.map(r=>norm(r.ref)).filter(Boolean)), tits=new Set(R.map(r=>norm(r.titre)));
+  const dansFichier = x => (x.ref && refs.has(norm(x.ref))) || tits.has(norm(x.titre));
+  const byRef = ref => S.risques.find(x=>norm(x.ref)===norm(ref));
+  const plan=new Map();
+  if(IMP.fusions && IMP.fus!==false){
+    IMP.fusions.L.forEach(f=>{ const o=byRef(f.orig); if(!o || (o.ref && refs.has(norm(o.ref)))) return; const c=f.cible?byRef(f.cible):null; plan.set(o.id, c && c.id!==o.id ? c.id : ""); });
+  }
+  const absents=S.risques.filter(x=>!dansFichier(x) && !plan.has(x.id));
+  if(IMP.suppr) absents.forEach(x=>plan.set(x.id,""));
+  return {plan, absents:IMP.suppr?[]:absents};
+}
+function impFusionOpts(R){
+  const {plan, absents}=impPlan(R);
+  const nFus = IMP.fusions ? IMP.fusions.L.filter(f=>{ const o=S.risques.find(x=>norm(x.ref)===norm(f.orig)); return o && plan.has(o.id); }).length : 0;
+  let h="";
+  if(IMP.fusions){
+    const n = IMP.fus===false ? IMP.fusions.L.filter(f=>S.risques.some(x=>norm(x.ref)===norm(f.orig))).length : nFus;
+    if(n) h+=`<label class="check imp-fus"><input type="checkbox" id="impFus" ${IMP.fus!==false?"checked":""}> <span><b>Appliquer les regroupements de l'onglet « ${esc(IMP.fusions.sheet)} »</b> : supprimer de Vigie ${n} ${plural(n,"risque regroupé ou retiré","risques regroupés ou retirés")}, après avoir reporté leurs contrôles, plans d'action, incidents, indicateurs et procédures sur le risque qui les remplace.</span></label>`;
+  }
+  const nAbs = IMP.suppr ? [...plan.values()].length - nFus : absents.length;
+  if(nAbs>0) h+=`<label class="check imp-fus"><input type="checkbox" id="impSuppr" ${IMP.suppr?"checked":""}> <span>Supprimer aussi de Vigie ${IMP.suppr?"les":"les"} ${nAbs} ${plural(nAbs,"autre risque absent","autres risques absents")} de ce fichier (remplacement complet du registre).</span></label>${IMP.suppr?`<p class="imp-warn">Ces ${nAbs} risques seront supprimés. Les contrôles, plans d'action, incidents et indicateurs qui leur étaient liés seront conservés mais ne seront plus rattachés à un risque.</p>`:""}`;
+  return h;
+}
+async function impNettoyer(R, btn){
+  const {plan}=impPlan(R); if(!plan.size) return 0;
+  const now=nowIso(); let n=0;
+  for(const [id,cid] of plan){
+    const o=byId("risques",id); if(!o) continue;
+    if(btn) btn.textContent=`Nettoyage… ${n+1}/${plan.size}`;
+    for(const col of ["controles","actions","incidents","kri"]){
+      for(const x of (S[col]||[]).filter(x=>x.risqueId===id)) await W.update(col, x.id, {risqueId:cid||"", modifieLe:now});
+    }
+    if(cid){
+      const c=byId("risques",cid);
+      if(c){ const upd={}; const docs=[...new Set([...(c.documentIds||[]), ...(o.documentIds||[])])]; if(docs.length!==(c.documentIds||[]).length) upd.documentIds=docs; if(!c.majeurId && o.majeurId) upd.majeurId=o.majeurId; if(Object.keys(upd).length) await W.update("risques", cid, {...upd, modifieLe:now}); }
+    }
+    await W.del("risques", id); n++;
+  }
+  logHist("risques","",{titre:`${n} ${plural(n,"risque supprimé","risques supprimés")} (regroupés, retirés ou absents) lors de l'import de ${IMP.file}`},"suppression");
+  return n;
+}
+document.addEventListener("change", e=>{
+  const t=e.target; if(!(t instanceof Element) || !IMP) return;
+  if(t.id==="impFus"){ IMP.fus=t.checked; showImport(); }
+  if(t.id==="impSuppr"){ IMP.suppr=t.checked; showImport(); }
+});
+
 function importRisques(){ const i=document.createElement("input"); i.type="file"; i.accept=".xlsx,.xls,.xlsm,.csv,.ods"; i.onchange=()=>{ const f=i.files&&i.files[0]; if(f) readImport(f); }; i.click(); }
 async function readImport(file){
   panel(`<div class="xp-head"><div><div class="eyebrow">Import Excel</div><h2>Lecture de ${esc(file.name)}…</h2></div></div><div class="loading"><span></span><span></span><span></span></div>`, "narrow");
@@ -8715,7 +8782,7 @@ async function readImport(file){
     const sheets=wb.SheetNames.map(n=>({n, rows:XLSX.utils.sheet_to_json(wb.Sheets[n], {header:1, defval:"", blankrows:false})})).filter(s=>s.rows.length);
     if(!sheets.length) throw new Error("vide");
     const best=sheets.slice().sort((a,b)=>b.rows.length-a.rows.length)[0];
-    IMP={file:file.name, sheets, sheet:best.n}; prepImport(); showImport();
+    IMP={file:file.name, sheets, sheet:best.n}; IMP.fusions=lireFusions(sheets); prepImport(); showImport();
   }catch(e){ panel(`<div class="xp-head"><div><div class="eyebrow">Import Excel</div><h2>Fichier illisible</h2></div><button class="btn ghost" data-close-ov aria-label="Fermer">✕</button></div><p style="padding:0 22px 22px">Vigie n'a pas pu lire ce fichier. Enregistrez-le au format Excel (.xlsx) puis réessayez.</p>`, "narrow"); }
 }
 function prepImport(){
@@ -8745,7 +8812,7 @@ function showImport(){
       <h3 class="h3s">Correspondance des colonnes</h3><p class="sub" style="margin:0 0 8px">Vigie a reconnu les colonnes de votre fichier. Corrigez si besoin ; seule « Intitulé du risque » est obligatoire.</p>
       <div class="impmap">${IMP.headers.map((h,i)=>`<label><span>${esc(h||`Colonne ${i+1}`)}</span><select data-imp-col="${i}">${IMP_TARGETS.map(([v,l])=>`<option value="${v}" ${IMP.map[i]===v?"selected":""}>${esc(l)}</option>`).join("")}</select></label>`).join("")}</div>
       <div class="impopts"><div class="field half"><label for="impCat">Catégorie si elle manque ou n'est pas reconnue</label><select id="impCat">${CATEGORIES.map(c=>`<option ${IMP.defCat===c?"selected":""}>${esc(c)}</option>`).join("")}</select></div>
-        <label class="check"><input type="checkbox" id="impUpd" ${IMP.upd?"checked":""}> Mettre à jour les risques déjà présents (même référence ou même intitulé)</label></div>
+        <label class="check"><input type="checkbox" id="impUpd" ${IMP.upd?"checked":""}> Mettre à jour les risques déjà présents (même référence ou même intitulé)</label>${impFusionOpts(R)}</div>
       <h3 class="h3s">Aperçu</h3>
       <div class="tablewrap" style="box-shadow:none"><table class="data" style="min-width:720px"><thead><tr><th>Réf.</th><th>Risque</th><th>Catégorie</th><th>Processus</th><th>P × I</th><th>Résiduel</th></tr></thead><tbody>${R.slice(0,8).map(r=>`<tr><td class="mono">${esc(r.ref||"auto")}</td><td><b>${esc(r.titre)}</b>${r.majeur?`<span class="sub">Majeur : ${esc(r.majeur)}</span>`:""}</td><td>${esc(r.categorie)}</td><td>${esc(r.processus||"—")}</td><td>${scoreChip((r.proba||0)*(r.impact||0))}</td><td>${scoreChip((r.probaR||0)*(r.impactR||0))}</td></tr>`).join("")}</tbody></table></div>
       ${R.length>8?`<p class="sub">… et ${R.length-8} autres.</p>`:""}
@@ -8771,7 +8838,7 @@ async function runImport(btn){
       else { let ref = r.ref && !usedRefs.has(r.ref) ? r.ref : next(); while(usedRefs.has(ref)) ref=next(); usedRefs.add(ref); await W.add("risques", {...body, ref, exemple:false, creeLe:now, modifieLe:now}); ok++; }
     }
     logHist("risques","",{titre:`${ok} ${plural(ok,"risque ajouté","risques ajoutés")} et ${upd} ${plural(upd,"mis à jour","mis à jour")} depuis ${IMP.file}`},"import");
-    closeOverlay(); IMP=null; toast(`${ok} ${plural(ok,"risque importé","risques importés")}${upd?`, ${upd} ${plural(upd,"mis à jour","mis à jour")}`:""}`);
+    const sup=await impNettoyer(R, btn); closeOverlay(); IMP=null; toast(`${sup?`${sup} ${plural(sup,"risque supprimé","risques supprimés")} · `:""}${ok} ${plural(ok,"risque importé","risques importés")}${upd?`, ${upd} ${plural(upd,"mis à jour","mis à jour")}`:""}`);
   }catch(e){ btn.disabled=false; btn.textContent="Réessayer"; toast(`Import interrompu après ${ok+upd} risques. Réessayez : les risques déjà importés seront mis à jour.`); }
 }
 async function modeleExcel(){ return rgModele();

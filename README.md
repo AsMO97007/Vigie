@@ -88,6 +88,15 @@ Vous pouvez aussi déposer ce dossier d'application lui-même dans SharePoint, �
 
 Réimporter le classeur met à jour les libellés, critères et personnes **sans effacer** les résultats déjà saisis. Le classeur n'est jamais copié sur GitHub : son contenu est enregistré uniquement dans le dossier partagé de l'équipe.
 
+## Réimporter un registre affiné ou remplacer le registre
+
+L'import met à jour les risques présents dans le fichier (même référence ou même intitulé) et ajoute les nouveaux. Il ne supprime rien, sauf si vous cochez l'une de ces options :
+
+- **Appliquer les regroupements**, proposée quand le fichier contient un onglet « Regroupés et retirés » (colonnes « Réf. d'origine », « Décision », « Regroupé dans (réf.) »). Pour chaque risque regroupé, Vigie reporte d'abord ses contrôles, plans d'action, incidents, indicateurs et procédures sur le risque qui le remplace, puis le supprime. Un risque retiré est supprimé, et ses éléments liés sont conservés sans rattachement.
+- **Supprimer les risques absents de ce fichier**, pour remplacer complètement le registre. Les éléments liés aux risques supprimés sont conservés sans rattachement.
+
+Après un nettoyage, relancez « Identifier les risques majeurs » avec la portée « Tout refaire ».
+
 ## Stratégie de traitement des risques
 
 Dans la fiche d'un risque, le choix de la stratégie fait apparaître les informations qui lui sont propres :

@@ -6,7 +6,7 @@
 <title>Vigie Contrôle Interne</title>
 <meta name="description" content="Pilotage du contrôle interne : risques, contrôles, tests, plans d'action, conformité, équipe, formations et veille.">
 <meta name="theme-color" content="#003865">
-<script>window.VIGIE_VERSION = "7.1 du 4 décembre 2026";</script>
+<script>window.VIGIE_VERSION = "7.2 du 4 décembre 2026";</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -1789,6 +1789,19 @@ tr.grouprow .sub{color:var(--muted) !important; opacity:1}
 .imp-fus{align-items:flex-start; background:var(--accent-soft); border-radius:10px; padding:10px 12px; margin-top:8px; line-height:1.45}
 .imp-fus input{margin-top:3px; flex:none}
 .imp-warn{margin:6px 0 0; padding:8px 12px; border-radius:10px; background:var(--crit-soft); color:var(--crit); font-size:.86rem; font-weight:600}
+.au{display:grid; gap:14px}
+.au-c{border:1px solid var(--line); border-radius:14px; padding:14px 16px; background:var(--surface)}
+.au-c h3{margin:0 0 4px; font-size:15px}
+.au-c .sub{margin:0 0 10px; font-size:13.5px; line-height:1.5}
+.au-top{margin:0; padding-left:22px; display:grid; gap:6px}
+.au-top li{display:grid; grid-template-columns:1fr auto; gap:2px 10px; align-items:center}
+.au-top li .linkbtn{text-align:left; font-size:13.5px}
+.au-top li small{grid-column:1/-1; color:var(--muted); font-size:12px}
+.au-s{font-weight:700; font-size:12px; min-width:28px; text-align:center; padding:2px 8px; border-radius:999px; background:var(--surface-2)}
+.au-bars{display:grid; grid-template-columns:repeat(12,1fr); gap:6px; align-items:end; margin:4px 0 12px}
+.au-bars div{display:flex; flex-direction:column; align-items:center; gap:2px}
+.au-bars span{width:70%; border-radius:6px 6px 2px 2px; background:var(--accent); opacity:.75}
+.au-bars b{font-size:11.5px} .au-bars small{font-size:11px; color:var(--muted)}
 /* ---- identification des risques majeurs ---- */
 .mj-opts{display:flex; flex-wrap:wrap; gap:12px 22px; padding:12px 22px; border-bottom:1px solid var(--line); background:var(--surface-2)}
 .mj-opts > div{display:flex; flex-direction:column; gap:6px}
@@ -8301,7 +8314,7 @@ function cpBar(v){
       ${st(4,"actions","Constats ouverts",ouverts,retard?`${retard} en retard`:"", retard?"crit":"")}
       ${st(5,"actions","Plans d'action clos",clos,"","ok")}
     </div>
-    <div class="cp-cta">${canWrite?`<button class="btn sm" data-new="controles">+ Nouvelle fiche de contrôle</button><button class="btn sm primary" data-cp-new="${NAT_CTL}">+ Réaliser un contrôle</button><button class="btn sm" data-cp-new="${NAT_TEST}">+ Réaliser un test</button>`:""}</div></section>`;
+    <div class="cp-cta">${canWrite?`<button class="btn sm" data-new="controles">+ Nouvelle fiche de contrôle</button><button class="btn sm primary" data-cp-new="${NAT_CTL}">+ Réaliser un contrôle</button><button class="btn sm" data-cp-new="${NAT_TEST}">+ Réaliser un test</button>`:""}<button class="btn sm au-btn" data-au-open>⚡ Automatiser</button></div></section>`;
 }
 
 /* ---------- points d'attention complémentaires ---------- */
@@ -8356,6 +8369,196 @@ document.addEventListener("click", e=>{
   if(t.closest("[data-cp-aide]")){ try{ localStorage.setItem(CP_LS, localStorage.getItem(CP_LS)==="0"?"1":"0"); }catch(_){} render(); return; }
   const ia=t.closest("[data-ins-act]"); if(ia){ const [v,i]=ia.dataset.insAct.split(":"); const x=(INS_CACHE[v]||[])[+i]; if(x && x.act && x.act.k==="codes"){ e.stopPropagation(); attribuerCodes(); } }
 }, true);
+
+/* ---------- automatisations du contrôle : surveillance, fiches, plan annuel, import ---------- */
+function survScore(r){
+  const c=cur(r)||0, I=r.impactR||r.impact||0, why=[]; let s=c;
+  if(c>=15) why.push(`criticité ${c} : critique`); else if(c>=10) why.push(`criticité ${c} : élevée`);
+  if(I>=5){ s+=4; why.push("impact maximal"); }
+  const K=S.controles.filter(k=>k.risqueId===r.id);
+  if(norm(r.maitrise||"")==="insuffisant"){ s+=3; why.push("maîtrise insuffisante"); }
+  else if(!K.length && !String(r.controleN1||"").trim()){ s+=3; why.push("aucun contrôle"); }
+  else if(!K.length){ s+=1; why.push("pas de fiche de contrôle"); }
+  const T=S.tests.filter(t=>K.some(k=>k.id===t.controleId) && !["Planifié","En cours"].includes(t.resultat)).sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")));
+  if(T[0]?.resultat==="Inefficace"){ s+=3; why.push("dernier contrôle inefficace"); }
+  else if(T[0]?.resultat==="Partiellement efficace"){ s+=2; why.push("dernier contrôle avec écarts"); }
+  const late=S.actions.filter(a=>isLate(a) && (a.risqueId===r.id || K.some(k=>k.id===a.controleId))).length;
+  if(late){ s+=2; why.push(`${late} ${plural(late,"action en retard","actions en retard")}`); }
+  if(r.categorie==="Fraude et corruption"){ s+=1; why.push("risque de fraude"); }
+  return {s, why, c};
+}
+function survListe(){
+  return S.risques.map(r=>({r, ...survScore(r)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s||b.c-a.c||sortRef(a.r,b.r));
+}
+function survNiveau(i, s){ return i<10 || s>=15 ? "renforcée" : s>=9 ? "régulière" : "standard"; }
+
+/* modèles par catégorie pour les fiches générées */
+const AUTO_MOD = {
+  "Fraude et corruption":{type:"Préventif",nature:"Manuel",freq:"À chaque opération",preuve:"Pièces vérifiées et validation par une seconde personne",ech:"25 opérations par an",anom:"Bloquer l'opération et alerter le directeur financier ou le référent conformité.",pts:["La pièce justificative est présente et authentique","La validation est faite par une personne habilitée","La personne qui valide n'est pas celle qui saisit","L'anomalie éventuelle est documentée et escaladée"]},
+  "Financier et comptable":{type:"Détectif",nature:"Manuel",freq:"Mensuelle",preuve:"Justification et revue visée",ech:"Toute la population à la clôture",anom:"Corriger avant l'arrêté et informer le responsable comptable.",pts:["La justification est préparée dans les délais","Elle est revue par une personne différente du préparateur","Les écarts sont expliqués et corrigés","La revue est datée et visée"]},
+  "Systèmes d'information et cyber":{type:"Détectif",nature:"Semi-automatique",freq:"Trimestrielle",preuve:"Extraction ou rapport outil annoté et validé",ech:"Toute la population des outils sensibles",anom:"Ouvrir un incident et corriger sous 7 jours.",pts:["Le périmètre couvert est complet","Les anomalies détectées sont traitées dans les délais","Les exceptions sont validées et datées","La preuve est archivée"]},
+  "Conformité et juridique":{type:"Préventif",nature:"Manuel",freq:"Semestrielle",preuve:"Registre à jour et revues datées",ech:"Tous les dossiers actifs",anom:"Alerter le juridique et régulariser sous 30 jours.",pts:["Le registre est complet et à jour","Chaque obligation ou échéance a un responsable","Les décisions sont prises dans les délais","La preuve de conformité est archivée"]},
+  "Ressources humaines":{type:"Détectif",nature:"Manuel",freq:"Semestrielle",preuve:"Dossiers et validations tracés",ech:"10 dossiers par semestre",anom:"Régulariser et informer les ressources humaines.",pts:["Le dossier est complet","Les validations requises sont obtenues avant action","Les délais sont respectés","Les situations à risque sont escaladées"]},
+  "Stratégique":{type:"Préventif",nature:"Manuel",freq:"Semestrielle",preuve:"Dossier justifié et décision du comité de direction",ech:"Toutes les décisions de la période",anom:"Reporter la décision jusqu'à justification.",pts:["La décision repose sur un dossier justifié","Elle est validée au bon niveau","Les hypothèses sont suivies dans le temps","Les écarts sont arbitrés"]},
+  "RSE et environnement":{type:"Détectif",nature:"Manuel",freq:"Semestrielle",preuve:"Indicateurs et preuves de conformité",ech:"Tous les sites",anom:"Définir une action corrective.",pts:["Les obligations applicables sont identifiées","Les indicateurs sont suivis","Les écarts sont traités","La preuve est archivée"]},
+  "Opérationnel":{type:"Préventif",nature:"Manuel",freq:"Trimestrielle",preuve:"Check-list ou fiche de contrôle signée",ech:"5 opérations par trimestre",anom:"Arrêter ou corriger l'opération et informer le responsable.",pts:["La procédure prévue est appliquée","Les personnes intervenant sont habilitées","Les contrôles prévus sont tracés","Les anomalies sont déclarées et traitées"]},
+};
+const autoMod = r => AUTO_MOD[r.categorie] || AUTO_MOD["Opérationnel"];
+const tronque = (s,n) => { s=String(s||"").replace(/\s+/g," ").trim(); return s.length>n ? s.slice(0,n-1).replace(/\s\S*$/,"")+"…" : s; };
+function autoFiche(r){
+  const m=autoMod(r), {s}=survScore(r);
+  const ex=String(r.controleN1||"").replace(/\r/g,"").trim();
+  const court=tronque(String(r.titre||"").replace(/^risques?\s+(de|d'|du|des|que)\s*/i,""),80);
+  const etapes = ex ? ex.split(/\s*[;\n]\s*|\.\s+/).map(x=>x.replace(/^(PROPOSÉ|EXISTANT[^:]*)\s*:\s*/i,"").trim()).filter(x=>x.length>8 && !/^(à confirmer|déclaré pcif)/i.test(x)).slice(0,6) : [];
+  const steps = etapes.length>=2 ? etapes : ["Sélectionner l'échantillon de la période","Vérifier chaque point de la grille","Documenter les écarts et la preuve"];
+  return { titre: ex && etapes[0] ? tronque(etapes[0],110) : `Contrôle : ${court}`, risqueId:r.id, typeProcessus:r.typeProcessus||"", processusDetail:r.processusDetail||r.macroProcessus||"",
+    objectif:`S'assurer que le risque « ${court} » est maîtrisé : les opérations concernées respectent la procédure et les anomalies sont détectées à temps.`,
+    description: ex ? `Contrôle déclaré dans le registre des risques : ${tronque(ex,400)}` : "",
+    modeOperatoire: steps.map((x,i)=>`${i+1}. ${x[0].toUpperCase()+x.slice(1)}`).join("\n"), pointsControle:m.pts.join("\n"),
+    type:m.type, nature:m.nature, frequence:m.freq, proprietaire:r.proprietaire||"", preuve:m.preuve, echantillonnage:m.ech, traitementAnomalies:m.anom,
+    cle: s>=12 || (cur(r)||0)>=10, auto:true };
+}
+
+/* plan de contrôle : nombre de réalisations par an selon la priorité et la fréquence */
+function planNb(k){
+  const r=byId("risques",k.risqueId); const s=r?survScore(r).s:0;
+  const prio = k.cle || s>=12 ? 4 : s>=8 ? 2 : 1;
+  const maxF = k.frequence==="Annuelle" ? 1 : k.frequence==="Semestrielle" ? 2 : 4;
+  return {n:Math.max(1,Math.min(prio,maxF)), s, r};
+}
+function planCalcul(){
+  const deb=new Date(TODAY.getFullYear(), TODAY.getMonth()+1, 1), fin=new Date(deb); fin.setFullYear(fin.getFullYear()+1);
+  const dI=iso(deb), fI=iso(fin);
+  const charge=Array(12).fill(0), L=[];
+  const K=S.controles.slice().map(k=>({k, ...planNb(k)})).sort((a,b)=>b.s-a.s||sortRef(a.k,b.k));
+  K.forEach(({k,n,s,r})=>{
+    const deja=S.tests.filter(t=>t.controleId===k.id && ["Planifié","En cours"].includes(t.resultat) && String(t.date||"")>=dI && String(t.date||"")<fI).length;
+    const pas=12/n;
+    for(let j=deja;j<n;j++){
+      let m0=Math.round(j*pas), best=m0;
+      for(let d=0; d<Math.ceil(pas); d++){ const m=(m0+d)%12; if(charge[m]<charge[best]) best=m; }
+      charge[best]++;
+      const d=new Date(deb.getFullYear(), deb.getMonth()+best, 5+((L.length*3)%20));
+      const test = (k.cle||s>=12) && j===0;
+      L.push({k, r, s, date:iso(d), mois:best, test});
+    }
+  });
+  return {L, charge, deb, fin};
+}
+
+let AUTO_PLAN=null, AUTO_FIC=null;
+function autoPanel(){
+  const top=survListe().slice(0,10);
+  const sans=S.risques.filter(r=>!S.controles.some(k=>k.risqueId===r.id));
+  const P=planCalcul(); AUTO_PLAN=P;
+  const mois=[...Array(12)].map((_,i)=>new Date(P.deb.getFullYear(), P.deb.getMonth()+i, 1).toLocaleDateString("fr-FR",{month:"short"}).replace(".",""));
+  const mx=Math.max(1,...P.charge);
+  const nT=P.L.filter(x=>x.test).length;
+  panel(`<div class="xp-head"><div><div class="eyebrow">Automatisations</div><h2>Piloter le contrôle en quelques clics</h2></div><button class="btn ghost" data-close-ov aria-label="Fermer">✕</button></div>
+  <div class="xp-body au">
+    <section class="au-c"><h3>1. Ce qu'il faut surveiller en priorité</h3>
+      <p class="sub">Vigie classe les risques selon leur criticité résiduelle, l'impact, la qualité de la maîtrise, le résultat des derniers contrôles et les actions en retard.</p>
+      ${top.length?`<ol class="au-top">${top.map((x,i)=>`<li><button class="linkbtn" data-open="risques:${x.r.id}"><b>${esc(x.r.ref||"")}</b> ${esc(tronque(x.r.titre,90))}</button><span class="au-s" title="Score de surveillance">${x.s}</span><small>${esc(x.why.join(" · ")||"—")}</small></li>`).join("")}</ol>`:`<p class="sub">Aucun risque coté pour l'instant.</p>`}
+    </section>
+    <section class="au-c"><h3>2. Créer les fiches de contrôle manquantes</h3>
+      <p class="sub">${sans.length?`<b>${sans.length}</b> ${plural(sans.length,"risque n'a","risques n'ont")} aucune fiche. Vigie rédige une fiche pour chacun à partir du contrôle déclaré dans le registre et d'un modèle adapté à sa catégorie. Vous les relirez ensuite.`:"Chaque risque a au moins une fiche de contrôle."}</p>
+      <div class="actions-row">${sans.length&&canWrite?`<button class="btn sm primary" data-au="fiches">Créer ${sans.length} ${plural(sans.length,"fiche","fiches")}</button>`:""}<button class="btn sm" data-au="import">Importer des fiches depuis Excel</button></div>
+    </section>
+    <section class="au-c"><h3>3. Générer le plan de contrôle des 12 prochains mois</h3>
+      <p class="sub">${S.controles.length&&!P.L.length?"Le plan des 12 prochains mois est complet : chaque fiche a ses réalisations planifiées.":S.controles.length?`<b>${P.L.length}</b> ${plural(P.L.length,"réalisation","réalisations")} à planifier (dont ${nT} ${plural(nT,"test de robustesse","tests de robustesse")}) : chaque trimestre pour les contrôles clés et les risques prioritaires, chaque semestre pour les risques élevés, une fois par an pour les autres. La charge est répartie sur les mois ; les réalisations déjà planifiées sont conservées.`:"Créez d'abord des fiches de contrôle."}</p>
+      ${P.L.length?`<div class="au-bars">${P.charge.map((n,i)=>`<div><span style="height:${Math.round(n/mx*56)+4}px"></span><b>${n}</b><small>${mois[i]}</small></div>`).join("")}</div>`:""}
+      <div class="actions-row">${P.L.length&&canWrite?`<button class="btn sm primary" data-au="plan">Planifier ${P.L.length} ${plural(P.L.length,"réalisation","réalisations")}</button>`:""}</div>
+    </section>
+  </div>
+  <div class="xp-foot"><span class="sub">Rien n'est créé sans votre clic. Tout reste modifiable.</span><button class="btn" data-close-ov>Fermer</button></div>`, "wide");
+}
+async function autoFiches(btn){
+  const sans=S.risques.filter(r=>!S.controles.some(k=>k.risqueId===r.id)); if(!sans.length) return;
+  btn.disabled=true; const now=nowIso(), next=refSeq("controles"); let n=0;
+  for(const r of sans){
+    btn.textContent=`Création… ${n+1}/${sans.length}`;
+    const f=autoFiche(r); if(f.typeProcessus) { f.codeProcessus=procCode(f.typeProcessus, f.processusDetail, "controles", null); f.codeAuto=true; }
+    await W.add("controles", {...f, ref:next(), exemple:false, creeLe:now, modifieLe:now}); n++;
+  }
+  logHist("controles","",{titre:`${n} ${plural(n,"fiche de contrôle créée","fiches de contrôle créées")} automatiquement`},"creation");
+  toast(`${n} ${plural(n,"fiche créée","fiches créées")} : relisez-les dans « Fiches de contrôle »`); autoPanel(); render();
+}
+async function autoPlan(btn){
+  const P=AUTO_PLAN||planCalcul(); if(!P.L.length) return;
+  btn.disabled=true; const now=nowIso(), next=refSeq("tests"); let n=0;
+  for(const x of P.L){
+    btn.textContent=`Planification… ${n+1}/${P.L.length}`;
+    const d=new Date(x.date), q=Math.floor(d.getMonth()/3)+1;
+    const t={ref:next(), controleId:x.k.id, nature:x.test?NAT_TEST:NAT_CTL, date:x.date, resultat:"Planifié", periode:`T${q} ${d.getFullYear()}`, testeur:"", methode:x.test?"Réexécution":"Échantillonnage",
+      commentaire:`Planifié automatiquement${x.r?` (risque ${x.r.ref}, score de surveillance ${x.s})`:""}.`, creerAction:true, grille:[], exemple:false, creeLe:now, modifieLe:now, planAuto:true};
+    if(x.test) t.typeTest="Efficacité opérationnelle";
+    await W.add("tests", t); n++;
+  }
+  logHist("tests","",{titre:`Plan de contrôle généré : ${n} ${plural(n,"réalisation planifiée","réalisations planifiées")}`},"creation");
+  toast(`${n} ${plural(n,"réalisation planifiée","réalisations planifiées")}`); closeOverlay(); go("tests");
+}
+
+/* import des fiches de contrôle depuis Excel */
+function ficheSheet(sheets){
+  for(const s of sheets){ for(let h=0; h<Math.min(6,s.rows.length); h++){
+    const H=s.rows[h].map(x=>norm(String(x||"")));
+    if(H.some(x=>/intitule du controle/.test(x)) && H.some(x=>/points de controle|mode operatoire/.test(x))) return {s, h, H};
+  } }
+  return null;
+}
+const FIC_COLS = [["refRisque",/^ref.*risque|^# id risque/],["titre",/intitule du controle/],["objectif",/^objectif/],["modeOperatoire",/mode operatoire/],["pointsControle",/points de controle/],
+  ["type",/^type$/],["nature",/^nature$/],["frequence",/^frequence/],["proprietaire",/^responsable/],["preuve",/^preuve/],["echantillonnage",/^echantillon/],["traitementAnomalies",/anomalie/],["cle",/controle cle/],
+  ["typeProcessus",/type de processus/],["processusDetail",/^processus$/],["description",/^description|controle existant/]];
+function ficheRows(fs){
+  const idx={}; FIC_COLS.forEach(([k,re])=>{ const i=fs.H.findIndex(x=>re.test(x)); if(i>=0) idx[k]=i; });
+  return fs.s.rows.slice(fs.h+1).map(row=>{ const o={}; Object.entries(idx).forEach(([k,i])=>{ o[k]=String(row[i]??"").replace(/\r/g,"").trim(); }); return o; }).filter(o=>o.titre);
+}
+function autoImportFiches(file, sheets, fs){
+  const R=ficheRows(fs);
+  R.forEach(o=>{ o.risque=S.risques.find(r=>norm(r.ref)===norm(o.refRisque)); o.exist=S.controles.find(k=>norm(k.titre)===norm(o.titre) && (!o.risque || k.risqueId===o.risque.id)); });
+  const sansR=R.filter(o=>!o.risque).length, maj=R.filter(o=>o.exist).length;
+  AUTO_FIC={file, R};
+  panel(`<div class="xp-head"><div><div class="eyebrow">Import Excel · ${esc(file)}</div><h2>${R.length} ${plural(R.length,"fiche de contrôle reconnue","fiches de contrôle reconnues")}</h2></div><button class="btn ghost" data-close-ov aria-label="Fermer">✕</button></div>
+  <div class="xp-body"><ul class="impnotes"><li>${R.length-sansR} ${plural(R.length-sansR,"fiche sera reliée à son risque","fiches seront reliées à leur risque")} grâce à la référence du risque.</li>${sansR?`<li>${sansR} ${plural(sansR,"fiche n'a","fiches n'ont")} pas de risque correspondant dans Vigie : ${plural(sansR,"elle sera importée","elles seront importées")} sans lien, à relier ensuite.</li>`:""}${maj?`<li>${maj} ${plural(maj,"fiche existe","fiches existent")} déjà (même intitulé, même risque) : ${plural(maj,"elle sera mise à jour","elles seront mises à jour")}.</li>`:""}</ul>
+    <div class="tablewrap" style="box-shadow:none"><table class="data" style="min-width:640px"><thead><tr><th>Risque</th><th>Fiche de contrôle</th><th>Fréquence</th><th>Clé</th></tr></thead><tbody>${R.slice(0,8).map(o=>`<tr><td>${esc(o.refRisque||"—")}</td><td>${esc(tronque(o.titre,90))}</td><td>${esc(o.frequence||"")}</td><td>${/^(oui|x|1|vrai|true)/i.test(o.cle||"")?"✓":""}</td></tr>`).join("")}</tbody></table></div>
+    ${R.length>8?`<p class="sub">… et ${R.length-8} autres.</p>`:""}</div>
+  <div class="xp-foot"><span></span><span class="actions-row"><button class="btn" data-close-ov>Annuler</button><button class="btn primary" data-au="ficgo" ${R.length&&canWrite?"":"disabled"}>Importer</button></span></div>`, "wide");
+}
+async function autoImportGo(btn){
+  const {R,file}=AUTO_FIC||{}; if(!R) return; btn.disabled=true; const now=nowIso(), next=refSeq("controles"); let a=0,u=0;
+  const opts=(k,v)=>{ const f=SCHEMA.controles.fields.find(x=>x.k===k); if(!f||!f.o||!v) return v; return f.o.find(o=>norm(o)===norm(v)) || f.o.find(o=>norm(o).startsWith(norm(v).slice(0,5))) || v; };
+  for(const o of R){
+    btn.textContent=`Import… ${a+u+1}/${R.length}`;
+    const body={titre:o.titre, risqueId:o.risque?.id||"", objectif:o.objectif, modeOperatoire:o.modeOperatoire, pointsControle:o.pointsControle, type:opts("type",o.type), nature:opts("nature",o.nature), frequence:opts("frequence",o.frequence),
+      proprietaire:o.proprietaire, preuve:o.preuve, echantillonnage:o.echantillonnage, traitementAnomalies:o.traitementAnomalies, cle:/^(oui|x|1|vrai|true)/i.test(o.cle||""), typeProcessus:o.typeProcessus, processusDetail:o.processusDetail, description:o.description};
+    Object.keys(body).forEach(k=>{ if(body[k]===undefined||body[k]==="") delete body[k]; });
+    if(body.typeProcessus && !(o.exist&&o.exist.codeProcessus)){ body.codeProcessus=procCode(body.typeProcessus, body.processusDetail, "controles", o.exist?.id); body.codeAuto=true; }
+    if(o.exist){ await W.update("controles", o.exist.id, {...body, modifieLe:now}); u++; }
+    else { await W.add("controles", {...body, ref:next(), exemple:false, creeLe:now, modifieLe:now}); a++; }
+  }
+  logHist("controles","",{titre:`${a} ${plural(a,"fiche importée","fiches importées")} et ${u} mises à jour depuis ${file}`},"import");
+  closeOverlay(); AUTO_FIC=null; toast(`${a} ${plural(a,"fiche importée","fiches importées")}${u?`, ${u} mises à jour`:""}`); go("controles");
+}
+function importFiches(){ const i=document.createElement("input"); i.type="file"; i.accept=".xlsx,.xls,.xlsm,.csv,.ods"; i.onchange=()=>{ const f=i.files&&i.files[0]; if(f) readImport(f); }; i.click(); }
+
+document.addEventListener("click", e=>{
+  const t=e.target; if(!(t instanceof Element)) return;
+  if(t.closest("[data-au-open]")){ e.stopPropagation(); autoPanel(); return; }
+  const b=t.closest("[data-au]"); if(!b) return; e.stopPropagation();
+  const a=b.dataset.au;
+  if(a==="fiches") autoFiches(b); else if(a==="plan") autoPlan(b); else if(a==="import") importFiches(); else if(a==="ficgo") autoImportGo(b);
+}, true);
+
+/* point d'attention : risques à surveiller en priorité sans réalisation planifiée */
+const _insAuto = insightsFor;
+insightsFor = function(v){
+  const I=_insAuto(v);
+  if((v==="controles"||v==="tests") && loaded.risques && loaded.controles && loaded.tests){
+    const top=survListe().slice(0,10).filter(x=>!S.tests.some(t=>["Planifié","En cours"].includes(t.resultat) && S.controles.some(k=>k.id===t.controleId && k.risqueId===x.r.id)));
+    if(top.length) I.push({lvl:"warn", n:top.length, t:plural(top.length,"risque prioritaire sans contrôle planifié","risques prioritaires sans contrôle planifié"), s:"Ouvrez « Automatiser » pour générer le plan de contrôle.", items:top.map(x=>({col:"risques",id:x.r.id}))});
+  }
+  return I.sort((a,b)=>({crit:0,warn:1,info:2}[a.lvl]-{crit:0,warn:1,info:2}[b.lvl]));
+};
 
 /* ---------- incidents ---------- */
 function incNet(x){ return Math.max(0,(Number(x.perte)||0)-(Number(x.recupere)||0)); }
@@ -8782,6 +8985,7 @@ async function readImport(file){
     const sheets=wb.SheetNames.map(n=>({n, rows:XLSX.utils.sheet_to_json(wb.Sheets[n], {header:1, defval:"", blankrows:false})})).filter(s=>s.rows.length);
     if(!sheets.length) throw new Error("vide");
     const best=sheets.slice().sort((a,b)=>b.rows.length-a.rows.length)[0];
+    const fs=ficheSheet(sheets); if(fs){ autoImportFiches(file.name, sheets, fs); return; }
     IMP={file:file.name, sheets, sheet:best.n}; IMP.fusions=lireFusions(sheets); prepImport(); showImport();
   }catch(e){ panel(`<div class="xp-head"><div><div class="eyebrow">Import Excel</div><h2>Fichier illisible</h2></div><button class="btn ghost" data-close-ov aria-label="Fermer">✕</button></div><p style="padding:0 22px 22px">Vigie n'a pas pu lire ce fichier. Enregistrez-le au format Excel (.xlsx) puis réessayez.</p>`, "narrow"); }
 }

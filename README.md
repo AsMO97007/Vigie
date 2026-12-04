@@ -126,6 +126,16 @@ Vigie suit le processus de contrôle en cinq étapes. Il est affiché en haut de
 
 **Grille de cotation des risques.** Sous chaque échelle de probabilité et d'impact s'affiche la définition du niveau choisi, par exemple « 4 · Plusieurs fois par an ». Une mini-matrice situe le risque. Les seuils financiers proposés pour l'impact sont indicatifs : adaptez-les à votre organisation.
 
+## Automatiser le contrôle
+
+Dans **Fiches de contrôle** ou **Contrôles et tests réalisés**, le bouton **⚡ Automatiser** ouvre trois outils :
+
+1. **Ce qu'il faut surveiller en priorité** : les 10 risques au score de surveillance le plus élevé. Le score part de la criticité résiduelle et ajoute des points pour un impact maximal (+ 4), une maîtrise insuffisante ou l'absence de contrôle (+ 3), un dernier contrôle inefficace (+ 3) ou avec écarts (+ 2), des actions en retard (+ 2) et la fraude (+ 1). Il se met à jour tout seul à chaque contrôle réalisé.
+2. **Créer les fiches de contrôle manquantes** : une fiche pour chaque risque qui n'en a pas, rédigée à partir du contrôle déclaré dans le registre et d'un modèle adapté à la catégorie du risque. On peut aussi **importer des fiches depuis Excel** : Vigie reconnaît un classeur de fiches (colonnes « Intitulé du contrôle » et « Points de contrôle ») et relie chaque fiche à son risque par la référence.
+3. **Générer le plan de contrôle des 12 prochains mois** : chaque trimestre pour les contrôles clés et les risques prioritaires (dont un test de robustesse par an), chaque semestre pour les risques élevés, une fois par an pour les autres, sans dépasser la fréquence propre du contrôle. La charge est répartie mois par mois et les réalisations déjà planifiées sont conservées.
+
+Rien n'est créé sans clic de votre part, et tout reste modifiable.
+
 ## Points d'attention
 
 En haut des pages Risques majeurs, Risques opérationnels, Incidents, Indicateurs, Fiches de contrôle, Contrôles et tests réalisés, Plans d'action et Tâches, Vigie signale ce qui demande une action : risques critiques sans contrôle, risques non cotés, contrôles jamais testés, tests en retard, actions en retard ou sans responsable, indicateurs en alerte… **Voir** liste les éléments concernés, et un clic ouvre leur fiche. **Masquer** replie le bandeau (le choix est mémorisé page par page).

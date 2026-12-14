@@ -6,7 +6,7 @@
 <title>Vigie Contrôle Interne</title>
 <meta name="description" content="Pilotage du contrôle interne : risques, contrôles, tests, plans d'action, conformité, équipe, formations et veille.">
 <meta name="theme-color" content="#003865">
-<script>window.VIGIE_VERSION = "7.4 du 14 décembre 2026";</script>
+<script>window.VIGIE_VERSION = "7.6 du 14 décembre 2026";</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -1944,6 +1944,68 @@ tr.grouprow .sub{color:var(--muted) !important; opacity:1}
 .inc-t .chip{border:1px solid var(--line); background:var(--surface); border-radius:999px; padding:6px 13px; font:inherit; font-size:13px; font-weight:600; color:var(--ink); cursor:pointer}
 .inc-t .chip:hover{border-color:var(--crit); color:var(--crit); background:var(--crit-soft,#FBE4E8)}
 @media (max-width:760px){ .inc-steps{grid-template-columns:1fr} }
+
+/* ---- 7.5 : aperçus de page ---- */
+.ap .ap-a{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+.ap .ap-ic{width:120px; display:grid; place-items:center}
+.ap .pano-l li{line-height:1.5}
+
+/* ---- 7.6 : finitions ---- */
+.drawer.still, .scrim.still{animation:none !important}
+.scale-def{display:block; margin-top:6px; font-size:12.5px; color:var(--ink-2); min-height:1.4em}
+/* aperçus : carte plus douce, roue posée sur un disque */
+body .pano{background:linear-gradient(135deg,var(--surface) 0%,var(--surface) 60%,var(--hero-a,var(--surface-2)) 140%); border-radius:20px; padding:20px 24px}
+body .pano-w{position:relative; padding:10px; border-radius:50%; background:radial-gradient(circle at 50% 50%, var(--surface) 55%, var(--surface-2) 56%)}
+body .pano-w.ap-ic{background:none; border-radius:0}
+body .pano-h b{display:inline-flex; align-items:center; gap:8px}
+body .pano-h b::before{content:""; width:8px; height:8px; border-radius:50%; background:var(--accent)}
+.ap-start{grid-template-columns:140px minmax(0,1fr); background:linear-gradient(120deg,var(--hero-a,var(--surface-2)),var(--surface) 55%,var(--hero-b,var(--surface-2)))}
+.ap-start .pano-l{counter-reset:st}
+.ap-start .pano-l li{padding-left:34px; counter-increment:st}
+.ap-start .pano-l li::before{content:counter(st); width:24px; height:24px; left:0; top:0; display:grid; place-items:center; font-size:12px; font-weight:700; color:var(--accent-ink); background:var(--accent); border-radius:50%}
+#main:has(.ap-start[data-ap="equipe"]) .panel:has(> .empty), #main:has(.ap-start[data-ap="autoeval"]) .panel:has(> .empty){display:none}
+/* états vides plus lisibles */
+body .empty{position:relative}
+body .empty::before{content:""; display:block; width:60px; height:60px; margin:0 auto 14px; border-radius:20px; background:var(--accent-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230088CE' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z'/%3E%3Cpath d='M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z'/%3E%3C/svg%3E") center/30px no-repeat}
+body .tablewrap .empty::before, body .col .empty::before{display:none}
+/* tableau des tâches */
+body .col{background:var(--surface-2); border:1px solid var(--line); border-radius:16px; padding:12px; gap:10px; min-height:220px}
+body .col-h{display:flex; align-items:center; justify-content:space-between; font-weight:700; font-size:13.5px; padding:2px 4px 8px; border-bottom:1px solid var(--line)}
+body .col-h > span:first-child{display:inline-flex; align-items:center; gap:8px}
+body .col-h > span:first-child::before{content:""; width:10px; height:10px; border-radius:50%; background:#5B5FC7}
+body .col[data-col="En cours"] .col-h > span:first-child::before{background:var(--accent)}
+body .col[data-col="Terminée"] .col-h > span:first-child::before{background:var(--ok)}
+body .col-h .n{min-width:24px; text-align:center; padding:1px 8px; border-radius:999px; background:var(--surface); border:1px solid var(--line); font-size:12px}
+body .col.drop{outline:2px dashed var(--accent); outline-offset:-4px; background:var(--accent-soft)}
+body .card{border-radius:12px; transition:transform .15s, box-shadow .15s, border-color .15s}
+body .card:hover{transform:translateY(-2px); box-shadow:var(--sh-2); border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+/* organigramme */
+body .node{transition:transform .15s, box-shadow .15s, border-color .15s; border-radius:16px}
+body .node:hover{transform:translateY(-2px); box-shadow:var(--sh-2); border-color:var(--accent)}
+body .node .avatar, body .node [class*="av"]{box-shadow:0 0 0 3px var(--surface), 0 0 0 5px var(--accent-soft)}
+.org-dd{cursor:grab} .org-dd.dragging{opacity:.45}
+.org-over{outline:2px dashed var(--accent); outline-offset:3px; background:var(--accent-soft) !important}
+.org-loose{border-radius:12px}
+.org-drop-hint{margin-top:14px; padding:12px 14px; border:1.5px dashed var(--line-2); text-align:center; font-size:12.5px; color:var(--muted)}
+body .lane{background:var(--surface-2); border:1px solid var(--line); border-radius:16px; padding:14px; min-height:180px}
+body .lane h3{display:flex; align-items:center; gap:8px}
+body .lane h3::before{content:""; width:10px; height:10px; border-radius:3px; background:var(--accent)}
+body .lane[data-lane="Gouvernance"] h3::before{background:#5B5FC7} body .lane[data-lane="Direction générale"] h3::before{background:#003865}
+body .lane[data-lane="2e ligne"] h3::before{background:#800064} body .lane[data-lane="3e ligne"] h3::before{background:#0E8C8C}
+body .mcard{transition:border-color .15s, box-shadow .15s} body .mcard:hover{border-color:var(--accent); box-shadow:var(--sh-1)}
+/* tableau d'édition de l'organisation */
+.orged-w{overflow:auto; max-height:60vh; border:1px solid var(--line); border-radius:12px}
+.orged{width:100%; border-collapse:collapse; font-size:13px; min-width:880px}
+.orged th{position:sticky; top:0; z-index:1; background:var(--surface-2); text-align:left; padding:8px; font-size:11.5px; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); border-bottom:1px solid var(--line)}
+.orged td{padding:4px 6px; border-bottom:1px solid var(--line)}
+.orged input:not([type=checkbox]), .orged select{width:100%; min-width:110px; padding:6px 8px; border:1px solid transparent; border-radius:8px; background:transparent; font:inherit; color:var(--ink)}
+.orged input:not([type=checkbox]):hover, .orged select:hover{border-color:var(--line)}
+.orged input:focus, .orged select:focus{border-color:var(--accent); background:var(--surface); outline:none}
+.orged tr.new td{background:var(--accent-soft)}
+.orged tr.del td{opacity:.45; text-decoration:line-through}
+/* pages : titres de panneaux et espacements homogènes */
+body .panel-head h2{letter-spacing:-.01em}
+body .kpis .kpi{transition:transform .15s, box-shadow .15s} body .kpis .kpi:hover{transform:translateY(-2px); box-shadow:var(--sh-2)}
 
 /* ---- identification des risques majeurs ---- */
 .mj-opts{display:flex; flex-wrap:wrap; gap:12px 22px; padding:12px 22px; border-bottom:1px solid var(--line); background:var(--surface-2)}
@@ -6393,7 +6455,7 @@ function render(){
   const m = $("#main");
   autoSnapshot();
   const fn = {aujourdhui:renderToday, tableau:renderDashboard, conformite:renderConformite, formations:renderFormations, actualites:renderNews, taches:renderTasks, equipe:renderTeam, majeurs:renderMajeursV2, autoeval:renderAutoeval, sod:renderSod, documents:renderDocuments, evolution:renderEvolution, pcif:(typeof renderPcif==="function"?renderPcif:null)}[view];
-  if(fn){ m.innerHTML = fn(); if(view==="formations") learnMount(); }
+  if(fn){ m.innerHTML = fn(); if(view==="formations") learnMount(); orgDraggable(); }
   else { m.innerHTML = renderListShell(view); renderListBody(); }
 }
 function banners(){
@@ -6403,7 +6465,7 @@ function banners(){
   return b+ex;
 }
 function headerBlock(id, eyebrow, title, lede, right){
-  return `${banners()}${backBar()}<div class="head" style="--c:${NAVC[id]||"var(--accent)"}"><div class="head-l">${tile(id,"lg")}<div><div class="eyebrow">${eyebrow}</div><h1>${title}</h1>${lede?`<p class="lede">${lede}</p>`:""}</div></div><div class="actions-row">${right||""}</div></div>${cpBar(id)}${insightsHtml(id)}`;
+  return `${banners()}${backBar()}<div class="head" style="--c:${NAVC[id]||"var(--accent)"}"><div class="head-l">${tile(id,"lg")}<div><div class="eyebrow">${eyebrow}</div><h1>${title}</h1>${lede?`<p class="lede">${lede}</p>`:""}</div></div><div class="actions-row">${right||""}</div></div>${cpBar(id)}${insightsHtml(id)}${apercuHtml(id)}`;
 }
 
 /* ---------- Aujourd'hui ---------- */
@@ -6698,7 +6760,7 @@ async function setTask(id, patch){
 function renderTeam(){
   const E = S.equipe;
   const head = headerBlock("equipe", `${E.length} ${plural(E.length,"personne")}`, "Équipe et organisation", "Qui fait quoi dans le dispositif de contrôle interne : rattachements, position dans les trois lignes et charge de chacun.",
-    `<div class="seg" role="group" aria-label="Affichage"><button data-org="organigramme" aria-pressed="${orgMode==="organigramme"}">Organigramme</button><button data-org="lignes" aria-pressed="${orgMode==="lignes"}">Trois lignes</button><button data-org="annuaire" aria-pressed="${orgMode==="annuaire"}">Annuaire</button></div>${canWrite?`<button class="btn primary" data-new="equipe">${plus}Ajouter une personne</button>`:""}`);
+    `<div class="seg" role="group" aria-label="Affichage"><button data-org="organigramme" aria-pressed="${orgMode==="organigramme"}">Organigramme</button><button data-org="lignes" aria-pressed="${orgMode==="lignes"}">Trois lignes</button><button data-org="annuaire" aria-pressed="${orgMode==="annuaire"}">Annuaire</button></div>${canWrite&&E.length?`<button class="btn" data-org-edit>${svg('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/>',16,2)}Modifier l'organisation</button>`:""}${canWrite?`<button class="btn primary" data-new="equipe">${plus}Ajouter une personne</button>`:""}`);
   if(!loaded.equipe) return head + '<p class="sub">Chargement…</p>';
   if(!E.length) return head + `<div class="panel"><div class="empty"><b>Présentez votre équipe</b><p>Ajoutez les personnes qui interviennent dans le dispositif : direction, propriétaires de risques, responsables de contrôles, correspondants. Leur charge sera calculée automatiquement.</p>${canWrite?`<button class="btn primary" data-new="equipe">${plus}Ajouter une personne</button>`:""}</div></div>`;
   const badges = m => { const l=loadOf(m); const out=[]; if(l.risques.length) out.push(`<span class="badge" title="Risques possédés">${l.risques.length} R</span>`); if(l.controles.length) out.push(`<span class="badge" title="Contrôles">${l.controles.length} CT</span>`); if(l.actions.length) out.push(`<span class="badge" title="Actions ouvertes">${l.actions.length} A</span>`); if(l.late.length) out.push(`<span class="pill p-crit" title="Actions en retard">${l.late.length}</span>`); return out.join(""); };
@@ -6712,14 +6774,14 @@ function renderTeam(){
     const main = roots.filter(r=>kids(r.id).length).sort((a,b)=>kids(b.id).length-kids(a.id).length);
     const loose = roots.filter(r=>!kids(r.id).length);
     return head + `<section class="panel"><div class="orgwrap">${main.map(r=>`<ul class="tree">${node(r,0)}</ul>`).join('<div style="height:24px"></div>')}</div>
-      ${loose.length?`<div class="panel-head" style="margin:10px 0 10px"><div><h2>Hors hiérarchie</h2><p>Gouvernance, intervenants externes et personnes sans rattachement.</p></div></div><div class="lines3">${loose.map(m=>mcard(m)).join("")}</div>`:""}
+      ${loose.length?`<div class="panel-head" style="margin:10px 0 10px"><div><h2>Hors hiérarchie</h2><p>Gouvernance, intervenants externes et personnes sans rattachement.</p></div></div><div class="lines3 org-loose">${loose.map(m=>mcard(m)).join("")}</div>`:""}${canWrite?`<div class="org-loose org-drop-hint">Glissez une personne sur une autre pour changer son rattachement, ou déposez-la ici pour la détacher. Pour tout modifier d'un coup : « Modifier l'organisation ».</div>`:""}
       <p class="sub" style="margin-top:14px">R : risques possédés · CT : contrôles sous responsabilité · A : actions ouvertes · en rouge : actions en retard.</p></section>`;
   }
   if(orgMode==="lignes"){
     const desc = {"Gouvernance":"Supervise et fixe l'appétence au risque.","Direction générale":"Pilote l'entreprise et porte le dispositif.","1re ligne":"Possède les risques et exécute les contrôles.","2e ligne":"Conçoit le cadre, conseille et surveille.","3e ligne":"Apporte une assurance indépendante.","Externe":"Assurance externe complémentaire."};
     const lanes = ["Gouvernance","Direction générale","1re ligne","2e ligne","3e ligne"];
     const ext = E.filter(m=>m.ligne==="Externe" || !LIGNES.includes(m.ligne));
-    return head + `<div class="lines3">${lanes.map(l=>{ const ms=E.filter(m=>m.ligne===l); return `<section class="lane"><h3>${l}</h3><p>${desc[l]}</p>${ms.map(m=>mcard(m)).join("")||'<p class="sub">Personne.</p>'}</section>`; }).join("")}</div>
+    return head + `<div class="lines3">${lanes.map(l=>{ const ms=E.filter(m=>m.ligne===l); return `<section class="lane" data-lane="${esc(l)}"><h3>${l}</h3><p>${desc[l]}</p>${ms.map(m=>mcard(m)).join("")||'<p class="sub">Personne.</p>'}</section>`; }).join("")}</div>
       ${ext.length?`<section class="panel" style="margin-top:20px"><div class="panel-head"><div><h2>Externes et non positionnés</h2><p>${desc["Externe"]}</p></div></div><div class="lines3">${ext.map(m=>mcard(m)).join("")}</div></section>`:""}`;
   }
   const rows = E.slice().sort((a,b)=>a.nom.localeCompare(b.nom,"fr"));
@@ -7382,6 +7444,7 @@ function paintDrawer(){
   const host=$("#drawerHost");
   if(!drawer){ host.innerHTML=""; return; }
   const {col,id,draft} = drawer, sc=SCHEMA[col], ro=!canWrite && col!=="moi";
+  const prevD=host.querySelector(".drawer"), dKey=col+":"+(id||""), keep=!!(prevD && prevD.dataset.k===dKey), prevTop=keep?(prevD.querySelector(".body")?.scrollTop||0):0;
   const body = sc.fields.map(f=>{
     if(f.sec) return `<div class="section-lbl" ${f.when?`data-when="${f.when[0]}" data-when-v="${[].concat(f.when[1]).join("|")}" ${whenOn(f,draft)?"":"hidden"}`:""}>${f.sec}</div>`;
     if(f.t==="refs") return refsField(f, draft, "drawer", ro);
@@ -7408,8 +7471,8 @@ function paintDrawer(){
   if(col==="risques"){ const a=inh(draft), b=res(draft); computed=`<div class="computed">Criticité inhérente ${scoreChip(a)} ${level(a)?.n||""} <span style="margin-left:auto">Résiduelle ${scoreChip(b)} ${level(b)?.n||""}</span></div>`; }
   const title = drawer.isMe ? "Mon profil" : id ? (col==="equipe"?draft.nom:col==="actualites"?"Modifier l'actualité":`${draft.ref||SCHEMA[col].title}`) : nouveau(col);
   const dl = `<datalist id="peopleDL">${S.equipe.map(m=>`<option value="${esc(m.nom)}">${esc(m.fonction||"")}</option>`).join("")}</datalist>`;
-  host.innerHTML = `<div class="scrim" data-close></div>
-  <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+  host.innerHTML = `<div class="scrim${keep?" still":""}" data-close></div>
+  <aside class="drawer${keep?" still":""}" data-k="${esc(dKey)}" role="dialog" aria-modal="true" aria-labelledby="dTitle">
     <header><div class="hl">${col==="equipe"&&id?avatar(draft,"lg"):tile(sc.view,"lg")}<div><div class="eyebrow">${esc(sc.title)}</div><h2 id="dTitle">${esc(title)}${draft.exemple?' <span class="ex">exemple</span>':""}</h2>${id&&draft.modifiePar?`<span class="sub">Modifié par ${esc(draft.modifiePar)} le ${new Date(draft.modifieLe).toLocaleString("fr-FR",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"})}</span>`:""}</div></div><button class="btn ghost icon" data-close aria-label="Fermer">${svg('<path d="M6 6l12 12M18 6L6 18"/>')}</button></header>
     <form class="body" id="dForm" novalidate>${drawerIntro(col,draft)}${col==="equipe"&&id?workloadBlock(byId("equipe",id)):""}${body}${computed}<div class="err" id="dErr" hidden></div>${relatedBlock(col,id)}${relatedPlus(col,id)}${dl}</form>
     <footer>${id&&canWrite&&!drawer.isMe?`<button class="btn danger ${drawer.armed?"armed":""}" id="dDel">${drawer.armed?"Confirmer la suppression":"Supprimer"}</button>`:"<span></span>"}
@@ -7417,7 +7480,8 @@ function paintDrawer(){
   </aside>`;
   whenApply(sc, draft);
   enhanceDrawer(col, draft);
-  const first = host.querySelector(".body input, .body select, .body textarea"); if(first && !id) first.focus();
+  if(keep){ const bd=host.querySelector(".body"); if(bd) bd.scrollTop=prevTop; }
+  const first = host.querySelector(".body input, .body select, .body textarea"); if(first && !id && !keep) first.focus();
 }
 function workloadBlock(m){ if(!m) return ""; const l=loadOf(m); return `<div class="workload"><div><b>${l.risques.length}</b><small>risques possédés</small></div><div><b>${l.controles.length}</b><small>contrôles</small></div><div><b>${l.actions.length}</b><small>actions ouvertes</small></div><div><b style="${l.late.length?"color:var(--crit)":""}">${l.late.length}</b><small>en retard</small></div></div>`; }
 function relatedBlock(col,id){
@@ -9099,6 +9163,225 @@ function incStart(){
     ${canWrite?`<div class="inc-t"><span class="h3s">Déclarer un incident de type</span><div class="chips">${INC_TYPES.map(t=>`<button class="chip" data-inc-type="${esc(t)}">${esc(t)}</button>`).join("")}</div></div>`:""}</section>`;
 }
 LIST_TOP.incidents = (p=>()=>p()+incStart())(LIST_TOP.incidents);
+/* =========================================================
+   7.5 : un aperçu intelligent en tête de chaque page (roue, lecture, actions)
+   ========================================================= */
+const AP_PAL=["#0088CE","#800064","#0E8C8C","#5B5FC7","#B86A06","#1F8A52","#C8243D","#1F6FB2","#8A939C"];
+const apCol=i=>AP_PAL[i%AP_PAL.length];
+function apGroupes(items, keyFn, order){
+  const keys=order || [...new Set(items.map(keyFn))].sort((a,b)=>a.localeCompare(b,"fr"));
+  return keys.map((k,i)=>({k, L:items.filter(x=>keyFn(x)===k), c:apCol(i)})).filter(g=>g.L.length);
+}
+function apSection(view, D){
+  if(!D) return "";
+  if(PANO_REPLIE.has(view)) return `<button class="ins-pill pano-pill" data-pano="${view}">${svg('<circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.5 6"/>',15,2)}Afficher l'aperçu</button>`;
+  return `<section class="pano ap${D.titre==="Démarrer"?" ap-start":""}" data-ap="${view}">${D.G?`<div class="pano-w">${roue(D.G, D.centre, 210)}</div>`:`<div class="pano-w ap-ic">${tile(view,"xl")}</div>`}
+    <div class="pano-t"><div class="pano-h"><b>${esc(D.titre||"Aperçu")}</b><button class="linkbtn" data-pano="${view}">Masquer</button></div>
+      <ul class="pano-l">${D.lignes.filter(Boolean).map(l=>`<li>${l}</li>`).join("")}</ul>
+      ${D.G?rwLegende(D.G):""}
+      ${D.actions&&D.actions.length?`<div class="ap-a">${D.actions.join("")}</div>`:""}
+      ${D.hint?`<p class="mjh-hint">${D.hint}</p>`:""}</div></section>`;
+}
+const APERCU = {
+  taches(){
+    if(!loaded.taches) return null;
+    const T=S.taches, O=T.filter(taskOpen), late=O.filter(taskLate), sans=O.filter(t=>!t.assigneId), urg=O.filter(t=>["Urgente","Haute"].includes(t.priorite));
+    const autos=urgentItems().filter(x=>x.kind!=="taches" && x.kind!=="sod").length;
+    const PC={"Urgente":"var(--rw-4)","Haute":"var(--rw-3)","Normale":"var(--accent)","Basse":"var(--rw-0)"};
+    const G=TSTAT.map((s,i)=>{ const L=T.filter(t=>(t.statut||"À faire")===s); return {l:s, c:["#5B5FC7","#0088CE","#1F8A52"][i], children:PRIOS.map(p=>({l:`${s} · ${p.toLowerCase()}`, v:L.filter(t=>(t.priorite||"Normale")===p).length, c:PC[p]}))}; });
+    const ch={}; O.forEach(t=>{ if(t.assigneId) ch[t.assigneId]=(ch[t.assigneId]||0)+1; }); const top=Object.entries(ch).sort((a,b)=>b[1]-a[1])[0]; const tm=top&&byId("equipe",top[0]);
+    if(!T.length) return {titre:"Démarrer", lignes:[`Aucune tâche pour l'instant. ${autos?`<b>${autos}</b> ${plural(autos,"alerte du dispositif peut","alertes du dispositif peuvent")} devenir des tâches assignées à l'équipe.`:""}`, "Une tâche peut être liée à un risque, un contrôle ou une action : elle s'ouvre alors en un clic depuis la carte."], actions:canWrite?[`<button class="btn sm primary" data-new="taches">${plus}Première tâche</button>`]:[]};
+    return {titre:"Aperçu", G, centre:{n:O.length, l:plural(O.length,"tâche ouverte","tâches ouvertes")},
+      lignes:[ late.length?`<b class="crit">${late.length}</b> ${plural(late.length,"tâche en retard","tâches en retard")}, ${urg.length} de priorité haute ou urgente.`:`Aucune tâche en retard ; ${urg.length} de priorité haute ou urgente.`,
+        sans.length?`<b>${sans.length}</b> ${plural(sans.length,"tâche n'a","tâches n'ont")} pas de responsable.`:"Chaque tâche ouverte a un responsable.",
+        tm?`La personne la plus sollicitée est <b>${esc(tm.nom)}</b> (${top[1]} ${plural(top[1],"tâche")}).`:"",
+        autos?`<b>${autos}</b> ${plural(autos,"alerte du dispositif","alertes du dispositif")} peuvent être transformées en tâches (bloc « À traiter » ci-dessous).`:""],
+      hint:"Anneau intérieur : statut. Anneau extérieur : priorité."};
+  },
+  equipe(){
+    if(!loaded.equipe) return null;
+    const E=S.equipe, noms=apNomsCites(), libres=noms.filter(n=>!E.some(m=>keysOf(m).includes(norm(n))));
+    const act=canWrite?(libres.length?[`<button class="btn sm primary" data-ap-equipe>Ajouter les ${libres.length} ${plural(libres.length,"responsable cité","responsables cités")}</button>`]:(!E.length?[`<button class="btn sm primary" data-new="equipe">${plus}Ajouter une personne</button>`]:[])):[];
+    if(!E.length) return {titre:"Démarrer", lignes:[libres.length?`Vos risques, contrôles et actions citent déjà <b>${libres.length}</b> ${plural(libres.length,"responsable","responsables")} : ${libres.slice(0,5).map(esc).join(", ")}${libres.length>5?"…":""}.`:"Ajoutez les personnes du dispositif.", "En un clic, Vigie les ajoute à l'équipe : leur charge (risques, contrôles, actions) s'affiche alors partout."], actions:act};
+    const G=apGroupes(E, m=>m.ligne||"Non précisée", [...LIGNES,"Non précisée"]).map(g=>({l:g.k, c:g.c, n:g.L.length, children:g.L.map(m=>{ const l=loadOf(m), n=l.risques.length+l.controles.length+l.actions.length+l.taches.length; return {l:`${m.nom} : ${n} ${plural(n,"élément")}`, v:Math.max(1,n), n, c:g.c, op:l.late.length?1:.6}; })}));
+    const charge=E.map(m=>({m,l:loadOf(m)})).map(x=>({...x, n:x.l.risques.length+x.l.controles.length+x.l.actions.length+x.l.taches.length})).sort((a,b)=>b.n-a.n);
+    const vides=charge.filter(x=>!x.n).length, retard=charge.filter(x=>x.l.late.length);
+    return {titre:"Aperçu", G, centre:{n:E.length, l:plural(E.length,"personne")},
+      lignes:[ charge[0]&&charge[0].n?`<b>${esc(charge[0].m.nom)}</b> porte le plus d'éléments (${charge[0].n} : risques, contrôles, actions et tâches).`:"",
+        retard.length?`<b class="crit">${retard.length}</b> ${plural(retard.length,"personne a","personnes ont")} des actions en retard.`:"Personne n'a d'action en retard.",
+        vides?`${vides} ${plural(vides,"personne n'a","personnes n'ont")} encore aucun élément rattaché.`:"",
+        libres.length?`<b>${libres.length}</b> ${plural(libres.length,"responsable cité","responsables cités")} dans Vigie ${plural(libres.length,"n'est","ne sont")} pas dans l'équipe : ${libres.slice(0,4).map(esc).join(", ")}${libres.length>4?"…":""}.`:""],
+      actions:act, hint:"Anneau intérieur : position dans les trois lignes. Anneau extérieur : chaque personne, d'autant plus large qu'elle porte d'éléments ; foncé si elle a du retard."};
+  },
+  documents(){
+    if(!loaded.documents) return null;
+    const N=S.documents; if(!N.length) return null;
+    const ST=[...new Set(N.map(d=>d.statut||"Brouillon"))];
+    const SC={"En vigueur":"var(--rw-1)","Brouillon":"var(--rw-0)","En révision":"var(--rw-2)","Archivé":"#8A939C","Obsolète":"var(--rw-4)"};
+    const G=apGroupes(N, d=>d.type||"Autre", DOC_TYPES_S).map(g=>({l:g.k, c:g.c, children:ST.map(s=>({l:`${g.k} · ${s.toLowerCase()}`, v:g.L.filter(d=>(d.statut||"Brouillon")===s).length, c:SC[s]||"var(--accent)"}))}));
+    const cov=S.risques.filter(r=>docsOf(r).length).length, crit=S.risques.filter(r=>cur(r)>=15&&!docsOf(r).length), rev=N.filter(docToReview).length, sansP=N.filter(d=>!d.proprietaire).length;
+    return {titre:"Aperçu", G, centre:{n:N.length, l:plural(N.length,"document")},
+      lignes:[`<b>${S.risques.length?Math.round(cov/S.risques.length*100):0} %</b> des risques sont couverts par au moins une procédure (${cov} sur ${S.risques.length}).`,
+        crit.length?`<b class="crit">${crit.length}</b> ${plural(crit.length,"risque critique n'a","risques critiques n'ont")} aucune procédure : ${crit.slice(0,3).map(r=>esc(r.ref)).join(", ")}.`:"Tous les risques critiques sont couverts par une procédure.",
+        rev?`<b>${rev}</b> ${plural(rev,"document est à réviser","documents sont à réviser")} bientôt ou en retard de revue.`:"Aucune revue documentaire en retard.",
+        sansP?`${sansP} ${plural(sansP,"document n'a","documents n'ont")} pas de propriétaire.`:""],
+      hint:"Anneau intérieur : type de document. Anneau extérieur : statut (vert : en vigueur)."};
+  },
+  autoeval(){
+    if(!loaded.campagnes) return null;
+    const C=S.campagnes, keys=S.controles.filter(k=>k.cle);
+    if(!C.length) return {titre:"Démarrer", lignes:[keys.length?`Vous avez <b>${keys.length}</b> ${plural(keys.length,"contrôle clé","contrôles clés")} : une campagne demande à chaque responsable de les évaluer en 5 questions.`:"Marquez d'abord des contrôles clés dans les fiches de contrôle.", "Vous comparez ensuite leurs réponses à vos propres contrôles : un écart signale un contrôle à approfondir."], actions:canWrite&&keys.length?[`<button class="btn sm primary" data-new="campagnes">Lancer une campagne sur les ${keys.length} contrôles clés</button>`]:[`<button class="btn sm" data-go="controles">Aller aux fiches de contrôle</button>`]};
+    const c=C.slice().sort((a,b)=>String(b.creeLe||"").localeCompare(String(a.creeLe||"")))[0], st=aeStats(c);
+    const R=st.reps||[], EV=["Efficace","Partiellement efficace","Inefficace"], EC={"Efficace":"var(--rw-1)","Partiellement efficace":"var(--rw-2)","Inefficace":"var(--rw-4)"};
+    const G=[{l:"Répondu", c:"#0088CE", children:EV.map(e=>({l:`Évalué ${e.toLowerCase()}`, v:R.filter(r=>r.evaluation===e).length, c:EC[e]})).concat([{l:"Répondu sans évaluation", v:R.filter(r=>!EV.includes(r.evaluation)).length, c:"var(--rw-0)"}])},
+      {l:"En attente", c:"#8A939C", children:[{l:"Sans réponse", v:Math.max(0,(st.ids||[]).length-R.length), c:"var(--rw-0)"}]}];
+    const jours=c.dateLimite?Math.round((new Date(c.dateLimite+"T00:00:00")-TODAY)/864e5):null;
+    return {titre:`Campagne « ${c.titre} »`, G, centre:{n:`${st.taux} %`, l:"de réponses"},
+      lignes:[`<b>${R.length}</b> ${plural(R.length,"réponse")} sur ${(st.ids||[]).length} ${plural((st.ids||[]).length,"contrôle")}${jours!=null?` · ${jours>=0?`échéance dans ${jours} ${plural(jours,"jour")}`:`<b class="crit">échéance dépassée de ${-jours} ${plural(-jours,"jour")}</b>`}`:""}.`,
+        `${st.eff||0} ${plural(st.eff||0,"contrôle jugé efficace","contrôles jugés efficaces")} par les répondants.`],
+      hint:"Anneau intérieur : réponses reçues ou en attente. Anneau extérieur : évaluation donnée par le responsable."};
+  },
+  sod(){
+    if(!loaded.sod || !S.sod.length) return null;
+    const D=S.sod, all=D.flatMap(d=>sodConflicts(d).map(x=>({...x,d})));
+    const G=D.map((d,i)=>{ const X=sodConflicts(d); const P={}; X.forEach(x=>P[x.m.nom]=(P[x.m.nom]||0)+1); return {l:d.processus, c:apCol(i), n:X.length, children:Object.keys(P).length?Object.entries(P).map(([n,v])=>({l:`${d.processus} · ${n}`, v, c:"var(--rw-4)", op:.8})):[{l:`${d.processus} · aucun cumul`, v:1, c:"var(--rw-1)", op:.7}]}; });
+    const pers={}; all.forEach(x=>pers[x.m.nom]=(pers[x.m.nom]||0)+1); const top=Object.entries(pers).sort((a,b)=>b[1]-a[1])[0];
+    const nonAff=D.filter(d=>!Object.keys(d.affect||{}).length).length;
+    return {titre:"Aperçu", G, centre:{n:all.length, l:plural(all.length,"cumul incompatible","cumuls incompatibles")},
+      lignes:[all.length?`<b class="crit">${all.length}</b> ${plural(all.length,"cumul de tâches incompatibles","cumuls de tâches incompatibles")} sur ${D.length} ${plural(D.length,"processus","processus")}.`:`Aucun cumul incompatible sur ${D.length} ${plural(D.length,"processus","processus")}.`,
+        top?`La personne qui cumule le plus est <b>${esc(top[0])}</b> (${top[1]} ${plural(top[1],"cumul")}) : une compensation (double validation, revue a posteriori) est à documenter.`:"",
+        nonAff?`${nonAff} ${plural(nonAff,"processus n'a","processus n'ont")} encore personne d'affecté : l'analyse y est incomplète.`:""],
+      hint:"Anneau intérieur : processus. Anneau extérieur : en rouge, les personnes en situation de cumul ; en vert, les processus sans cumul."};
+  },
+  evolution(){
+    if(!Array.isArray(S.historique)) return null;
+    const lim=addDays(-30), H=S.historique.filter(x=>String(x.le||"").slice(0,10)>=lim);
+    const OBJ={risques:"Risques",majeurs:"Risques majeurs",controles:"Fiches de contrôle",tests:"Contrôles et tests",actions:"Plans d'action",incidents:"Incidents",kri:"Indicateurs",documents:"Procédures",taches:"Tâches",equipe:"Équipe"};
+    const AC={creation:"var(--rw-1)",modification:"var(--accent)",suppression:"var(--rw-4)",import:"#5B5FC7"};
+    const G=apGroupes(H, x=>OBJ[x.col]||"Autres").map(g=>({l:g.k, c:g.c, children:["creation","modification","suppression","import"].map(a=>({l:`${g.k} · ${({creation:"créations",modification:"modifications",suppression:"suppressions",import:"imports"})[a]}`, v:g.L.filter(x=>(x.action||"modification")===a).length, c:AC[a]}))}));
+    const P={}; H.forEach(x=>{ if(x.par) P[x.par]=(P[x.par]||0)+1; }); const top=Object.entries(P).sort((a,b)=>b[1]-a[1])[0];
+    const q=quarterKey(), snap=S.instantanes.some(s=>s.periode===q);
+    const fin=new Date(TODAY.getFullYear(), Math.floor(TODAY.getMonth()/3)*3+3, 0), j=Math.round((fin-TODAY)/864e5);
+    return {titre:"Les 30 derniers jours", G:H.length?G:null, centre:{n:H.length, l:plural(H.length,"modification")},
+      lignes:[H.length?`<b>${H.length}</b> ${plural(H.length,"modification")} en 30 jours${top?`, dont ${top[1]} par <b>${esc(top[0])}</b>`:""}.`:"Aucune modification ces 30 derniers jours.",
+        snap?`L'état du trimestre ${esc(qLbl(q))} est enregistré : il servira de point de comparaison.`:`L'état du trimestre ${esc(qLbl(q))} n'est pas encore enregistré${j>=0?` ; le trimestre se termine dans ${j} ${plural(j,"jour")}`:""}. Enregistrez-le pour suivre la progression d'un trimestre à l'autre.`,
+        S.instantanes.length<2?"La courbe se construit trimestre après trimestre : dès le deuxième enregistrement, Vigie affiche ce qui a progressé ou reculé.":""],
+      actions:canWrite&&!snap?[`<button class="btn sm primary" data-snap>Enregistrer l'état du trimestre</button>`]:[],
+      hint:H.length?"Anneau intérieur : type d'élément modifié. Anneau extérieur : créations (vert), modifications (bleu), suppressions (rouge), imports (violet).":""};
+  },
+  actualites(){
+    if(!loaded.actualites || !S.actualites.length) return null;
+    const N=S.actualites, nAct=allVeilleActions().length, lim=addDays(-90), rec=N.filter(n=>String(n.date||"")>=lim).length;
+    const G=apGroupes(N, n=>n.theme||"Autre", THEMES.concat(["Autre"])).map(g=>({l:g.k, c:g.c, children:g.L.map(n=>({l:n.titre, v:1, n:shortD(n.date), c:g.c, op:String(n.date||"")>=lim?1:.45}))}));
+    const top=G.slice().sort((a,b)=>b.children.length-a.children.length)[0];
+    return {titre:"Aperçu de la veille", G, centre:{n:N.length, l:plural(N.length,"actualité")},
+      lignes:[`<b>${rec}</b> ${plural(rec,"actualité","actualités")} sur les 90 derniers jours.`, top?`Le thème le plus suivi est <b>${esc(top.l)}</b> (${top.children.length}).`:"", nAct?`<b>${nAct}</b> ${plural(nAct,"action issue","actions issues")} de la veille à mener : ouvrez le plan d'action de la veille.`:"Aucune action de veille en attente."],
+      hint:"Anneau intérieur : thème. Anneau extérieur : chaque actualité, plus pâle quand elle date de plus de 90 jours."};
+  },
+  incidents(){ return null; }, kri(){ return null; },
+};
+function apNomsCites(){
+  const s=new Set(); const add=v=>{ const t=String(v||"").trim(); if(t && t.length<45 && !/[;\n\/+,]|\bselon\b|\bet\b/i.test(t)) s.add(t); };
+  S.risques.forEach(r=>add(r.proprietaire)); S.majeurs.forEach(m=>add(m.proprietaire)); S.controles.forEach(k=>add(k.proprietaire)); S.actions.forEach(a=>add(a.responsable));
+  return [...s].sort((a,b)=>a.localeCompare(b,"fr"));
+}
+async function apAjouterEquipe(btn){
+  const E=S.equipe, L=apNomsCites().filter(n=>!E.some(m=>keysOf(m).includes(norm(n)))); if(!L.length) return;
+  btn.disabled=true; const now=nowIso();
+  for(const n of L){ const role=S.majeurs.some(m=>m.proprietaire===n)||S.risques.some(r=>r.proprietaire===n)?"Propriétaire de risques":"Responsable de contrôles";
+    await W.add("equipe", {nom:n, fonction:n, alias:n, ligne:/direct(eur|ion) (général|generale)|dg\b/i.test(n)?"Direction générale":"1re ligne", roleCI:role, exemple:false, creeLe:now, modifieLe:now}); }
+  logHist("equipe","",{titre:`${L.length} ${plural(L.length,"personne ajoutée","personnes ajoutées")} depuis les responsables cités`},"creation");
+  toast(`${L.length} ${plural(L.length,"personne ajoutée","personnes ajoutées")} : complétez leur nom et leur rattachement`); render();
+}
+function apercuHtml(id){ const f=APERCU[id]; if(!f) return ""; try{ return apSection(id, f()); }catch(e){ return ""; } }
+/* =========================================================
+   7.6 : édition manuelle de l'organisation, glisser-déposer, définitions des échelles au survol
+   ========================================================= */
+/* survol d'un niveau de cotation : la définition s'affiche sous l'échelle */
+document.addEventListener("mouseover", e=>{
+  const b=e.target instanceof Element && e.target.closest("#drawerHost .scale button"); if(!b) return;
+  const g=b.parentElement, k=g.dataset.scale, D=/^proba/.test(k)?PROBA_D:IMPACT_D, i=Number(b.dataset.val)-1;
+  const d=g.closest(".field")?.querySelector(".scale-def"); if(d) d.textContent=`${i+1} · ${D[i]}`;
+});
+document.addEventListener("mouseout", e=>{
+  const g=e.target instanceof Element && e.target.closest("#drawerHost .scale"); if(!g || (e.relatedTarget && g.contains(e.relatedTarget)) || !drawer) return;
+  const k=g.dataset.scale, D=/^proba/.test(k)?PROBA_D:IMPACT_D, v=Number(drawer.draft[k])||0;
+  const d=g.closest(".field")?.querySelector(".scale-def"); if(d) d.textContent=v?`${v} · ${D[v-1]}`:"Survolez un niveau pour voir sa définition.";
+});
+
+/* ---------- glisser-déposer dans l'organigramme et les trois lignes ---------- */
+let ORG_DRAG=null;
+const orgDescend = (id, anc) => { let m=byId("equipe",id), n=0; while(m && m.managerId && n++<30){ if(m.managerId===anc) return true; m=byId("equipe",m.managerId); } return false; };
+function orgDraggable(){
+  if(view!=="equipe" || !canWrite) return;
+  document.querySelectorAll('#main .node[data-open^="equipe:"], #main .mcard[data-open^="equipe:"]').forEach(n=>{ n.draggable=true; n.classList.add("org-dd"); });
+}
+document.addEventListener("dragstart", e=>{ const n=e.target instanceof Element && e.target.closest(".org-dd"); if(!n) return; ORG_DRAG=n.dataset.open.split(":")[1]; n.classList.add("dragging"); try{ e.dataTransfer.setData("text/plain", ORG_DRAG); e.dataTransfer.effectAllowed="move"; }catch(_){} });
+document.addEventListener("dragend", ()=>{ ORG_DRAG=null; document.querySelectorAll(".org-over,.dragging").forEach(x=>x.classList.remove("org-over","dragging")); });
+function orgCible(t){ return t instanceof Element && (t.closest(".node.org-dd, .mcard.org-dd, .lane[data-lane], .org-loose")); }
+document.addEventListener("dragover", e=>{ if(!ORG_DRAG) return; const c=orgCible(e.target); if(!c) return; e.preventDefault(); document.querySelectorAll(".org-over").forEach(x=>x!==c&&x.classList.remove("org-over")); c.classList.add("org-over"); });
+document.addEventListener("drop", async e=>{
+  if(!ORG_DRAG) return; const c=orgCible(e.target); if(!c) return; e.preventDefault();
+  const id=ORG_DRAG, m=byId("equipe",id); ORG_DRAG=null; if(!m) return; const now=nowIso();
+  if(c.matches(".lane[data-lane]")){ const l=c.dataset.lane; if(m.ligne!==l){ await W.update("equipe", id, {ligne:l, modifieLe:now}); toast(`${m.nom} : ${l}`); } }
+  else if(c.matches(".org-loose")){ if(m.managerId){ await W.update("equipe", id, {managerId:"", modifieLe:now}); toast(`${m.nom} n'a plus de rattachement`); } }
+  else { const cid=c.dataset.open.split(":")[1]; if(cid===id) return;
+    if(orgDescend(cid,id)){ toast("Impossible : cette personne est déjà sous la responsabilité de celle que vous déplacez."); render(); return; }
+    const chef=byId("equipe",cid); await W.update("equipe", id, {managerId:cid, modifieLe:now}); toast(`${m.nom} est maintenant rattaché(e) à ${chef?.nom||""}`); }
+  render();
+});
+
+/* ---------- modifier l'organisation dans un tableau ---------- */
+let ORG_ED=null;
+function orgEditPanel(){
+  const E=S.equipe.slice().sort((a,b)=>String(a.direction||"").localeCompare(String(b.direction||""),"fr")||a.nom.localeCompare(b.nom,"fr"));
+  ORG_ED={rows:E.map(m=>({id:m.id, nom:m.nom||"", fonction:m.fonction||"", direction:m.direction||"", managerId:m.managerId||"", ligne:m.ligne||"", roleCI:m.roleCI||"", email:m.email||"", del:false})), nouv:0};
+  orgEditPaint();
+}
+function orgEditPaint(){
+  const R=ORG_ED.rows, opt=(L,v)=>L.map(o=>`<option ${o===v?"selected":""}>${esc(o)}</option>`).join("");
+  const dirs=[...new Set(R.map(r=>r.direction).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"fr"));
+  panel(`<div class="xp-head"><div><div class="eyebrow">Équipe et organisation</div><h2>Modifier l'organisation</h2></div><button class="btn ghost" data-close-ov aria-label="Fermer">✕</button></div>
+    <div class="xp-body"><p class="sub" style="margin:0 0 12px">Modifiez directement les noms, fonctions, directions, rattachements, positions et rôles. Cochez la corbeille pour retirer une personne. Rien n'est enregistré avant « Enregistrer ».</p>
+      <datalist id="orgDirDL">${dirs.map(d=>`<option value="${esc(d)}">`).join("")}</datalist>
+      <div class="orged-w"><table class="orged"><thead><tr><th>Nom et prénom</th><th>Fonction</th><th>Direction</th><th>Rattaché à</th><th>Position</th><th>Rôle</th><th title="Retirer">✕</th></tr></thead><tbody>
+      ${R.map((r,i)=>`<tr class="${r.del?"del":""}${r.id?"":" new"}" data-oi="${i}">
+        <td><input data-of="nom" value="${esc(r.nom)}" placeholder="Nom et prénom" aria-label="Nom"></td>
+        <td><input data-of="fonction" value="${esc(r.fonction)}" placeholder="Fonction" aria-label="Fonction"></td>
+        <td><input data-of="direction" list="orgDirDL" value="${esc(r.direction)}" placeholder="Direction" aria-label="Direction"></td>
+        <td><select data-of="managerId" aria-label="Rattaché à"><option value="">Aucun</option>${R.filter((x,j)=>j!==i && x.id && !x.del).map(x=>`<option value="${x.id}" ${x.id===r.managerId?"selected":""}>${esc(x.nom)}</option>`).join("")}</select></td>
+        <td><select data-of="ligne" aria-label="Position"><option value="">—</option>${opt(LIGNES,r.ligne)}</select></td>
+        <td><select data-of="roleCI" aria-label="Rôle"><option value="">—</option>${opt(ROLES,r.roleCI)}</select></td>
+        <td><input type="checkbox" data-of="del" ${r.del?"checked":""} aria-label="Retirer ${esc(r.nom)}"></td></tr>`).join("")}
+      </tbody></table></div>
+      ${canWrite?`<button class="btn sm" data-org-add style="margin-top:10px">${plus}Ajouter une ligne</button>`:""}</div>
+    <div class="xp-foot"><span class="sub">${R.filter(r=>r.del).length?`${R.filter(r=>r.del).length} à retirer · `:""}${R.filter(r=>!r.id).length?`${R.filter(r=>!r.id).length} à créer`:""}</span><span class="actions-row"><button class="btn" data-close-ov>Annuler</button><button class="btn primary" data-org-save ${canWrite?"":"disabled"}>Enregistrer</button></span></div>`, "wide");
+}
+function orgEditRead(){ document.querySelectorAll(".orged tr[data-oi]").forEach(tr=>{ const r=ORG_ED.rows[+tr.dataset.oi]; tr.querySelectorAll("[data-of]").forEach(x=>{ r[x.dataset.of] = x.type==="checkbox" ? x.checked : x.value.trim(); }); }); }
+async function orgEditSave(btn){
+  orgEditRead(); btn.disabled=true; const now=nowIso(); let c=0,u=0,d=0;
+  const champs=["nom","fonction","direction","managerId","ligne","roleCI"];
+  for(const r of ORG_ED.rows){
+    if(!r.id){ if(r.nom && !r.del){ await W.add("equipe", {nom:r.nom, fonction:r.fonction, direction:r.direction, managerId:r.managerId, ligne:r.ligne, roleCI:r.roleCI, exemple:false, creeLe:now, modifieLe:now}); c++; } continue; }
+    const m=byId("equipe",r.id); if(!m) continue;
+    if(r.del){ for(const x of S.equipe.filter(x=>x.managerId===r.id)) await W.update("equipe", x.id, {managerId:m.managerId||"", modifieLe:now}); await W.del("equipe", r.id); d++; continue; }
+    const up={}; champs.forEach(k=>{ if((m[k]||"")!==(r[k]||"")) up[k]=r[k]; });
+    if(up.nom && m.nom && !String(m.alias||"").split(",").map(norm).includes(norm(m.nom))) up.alias=[m.alias, m.nom].filter(Boolean).join(", ");
+    if(Object.keys(up).length){ await W.update("equipe", r.id, {...up, modifieLe:now}); u++; }
+  }
+  logHist("equipe","",{titre:`Organisation modifiée : ${c} ${plural(c,"ajout")}, ${u} ${plural(u,"modification")}, ${d} ${plural(d,"retrait")}`},"modification");
+  closeOverlay(); ORG_ED=null; toast(`Organisation enregistrée : ${c} ${plural(c,"ajout")}, ${u} ${plural(u,"modification")}, ${d} ${plural(d,"retrait")}`); render();
+}
+document.addEventListener("click", e=>{
+  const t=e.target; if(!(t instanceof Element)) return;
+  if(t.closest("[data-org-edit]")){ e.stopPropagation(); orgEditPanel(); return; }
+  if(t.closest("[data-org-add]")){ e.stopPropagation(); orgEditRead(); ORG_ED.rows.push({id:"", nom:"", fonction:"", direction:"", managerId:"", ligne:"1re ligne", roleCI:"", del:false}); orgEditPaint(); setTimeout(()=>{ const L=document.querySelectorAll('.orged tr.new input[data-of="nom"]'); L[L.length-1]?.focus(); },30); return; }
+  const s=t.closest("[data-org-save]"); if(s){ e.stopPropagation(); orgEditSave(s); return; }
+}, true);
+document.addEventListener("change", e=>{ const t=e.target; if(t instanceof Element && t.matches('.orged [data-of="del"]')){ t.closest("tr")?.classList.toggle("del", t.checked); } });
+
+document.addEventListener("click", e=>{ const t=e.target; if(!(t instanceof Element)) return; const b=t.closest("[data-ap-equipe]"); if(b){ e.stopPropagation(); apAjouterEquipe(b); } }, true);
+
 
 document.addEventListener("click", e=>{
   const t=e.target; if(!(t instanceof Element)) return;

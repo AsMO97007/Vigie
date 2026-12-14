@@ -126,6 +126,27 @@ Vigie suit le processus de contrôle en cinq étapes. Il est affiché en haut de
 
 **Grille de cotation des risques.** Sous chaque échelle de probabilité et d'impact s'affiche la définition du niveau choisi, par exemple « 4 · Plusieurs fois par an ». Une mini-matrice situe le risque. Les seuils financiers proposés pour l'impact sont indicatifs : adaptez-les à votre organisation.
 
+## Nouveautés de la version 7.6
+
+- **Cotation plus fluide** : en cliquant un niveau de probabilité ou d'impact (inhérent ou résiduel), la fiche ne « rejoue » plus son animation d'ouverture et reste à la même position. Au survol d'un niveau, sa définition s'affiche sous l'échelle.
+- **Modifier l'équipe et l'organisation** :
+  - bouton **Modifier l'organisation** : un tableau où l'on change d'un coup noms, fonctions, directions, rattachements, positions et rôles, où l'on ajoute des lignes et retire des personnes (leurs collaborateurs sont alors rattachés au niveau supérieur) ;
+  - **glisser-déposer** dans l'organigramme : déposez une personne sur une autre pour la rattacher, ou dans la zone en pointillés pour la détacher ; dans la vue « Trois lignes », déposez-la dans une colonne pour changer sa position ;
+  - un nom modifié reste reconnu dans les risques et contrôles déjà attribués (l'ancien nom est gardé comme intitulé reconnu).
+- **Mise en forme** : aperçus plus aérés, étapes numérotées pour démarrer, colonnes de tâches et des trois lignes repères colorés, organigramme et cartes qui réagissent au survol, états vides illustrés.
+
+## Nouveautés de la version 7.5 : un aperçu en tête de chaque page
+
+Tâches, Équipe, Procédures et politiques, Auto-évaluation, Séparation des tâches, Évolution et journal et Actualités s'ouvrent sur un **aperçu** : une roue de répartition, quelques phrases qui lisent les données à votre place, et l'action utile en un clic. Le lien « Masquer » le replie.
+
+- **Tâches** : statut et priorité, retards, tâches sans responsable, personne la plus sollicitée.
+- **Équipe** : position dans les trois lignes et charge de chacun. Le bouton **Ajouter les responsables cités** crée en un clic les personnes déjà nommées comme propriétaires ou responsables dans vos risques, contrôles et actions (les mentions composées comme « Conformité + RH » sont laissées de côté).
+- **Procédures** : type et statut des documents, couverture des risques, risques critiques sans procédure, revues en retard.
+- **Auto-évaluation** : lancement d'une campagne sur vos contrôles clés en un clic, puis taux de réponse et évaluations.
+- **Séparation des tâches** : cumuls incompatibles par processus et personne qui cumule le plus.
+- **Évolution et journal** : l'activité des 30 derniers jours et un rappel pour enregistrer l'état du trimestre.
+- **Actualités** : la veille par thème et les actions de veille en attente.
+
 ## Nouveautés de la version 7.4
 
 - **La roue dans les documents** : les exports PDF et Word des risques majeurs (complets ou « risques majeurs seuls ») et le rapport au comité d'audit contiennent la roue de répartition, avec la liste des risques majeurs par niveau.

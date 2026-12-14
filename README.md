@@ -126,6 +126,19 @@ Vigie suit le processus de contrôle en cinq étapes. Il est affiché en haut de
 
 **Grille de cotation des risques.** Sous chaque échelle de probabilité et d'impact s'affiche la définition du niveau choisi, par exemple « 4 · Plusieurs fois par an ». Une mini-matrice situe le risque. Les seuils financiers proposés pour l'impact sont indicatifs : adaptez-les à votre organisation.
 
+## Nouveautés de la version 7.7 : un habillage coloré
+
+Chaque page prend sa couleur (incidents en rouge, indicateurs en orange, conformité en vert, risques majeurs en violet…) :
+
+- **l'en-tête de page** devient un bandeau teinté, avec un grand titre et une étiquette colorée ;
+- **les indicateurs chiffrés** sont des cartes colorées : vert quand tout va bien, rouge quand il faut agir, sinon la couleur de la page ;
+- **les titres de panneaux** portent une pastille de couleur et sont séparés du contenu ;
+- **les étapes, boutons de raccourci et étiquettes** reprennent la couleur de la page ;
+- **les tableaux** ont un en-tête à la couleur de la page ;
+- **les pages vides** affichent une pastille illustrée et un bouton à la couleur de la page.
+
+Le mode Nuit adapte automatiquement toutes ces teintes.
+
 ## Nouveautés de la version 7.6
 
 - **Cotation plus fluide** : en cliquant un niveau de probabilité ou d'impact (inhérent ou résiduel), la fiche ne « rejoue » plus son animation d'ouverture et reste à la même position. Au survol d'un niveau, sa définition s'affiche sous l'échelle.

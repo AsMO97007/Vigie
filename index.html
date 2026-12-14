@@ -6,7 +6,7 @@
 <title>Vigie Contrôle Interne</title>
 <meta name="description" content="Pilotage du contrôle interne : risques, contrôles, tests, plans d'action, conformité, équipe, formations et veille.">
 <meta name="theme-color" content="#003865">
-<script>window.VIGIE_VERSION = "7.6 du 14 décembre 2026";</script>
+<script>window.VIGIE_VERSION = "7.7 du 14 décembre 2026";</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -2006,6 +2006,65 @@ body .mcard{transition:border-color .15s, box-shadow .15s} body .mcard:hover{bor
 /* pages : titres de panneaux et espacements homogènes */
 body .panel-head h2{letter-spacing:-.01em}
 body .kpis .kpi{transition:transform .15s, box-shadow .15s} body .kpis .kpi:hover{transform:translateY(-2px); box-shadow:var(--sh-2)}
+
+/* ---- 7.7 : habillage coloré, chaque page prend sa couleur (--pc) ---- */
+body{--tb-head:var(--pc,#0088CE); --tb-first:color-mix(in srgb,var(--pc,#0088CE) 22%,var(--surface)); --tb-first-ink:var(--heading); --tb-hover:color-mix(in srgb,var(--pc,#0088CE) 7%,var(--surface))}
+/* en-tête de page : un bandeau teinté */
+body .head{position:relative; overflow:hidden; align-items:center; padding:22px 26px; margin:0 0 20px; border-radius:22px;
+  background:linear-gradient(120deg,color-mix(in srgb,var(--c,var(--pc)) 17%,var(--surface)) 0%,color-mix(in srgb,var(--c,var(--pc)) 6%,var(--surface)) 55%,color-mix(in srgb,var(--c,var(--pc)) 12%,var(--surface)) 100%);
+  border:1px solid color-mix(in srgb,var(--c,var(--pc)) 22%,var(--line)); box-shadow:0 10px 30px -18px color-mix(in srgb,var(--c,var(--pc)) 60%,transparent)}
+body .head::after{content:""; position:absolute; right:-60px; top:-80px; width:240px; height:240px; border-radius:50%; background:radial-gradient(circle,color-mix(in srgb,var(--c,var(--pc)) 22%,transparent),transparent 70%); pointer-events:none}
+body .head::before{content:""; position:absolute; right:120px; bottom:-70px; width:150px; height:150px; border-radius:50%; background:radial-gradient(circle,color-mix(in srgb,var(--c,var(--pc)) 14%,transparent),transparent 70%); pointer-events:none}
+body .head > *{position:relative; z-index:1}
+body .head h1{font-size:2rem; letter-spacing:-.02em; color:color-mix(in srgb,var(--c,var(--pc)) 35%,var(--heading))}
+body .head .eyebrow{padding:4px 10px; border-radius:999px; background:color-mix(in srgb,var(--c,var(--pc)) 14%,var(--surface)); color:color-mix(in srgb,var(--c,var(--pc)) 85%,var(--ink))}
+body .head .eyebrow::before{border-radius:50%}
+body .head .lede{color:var(--ink-2)}
+body .head .btn:not(.primary){background:color-mix(in srgb,var(--surface) 85%,transparent); backdrop-filter:blur(4px)}
+/* indicateurs chiffrés : des cartes colorées */
+body .kpi{--kc:var(--pc,#0088CE); border-radius:18px; padding:18px 20px; border:1px solid color-mix(in srgb,var(--kc) 24%,var(--line));
+  background:linear-gradient(155deg,color-mix(in srgb,var(--kc) 15%,var(--surface)) 0%,var(--surface) 72%); box-shadow:0 8px 22px -16px color-mix(in srgb,var(--kc) 70%,transparent)}
+body .kpi.tone-crit{--kc:var(--crit)} body .kpi.tone-ok{--kc:var(--ok)} body .kpi.tone-warn{--kc:var(--warn)}
+body .kpi::after{left:auto; right:-34px; top:-34px; bottom:auto; width:110px; height:110px; border-radius:50%; background:color-mix(in srgb,var(--kc) 13%,transparent)}
+body .kpi:hover{border-color:var(--kc); transform:translateY(-2px)}
+body .kpi.tone-ok::after, body .kpi.tone-crit::after, body .kpi.tone-warn::after{background:color-mix(in srgb,var(--kc) 13%,transparent)}
+body .head{flex-wrap:wrap} body .head .actions-row{margin-left:auto}
+body .kpi .lbl{color:color-mix(in srgb,var(--kc) 55%,var(--ink-2)); font-weight:700; position:relative}
+body .kpi .val{font-size:2.1rem; color:color-mix(in srgb,var(--kc) 75%,var(--heading)); position:relative}
+body .kpi .sub{color:var(--ink-2); position:relative}
+/* panneaux : titres avec pastille, en-tête séparé */
+body .panel{border-radius:20px; border-color:color-mix(in srgb,var(--pc,#0088CE) 12%,var(--line)); box-shadow:0 6px 24px -18px color-mix(in srgb,var(--pc,#0088CE) 55%,transparent)}
+body .panel > .panel-head{padding-bottom:14px; margin-bottom:16px; border-bottom:1px solid color-mix(in srgb,var(--pc,#0088CE) 14%,var(--line))}
+body .panel-head h2{font-size:1.14rem; color:var(--heading); letter-spacing:-.01em}
+body .panel-head > div:not(.ph) > h2{display:flex; align-items:center; gap:10px}
+body .panel-head > div:not(.ph) > h2::before{content:""; width:12px; height:12px; border-radius:4px; flex:none; background:var(--pc,#0088CE); box-shadow:0 0 0 4px color-mix(in srgb,var(--pc,#0088CE) 18%,transparent)}
+body .panel-head .linkbtn{padding:5px 12px; border-radius:999px; background:color-mix(in srgb,var(--pc,#0088CE) 10%,var(--surface)); color:color-mix(in srgb,var(--pc,#0088CE) 85%,var(--ink)); font-weight:700; text-decoration:none}
+/* étapes et puces colorées */
+body .inc-steps > div, body .ap-start{border-color:color-mix(in srgb,var(--pc) 20%,var(--line))}
+body .inc-steps > div{background:linear-gradient(160deg,color-mix(in srgb,var(--pc) 12%,var(--surface)),var(--surface) 75%); border-radius:16px; padding:16px; position:relative; overflow:hidden}
+body .inc-steps > div::after{content:""; position:absolute; right:-24px; bottom:-24px; width:80px; height:80px; border-radius:50%; background:color-mix(in srgb,var(--pc) 10%,transparent)}
+body .inc-steps span{width:32px; height:32px; font-size:14px; background:var(--pc); color:#fff; box-shadow:0 6px 14px -6px var(--pc)}
+body .inc-steps b{font-size:15.5px; color:var(--heading)}
+body .ap-start .pano-l li::before{background:var(--pc)}
+body .inc-t .chip, body .chips .chip{background:color-mix(in srgb,var(--pc) 9%,var(--surface)); border:1px solid color-mix(in srgb,var(--pc) 28%,var(--line)); color:color-mix(in srgb,var(--pc) 80%,var(--ink)); border-radius:999px; font-weight:600}
+body .inc-t .chip:hover, body .chips .chip:hover{background:var(--pc); color:#fff; border-color:var(--pc)}
+body .hello .chips .chip{background:color-mix(in srgb,var(--surface) 85%,transparent); color:var(--heading)}
+body .h3s, body .ap7-h, body .pano-h b, body .section-lbl{color:color-mix(in srgb,var(--pc) 75%,var(--muted))}
+/* états vides : pastille teintée de la couleur de la page */
+body .panel > .empty, body .tablewrap > .empty{border-radius:18px; background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--pc) 9%,var(--surface)),var(--surface) 70%)}
+body .empty::before{background-color:color-mix(in srgb,var(--pc) 15%,var(--surface)); background-image:none; box-shadow:0 10px 24px -14px var(--pc)}
+body .empty::after{content:""; position:absolute; left:50%; top:59px; width:30px; height:30px; transform:translateX(-50%); background:var(--pc);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z'/%3E%3Cpath d='M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z'/%3E%3Cpath d='M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z'/%3E%3C/svg%3E") center/contain no-repeat}
+body .tablewrap .empty::after, body .col .empty::after, body .tablewrap .empty::before{display:none}
+body .empty b{font-size:20px; color:var(--heading)}
+body .empty .btn.primary{background:var(--pc); border-color:var(--pc); box-shadow:0 8px 18px -10px var(--pc)}
+/* aperçus et filtres aux couleurs de la page */
+body .pano{border-color:color-mix(in srgb,var(--pc) 22%,var(--line)); background:linear-gradient(135deg,var(--surface) 0%,var(--surface) 55%,color-mix(in srgb,var(--pc) 9%,var(--surface)) 100%)}
+body .pano-h b::before, body .pano-l li::before{background:var(--pc)}
+body .toolbar .search:focus-within, body .toolbar select:focus{border-color:var(--pc); box-shadow:0 0 0 3px color-mix(in srgb,var(--pc) 18%,transparent)}
+body .lr:hover, body .list-rows .lr:hover{background:color-mix(in srgb,var(--pc) 6%,var(--surface))}
+body .seg button[aria-pressed="true"], body .mj-vb.on{color:color-mix(in srgb,var(--pc) 85%,var(--ink))}
 
 /* ---- identification des risques majeurs ---- */
 .mj-opts{display:flex; flex-wrap:wrap; gap:12px 22px; padding:12px 22px; border-bottom:1px solid var(--line); background:var(--surface-2)}

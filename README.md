@@ -126,6 +126,10 @@ Vigie suit le processus de contrôle en cinq étapes. Il est affiché en haut de
 
 **Grille de cotation des risques.** Sous chaque échelle de probabilité et d'impact s'affiche la définition du niveau choisi, par exemple « 4 · Plusieurs fois par an ». Une mini-matrice situe le risque. Les seuils financiers proposés pour l'impact sont indicatifs : adaptez-les à votre organisation.
 
+## Nouveautés de la version 7.8 : le bouton Aide
+
+Chaque page a un bouton **Aide** dans son bandeau (ou la touche « ? » du clavier). Il ne s'ouvre que si vous cliquez, et explique la page : à quoi elle sert, comment faire, les mots à connaître, le conseil du contrôleur et la page suivante du dispositif. La touche Échap ou la croix le referment.
+
 ## Nouveautés de la version 7.7 : un habillage coloré
 
 Chaque page prend sa couleur (incidents en rouge, indicateurs en orange, conformité en vert, risques majeurs en violet…) :

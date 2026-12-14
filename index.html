@@ -6,7 +6,7 @@
 <title>Vigie Contrôle Interne</title>
 <meta name="description" content="Pilotage du contrôle interne : risques, contrôles, tests, plans d'action, conformité, équipe, formations et veille.">
 <meta name="theme-color" content="#003865">
-<script>window.VIGIE_VERSION = "7.7.1 du 14 décembre 2026";</script>
+<script>window.VIGIE_VERSION = "7.8 du 14 décembre 2026";</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -2067,6 +2067,35 @@ body .tablewrap > table > thead th, body table.data thead th, body .rg thead th{
 body .tablewrap > table > thead th :is(button,a,span,b,small), body table.data thead th :is(button,a,span,b,small), body .rg thead th :is(button,a,span,b,small){color:inherit}
 body .lr:hover, body .list-rows .lr:hover{background:color-mix(in srgb,var(--pc) 6%,var(--surface))}
 body .seg button[aria-pressed="true"], body .mj-vb.on{color:color-mix(in srgb,var(--pc) 85%,var(--ink))}
+
+/* ---- 7.8 : aide de page ---- */
+body .head .aide-btn, .hello .aide-btn{display:inline-flex; align-items:center; gap:7px; font-weight:700; color:color-mix(in srgb,var(--c,var(--pc)) 85%,var(--ink)); border:1.5px solid color-mix(in srgb,var(--c,var(--pc)) 45%,var(--line)); background:var(--surface)}
+body .head .aide-btn:hover, .hello .aide-btn:hover{background:var(--c,var(--pc)); color:#fff; border-color:var(--c,var(--pc))}
+.aide-scrim{position:fixed; inset:0; z-index:90; background:rgba(5,20,35,.32); animation:fade .18s ease}
+.aide{position:fixed; top:0; right:0; bottom:0; z-index:91; width:min(540px,100vw); display:flex; flex-direction:column; background:var(--surface); box-shadow:-24px 0 60px -24px rgba(0,0,0,.45); animation:aideIn .22s ease}
+@keyframes aideIn{from{transform:translateX(30px); opacity:0} to{transform:none; opacity:1}}
+.aide header{display:flex; justify-content:space-between; align-items:flex-start; gap:12px; padding:22px 26px 16px; background:linear-gradient(120deg,color-mix(in srgb,var(--ac) 16%,var(--surface)),var(--surface)); border-bottom:1px solid color-mix(in srgb,var(--ac) 18%,var(--line))}
+.aide-k{font-size:11.5px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--ac)}
+.aide h2{margin:4px 0 0; font-family:var(--f-display); font-size:23px; color:var(--heading)}
+.aide-x{border:0; background:none; font-size:18px; color:var(--muted); cursor:pointer; padding:4px 8px; border-radius:8px}
+.aide-x:hover{background:var(--surface-2)}
+.aide-b{flex:1; overflow:auto; padding:18px 26px 24px}
+.aide-sert{padding:14px 16px; border-radius:14px; background:color-mix(in srgb,var(--ac) 9%,var(--surface)); font-size:14px; line-height:1.55; color:var(--ink)}
+.aide-sert b{color:color-mix(in srgb,var(--ac) 85%,var(--heading))}
+.aide h3{margin:22px 0 10px; font-size:12px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:color-mix(in srgb,var(--ac) 80%,var(--muted))}
+.aide-st{list-style:none; margin:0; padding:0; counter-reset:a; display:grid; gap:8px}
+.aide-st li{counter-increment:a; position:relative; padding:11px 14px 11px 52px; border-radius:12px; border:1px solid var(--line); background:var(--surface)}
+.aide-st li::before{content:counter(a); position:absolute; left:14px; top:11px; width:26px; height:26px; border-radius:50%; display:grid; place-items:center; font-size:13px; font-weight:800; color:#fff; background:var(--ac)}
+.aide-st b{display:block; font-size:14.5px; color:var(--heading)} .aide-st span{display:block; margin-top:2px; font-size:13px; line-height:1.45; color:var(--ink-2)}
+.aide-gl{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:0}
+.aide-gl div{padding:10px 12px; border-radius:12px; background:var(--surface-2)}
+.aide-gl dt{font-weight:700; font-size:13.5px; color:var(--heading)} .aide-gl dd{margin:2px 0 0; font-size:12.5px; line-height:1.45; color:var(--ink-2)}
+.aide-tip{margin-top:16px; padding:12px 14px; border-radius:12px; background:#FFF6E5; border:1px solid #F3DDB0; color:#5A4A2A; font-size:13.5px; line-height:1.5}
+.aide-tip b{display:block; margin-bottom:2px}
+:root[data-theme="dark"] .aide-tip{background:#3A2F17; border-color:#5A4A2A; color:#F3E3BF}
+.aide footer{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; padding:14px 26px; border-top:1px solid var(--line); font-size:13px; color:var(--muted)}
+.aide footer .linkbtn{font-weight:700}
+@media (max-width:560px){ .aide-gl{grid-template-columns:1fr} }
 
 /* ---- identification des risques majeurs ---- */
 .mj-opts{display:flex; flex-wrap:wrap; gap:12px 22px; padding:12px 22px; border-bottom:1px solid var(--line); background:var(--surface-2)}
@@ -6518,6 +6547,7 @@ function render(){
   const fn = {aujourdhui:renderToday, tableau:renderDashboard, conformite:renderConformite, formations:renderFormations, actualites:renderNews, taches:renderTasks, equipe:renderTeam, majeurs:renderMajeursV2, autoeval:renderAutoeval, sod:renderSod, documents:renderDocuments, evolution:renderEvolution, pcif:(typeof renderPcif==="function"?renderPcif:null)}[view];
   if(fn){ m.innerHTML = fn(); if(view==="formations") learnMount(); orgDraggable(); }
   else { m.innerHTML = renderListShell(view); renderListBody(); }
+  try{ aideMount(); }catch(_){}
 }
 function banners(){
   const b = Stockage.estDemo() ? `<div class="banner"><p><b>Mode démonstration.</b> Rien n'est enregistré. Connectez le dossier partagé de l'équipe pour enregistrer et travailler ensemble.</p><button class="btn sm" data-stockage="panneau">Connecter un dossier</button></div>` : "";
@@ -6526,7 +6556,7 @@ function banners(){
   return b+ex;
 }
 function headerBlock(id, eyebrow, title, lede, right){
-  return `${banners()}${backBar()}<div class="head" style="--c:${NAVC[id]||"var(--accent)"}"><div class="head-l">${tile(id,"lg")}<div><div class="eyebrow">${eyebrow}</div><h1>${title}</h1>${lede?`<p class="lede">${lede}</p>`:""}</div></div><div class="actions-row">${right||""}</div></div>${cpBar(id)}${insightsHtml(id)}${apercuHtml(id)}`;
+  return `${banners()}${backBar()}<div class="head" style="--c:${NAVC[id]||"var(--accent)"}"><div class="head-l">${tile(id,"lg")}<div><div class="eyebrow">${eyebrow}</div><h1>${title}</h1>${lede?`<p class="lede">${lede}</p>`:""}</div></div><div class="actions-row">${aideBtn(id)}${right||""}</div></div>${cpBar(id)}${insightsHtml(id)}${apercuHtml(id)}`;
 }
 
 /* ---------- Aujourd'hui ---------- */
@@ -9440,6 +9470,124 @@ document.addEventListener("click", e=>{
   const s=t.closest("[data-org-save]"); if(s){ e.stopPropagation(); orgEditSave(s); return; }
 }, true);
 document.addEventListener("change", e=>{ const t=e.target; if(t instanceof Element && t.matches('.orged [data-of="del"]')){ t.closest("tr")?.classList.toggle("del", t.checked); } });
+
+/* =========================================================
+   7.8 : bouton « Aide » sur chaque page (s'ouvre uniquement au clic)
+   ========================================================= */
+const AIDE = {
+  aujourdhui:{t:"La page Aujourd'hui", sert:"Votre point de départ chaque matin : ce qui est urgent pour vous, ce qui arrive dans les 7 prochains jours et l'état général du dispositif.",
+    faire:[["Traiter les priorités du jour","La liste est triée de la plus urgente à la moins pressante. Cliquez une ligne pour ouvrir l'élément concerné."],["Regarder la semaine","Les échéances des actions, des contrôles planifiés et des tâches. « Ensuite » montre ce qui vient après."],["Jeter un œil au dispositif","La roue et les jauges résument les risques majeurs, la couverture des risques, les contrôles clés testés et les retards."]],
+    mots:[["Priorité","Un élément en retard ou une alerte du dispositif (contrôle inefficace sans action, test à finaliser…)."],["Échéance","La date à laquelle une action, un contrôle ou une tâche doit être terminé."]],
+    conseil:"Commencez la journée ici : en deux minutes vous savez ce qui ne peut pas attendre.", suite:["tableau","Tableau de bord"]},
+  tableau:{t:"Le tableau de bord", sert:"La vue d'ensemble du dispositif de contrôle interne, celle que l'on présente à la direction : où sont les risques, ce qui est couvert, ce qui reste à faire.",
+    faire:[["Lire le score de conformité","Une note sur 100 qui résume la solidité du dispositif. Le détail est dans la page Score de conformité."],["Repérer les risques en zone rouge","La matrice place chaque risque selon sa probabilité et son impact. Cliquez une case pour voir les risques qu'elle contient."],["Traiter les points d'attention","Risques sans contrôle, contrôles clés non testés, contrôles inefficaces : chaque ligne s'ouvre en un clic."],["Préparer le comité","Le bouton « Rapport comité d'audit » produit un document prêt à envoyer."]],
+    mots:[["Inhérent ou brut","Le niveau du risque avant tout contrôle."],["Résiduel","Le niveau du risque une fois les contrôles en place."],["Contrôle clé","Un contrôle indispensable : s'il ne fonctionne pas, le risque n'est plus maîtrisé."]],
+    conseil:"Basculez la matrice entre « Inhérent » et « Résiduel » : l'écart montre ce que vos contrôles apportent réellement.", suite:["conformite","Score de conformité"]},
+  conformite:{t:"Le score de conformité", sert:"Une note sur 100 qui mesure la solidité du dispositif à partir de six piliers : couverture des risques, contrôles clés testés, efficacité, plans d'action dans les délais, risques critiques maîtrisés et exigences réglementaires.",
+    faire:[["Repérer le pilier le plus faible","Dans la rose des piliers, le pétale le plus court montre où agir en premier."],["Suivre la recommandation","Sous chaque pilier, une ligne « → » dit quoi faire pour le faire progresser."],["Évaluer les exigences réglementaires","Indiquez pour chaque exigence si vous êtes conforme, partiellement conforme ou non conforme."]],
+    mots:[["Pilier","Un des six critères du score, avec son poids."],["n/d","Non disponible : pas encore de donnée, le pilier est exclu du calcul et les poids sont recalculés."]],
+    conseil:"Le pilier « Contrôles clés testés » progresse vite : planifiez un test par contrôle clé dans l'année.", suite:["evolution","Évolution et journal"]},
+  evolution:{t:"Évolution et journal", sert:"Voir comment le dispositif progresse d'un trimestre à l'autre, et qui a modifié quoi.",
+    faire:[["Enregistrer l'état du trimestre","Un clic, idéalement en fin de trimestre : Vigie garde une photo du score et des indicateurs."],["Comparer","Dès deux trimestres enregistrés, la courbe et le tableau montrent ce qui a progressé ou reculé."],["Consulter le journal","Les trois dernières modifications sont affichées ; « Afficher tout l'historique » donne le reste."]],
+    mots:[["Instantané","La photo de l'état du dispositif à une date donnée."],["Journal","La liste des créations, modifications et suppressions, avec leur auteur."]],
+    conseil:"Enregistrez l'état chaque fin de trimestre, avant le comité : vous aurez une courbe à montrer.", suite:["tableau","Tableau de bord"]},
+  majeurs:{t:"Les risques majeurs", sert:"Les grands risques qui menacent les objectifs de l'entreprise, suivis par la direction et le comité d'audit. Chacun regroupe plusieurs risques opérationnels du registre.",
+    faire:[["Identifier les risques majeurs","Le bouton « Identifier les risques majeurs » propose des regroupements à partir de vos risques opérationnels."],["Vérifier la cotation","Par défaut, un risque majeur prend la cotation du plus critique de ses risques rattachés. Vous pouvez la fixer à la main."],["Désigner un propriétaire","Un membre de la direction par risque majeur : « Attribuer » dans les points d'attention."],["Lire la roue","Intérieur : niveaux (ou catégories). Extérieur : chaque risque majeur, plus large s'il regroupe plus de risques."],["Extraire","« Majeurs seuls » masque les risques opérationnels ; Exporter propose aussi les versions « risques majeurs seuls »."]],
+    mots:[["Risque majeur","Un risque de niveau direction, qui peut compromettre la stratégie ou la survie de l'entreprise."],["Rattachement","Le lien entre un risque opérationnel et le risque majeur qu'il alimente."],["Appétence","Le niveau de risque que la direction accepte de prendre."]],
+    conseil:"Un risque majeur sans propriétaire n'est piloté par personne : c'est la première chose que regardera un auditeur.", suite:["risques","Risques opérationnels"]},
+  risques:{t:"Le registre des risques opérationnels", sert:"La liste détaillée des risques, processus par processus : ce qui peut mal tourner, sa probabilité, son impact, et les contrôles qui le maîtrisent.",
+    faire:[["Décrire le risque","Un intitulé clair (« ce qui peut arriver »), le processus, le propriétaire."],["Coter le risque brut","Probabilité et impact de 1 à 5, avant tout contrôle. Survolez un niveau pour lire sa définition."],["Lister les contrôles","Contrôles de niveau 1 (faits par les opérationnels) et de niveau 2 (faits par le contrôle interne ou la conformité)."],["Coter le risque résiduel","Probabilité et impact une fois les contrôles en place. Il doit être inférieur ou égal au brut."],["Choisir une stratégie","Réduire, accepter, transférer (assurance, contrat) ou éviter (arrêter l'activité)."]],
+    mots:[["Probabilité","La fréquence à laquelle le risque peut se produire."],["Impact","La gravité des conséquences s'il se produit."],["Criticité","Probabilité × impact, de 1 à 25."],["Niveau de maîtrise","Votre jugement sur l'efficacité des contrôles : satisfaisant, moyen, insuffisant."]],
+    conseil:"Un même risque décrit par deux directions doit être fusionné : sinon il compte double et son pilotage est éclaté.", suite:["controles","Fiches de contrôle"]},
+  incidents:{t:"Le registre des incidents", sert:"Un incident, c'est un risque qui s'est réalisé (fraude, panne, erreur, accident…). Le déclarer, même sans perte, permet de vérifier que la cotation de vos risques est réaliste.",
+    faire:[["Déclarer","Ce qui s'est passé, quand, qui l'a constaté, et le type d'incident."],["Rattacher à un risque","Le risque du registre qui s'est réalisé. Sans lien, l'incident n'éclaire aucune cotation."],["Chiffrer","Perte brute et montant récupéré (assurance, avoir) : Vigie calcule la perte nette."],["Corriger","Une action corrective, pour que l'incident ne se reproduise pas."]],
+    mots:[["Perte nette","Perte brute moins ce qui a été récupéré."],["Quasi-incident","Un événement évité de justesse : il se déclare aussi."],["Cotation à revoir","Un risque coté faible alors que des incidents se répètent."]],
+    conseil:"Déclarez vite, même si le montant n'est pas encore connu : vous le compléterez ensuite.", suite:["actions","Plans d'action"]},
+  kri:{t:"Les indicateurs clés de risque", sert:"Des chiffres suivis chaque mois qui signalent qu'un risque augmente avant qu'il ne se réalise (par exemple : vulnérabilités non corrigées, absentéisme, RIB modifiés sans contre-appel).",
+    faire:[["Choisir l'indicateur","Les suggestions de Vigie partent de vos risques les plus critiques ; vous pouvez aussi créer le vôtre."],["Fixer les seuils","Un seuil d'alerte (orange) et un seuil critique (rouge), et le sens (une hausse ou une baisse est défavorable)."],["Saisir les mesures","À la fréquence prévue ; Vigie signale les mesures en retard et les dépassements."]],
+    mots:[["KRI","Key Risk Indicator : indicateur clé de risque."],["Seuil d'alerte","La valeur à partir de laquelle il faut regarder de plus près."],["Seuil critique","La valeur à partir de laquelle il faut agir."]],
+    conseil:"Mieux vaut cinq indicateurs mesurés chaque mois que vingt jamais mis à jour.", suite:["risques","Risques opérationnels"]},
+  documents:{t:"Procédures et politiques", sert:"Le référentiel documentaire : chaque procédure ou politique avec son fichier, les risques qu'elle couvre et les contrôles qui l'appliquent.",
+    faire:[["Charger les documents","Glissez vos fichiers Word ou PDF : Vigie crée une fiche par fichier et lit son contenu."],["Rattacher aux risques","Indiquez quels risques chaque procédure couvre : la couverture s'affiche en haut de page."],["Planifier la revue","Une date de prochaine revue et un propriétaire : Vigie prévient quand un document est à réviser."]],
+    mots:[["Procédure","Le « comment faire » d'une activité, étape par étape."],["Politique","Les règles et principes fixés par la direction."],["En vigueur","Le document applicable aujourd'hui."]],
+    conseil:"Un contrôle « respect de la procédure » n'a de sens que si la procédure existe et est à jour : commencez par les risques critiques.", suite:["controles","Fiches de contrôle"]},
+  controles:{t:"Les fiches de contrôle", sert:"La description de chaque contrôle : ce qu'il vérifie, comment, à quelle fréquence, par qui, avec quelle preuve. C'est la base de tous les contrôles et tests réalisés ensuite.",
+    faire:[["Rédiger la fiche","Objectif (« S'assurer que… »), mode opératoire, points de contrôle, fréquence, preuve attendue, responsable."],["Relier au risque","Le risque que ce contrôle maîtrise."],["Marquer les contrôles clés","Ceux dont l'échec laisserait le risque sans maîtrise."],["Automatiser","« ⚡ Automatiser » : surveillance prioritaire, fiches manquantes, plan de contrôle des 12 mois, import Excel."]],
+    mots:[["Préventif","Empêche l'erreur de se produire (double validation)."],["Détectif","Détecte l'erreur après coup (rapprochement)."],["Points de contrôle","La liste de ce qu'on vérifie : elle devient la grille d'évaluation."],["Échantillon","Le nombre d'opérations vérifiées à chaque passage."]],
+    conseil:"Un bon contrôle laisse une preuve : si on ne peut pas la montrer, pour un auditeur le contrôle n'a pas eu lieu.", suite:["tests","Contrôles et tests réalisés"]},
+  tests:{t:"Les contrôles et tests réalisés", sert:"Chaque passage d'un contrôle : on vérifie sur un échantillon, on note les constats et on conclut sur l'efficacité.",
+    faire:[["Planifier","Une date et un responsable, ou le plan automatique depuis « ⚡ Automatiser »."],["Réaliser","Remplissez la grille d'évaluation point par point : Vigie propose le résultat."],["Noter les constats","Ce qui ne va pas, avec une recommandation."],["Créer l'action","Une case à cocher crée le plan d'action correspondant, avec son responsable et son échéance."]],
+    mots:[["Contrôle","Vérifie que la procédure a bien été respectée."],["Test","Éprouve la robustesse de la procédure (peut-on la contourner ?)."],["Constat","Un écart observé pendant le contrôle."],["Efficace / partiellement / inefficace","La conclusion sur le fonctionnement du contrôle."]],
+    conseil:"Notez le constat le jour même, avec la preuve : quelques semaines plus tard, plus personne ne s'en souvient.", suite:["actions","Plans d'action"]},
+  autoeval:{t:"L'auto-évaluation", sert:"Les responsables évaluent eux-mêmes leurs contrôles en cinq questions. Vous comparez leurs réponses à vos propres résultats de contrôle pour cibler les écarts.",
+    faire:[["Lancer une campagne","Choisissez les contrôles (souvent les contrôles clés), les répondants et une date limite."],["Relancer","Le taux de réponse s'affiche ; relancez avant l'échéance."],["Comparer","Un contrôle jugé efficace par son responsable mais inefficace à vos tests mérite d'être approfondi."]],
+    mots:[["Campagne","Une vague d'auto-évaluation avec une échéance."],["Écart","Une différence entre l'avis du responsable et le résultat de vos contrôles."]],
+    conseil:"Une campagne par an sur les contrôles clés suffit à faire vivre le dispositif en première ligne.", suite:["controles","Fiches de contrôle"]},
+  sod:{t:"La séparation des tâches", sert:"Vérifier qu'une même personne ne cumule pas des tâches incompatibles, par exemple créer un fournisseur et payer ses factures.",
+    faire:[["Choisir un processus","Achats, ventes, trésorerie, paie… Des modèles sont proposés."],["Définir les incompatibilités","Cochez dans la matrice les couples de tâches qui ne doivent pas être faits par la même personne."],["Affecter les personnes","Qui fait quoi ; Vigie signale aussitôt les cumuls."],["Compenser","Quand un cumul est inévitable (petite équipe), documentez un contrôle compensatoire : double validation, revue a posteriori."]],
+    mots:[["Incompatibilité","Deux tâches qui, faites par la même personne, permettraient une fraude ou une erreur non détectée."],["Contrôle compensatoire","Un contrôle qui réduit le risque quand la séparation est impossible."]],
+    conseil:"Commencez par la trésorerie et les achats : c'est là que se jouent la plupart des fraudes internes.", suite:["controles","Fiches de contrôle"]},
+  pcif:{t:"Le PCIF des filiales", sert:"Le suivi des points de contrôle interne financier par filiale : qui est en charge, l'échéance, le statut, le résultat et la grille d'évaluation.",
+    faire:[["Filtrer","Par filiale, statut ou responsable, pour voir ce qui reste à faire."],["Évaluer un point","Ouvrez la grille, notez le résultat et joignez la preuve."],["Suivre l'avancement","Le pourcentage indiqué dans le menu montre la part des points terminés."]],
+    mots:[["PCIF","Points de contrôle interne financier."],["Grille","La liste des critères qui permettent de conclure sur un point."]],
+    conseil:"Fixez une échéance par point et relancez à J-15 : les retards se concentrent toujours sur la clôture.", suite:["controles","Fiches de contrôle"]},
+  actions:{t:"Les plans d'action", sert:"Toutes les actions correctives issues des contrôles, des incidents, de l'auto-évaluation ou de la veille, avec leur responsable et leur échéance.",
+    faire:[["Créer l'action","Le plus souvent automatiquement depuis un constat ; sinon avec « Nouvelle action »."],["Fixer responsable et échéance","Une action sans échéance n'avance pas."],["Suivre","Mettez à jour le statut ; les retards remontent sur la page Aujourd'hui et le tableau de bord."],["Clôturer avec preuve","Joignez ce qui montre que l'action est faite, puis vérifiez-la lors du contrôle suivant."]],
+    mots:[["Gravité","L'importance du constat qui a déclenché l'action."],["Action en retard","Une action ouverte dont l'échéance est dépassée."]],
+    conseil:"Une action se clôture sur preuve, jamais sur déclaration.", suite:["tests","Contrôles et tests réalisés"]},
+  taches:{t:"Les tâches", sert:"L'organisation du travail de l'équipe : qui fait quoi, pour quand. Une tâche peut être liée à un risque, un contrôle ou une action.",
+    faire:[["Créer une tâche","Un titre, un responsable, une échéance, une priorité."],["Faire avancer","Glissez la carte d'une colonne à l'autre : à faire, en cours, terminée."],["Transformer les alertes","Les alertes du dispositif peuvent devenir des tâches assignées."]],
+    mots:[["Priorité","Basse, normale, haute ou urgente."],["Tâche liée","Une tâche rattachée à un risque, un contrôle ou une action, qui s'ouvre en un clic."]],
+    conseil:"Gardez les tâches courtes : si une tâche dure plus de deux semaines, découpez-la.", suite:["equipe","Équipe et organisation"]},
+  equipe:{t:"L'équipe et l'organisation", sert:"Qui fait quoi dans le dispositif : rattachements, position dans les trois lignes de maîtrise, et charge de chacun (risques, contrôles, actions, tâches).",
+    faire:[["Ajouter les personnes","« Ajouter les responsables cités » reprend les noms déjà utilisés dans vos risques et contrôles."],["Organiser","« Modifier l'organisation » pour tout changer dans un tableau, ou glissez une personne sur une autre dans l'organigramme pour la rattacher."],["Placer dans les trois lignes","Vue « Trois lignes » : déposez une personne dans la bonne colonne."],["Suivre la charge","Cliquez une personne pour voir tout ce qu'elle porte."]],
+    mots:[["1re ligne","Les opérationnels : ils possèdent les risques et exécutent les contrôles."],["2e ligne","Contrôle interne, conformité, risques : ils conçoivent le cadre et surveillent."],["3e ligne","L'audit interne : il apporte une assurance indépendante."]],
+    conseil:"En renommant « Directeur technique » par un vrai nom, l'ancien intitulé reste reconnu : rien n'est perdu.", suite:["taches","Tâches"]},
+  formations:{t:"Les formations", sert:"Des parcours courts pour apprendre les bases du contrôle interne : risques, contrôles, tests, plans d'action.",
+    faire:[["Choisir un parcours","Commencez par les fondamentaux si vous débutez."],["Avancer à votre rythme","Votre progression est enregistrée ; reprenez où vous en étiez."],["Valider","Les quiz confirment que les notions sont acquises."]],
+    mots:[["Parcours","Une suite de modules sur un thème."],["Module","Une leçon courte, avec un quiz."]],
+    conseil:"Dix minutes par jour suffisent : la régularité compte plus que la durée.", suite:["aujourdhui","Aujourd'hui"]},
+  actualites:{t:"La veille", sert:"Les actualités réglementaires et professionnelles utiles au contrôle interne (lois, normes, guides), et les actions qu'elles imposent.",
+    faire:[["Lire","Les actualités sont classées par thème et par date."],["Décider","Si une actualité vous concerne, créez une action de veille."],["Suivre","Les actions de veille rejoignent les plans d'action."]],
+    mots:[["Veille","La surveillance des évolutions qui peuvent changer vos obligations."],["Référentiel","Un cadre reconnu, comme COSO ou les normes de l'IIA."]],
+    conseil:"Notez pour chaque actualité « nous concerne / ne nous concerne pas » : un auditeur appréciera la trace.", suite:["actions","Plans d'action"]},
+};
+const AIDE_ICO='<circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.3-2.5 3.9"/><circle cx="12" cy="17" r=".6" fill="currentColor"/>';
+function aideBtn(id){ return AIDE[id]?`<button class="btn aide-btn" data-aide="${id}" title="Comprendre cette page">${svg(AIDE_ICO,17,2)}Aide</button>`:""; }
+function aideOpen(id){
+  const A=AIDE[id]; if(!A) return;
+  let h=document.getElementById("aideHost"); if(!h){ h=document.createElement("div"); h.id="aideHost"; document.body.appendChild(h); }
+  const c=NAVC[id]||"#0088CE";
+  h.innerHTML=`<div class="aide-scrim" data-aide-close></div><aside class="aide" role="dialog" aria-modal="true" aria-label="Aide : ${esc(A.t)}" style="--ac:${c}">
+    <header><div><div class="aide-k">Aide</div><h2>${esc(A.t)}</h2></div><button class="aide-x" data-aide-close aria-label="Fermer">✕</button></header>
+    <div class="aide-b">
+      <section class="aide-sert"><b>À quoi ça sert ?</b> ${esc(A.sert)}</section>
+      <h3>Comment faire</h3>
+      <ol class="aide-st">${A.faire.map(([t,d])=>`<li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join("")}</ol>
+      <h3>Les mots à connaître</h3>
+      <dl class="aide-gl">${A.mots.map(([m,d])=>`<div><dt>${esc(m)}</dt><dd>${esc(d)}</dd></div>`).join("")}</dl>
+      <div class="aide-tip"><b>Le conseil du contrôleur</b>${esc(A.conseil)}</div>
+    </div>
+    ${A.suite?`<footer><span>Dans le dispositif, la suite se passe ici :</span><button class="linkbtn" data-aide-go="${A.suite[0]}">${esc(A.suite[1])} →</button></footer>`:""}
+  </aside>`;
+  requestAnimationFrame(()=>h.querySelector(".aide-x")?.focus());
+}
+function aideClose(){ const h=document.getElementById("aideHost"); if(h) h.innerHTML=""; }
+function aideMount(){
+  const m=document.getElementById("main"); if(!m || !AIDE[view] || m.querySelector("[data-aide]")) return;
+  const tgt=m.querySelector(".head .actions-row") || m.querySelector(".hello .chips") || m.querySelector(".hello");
+  if(!tgt) return; tgt.insertAdjacentHTML(tgt.classList.contains("hello")?"beforeend":"afterbegin", aideBtn(view));
+}
+document.addEventListener("click", e=>{
+  const t=e.target; if(!(t instanceof Element)) return;
+  const b=t.closest("[data-aide]"); if(b){ e.stopPropagation(); aideOpen(b.dataset.aide); return; }
+  if(t.closest("[data-aide-close]")){ e.stopPropagation(); aideClose(); return; }
+  const g=t.closest("[data-aide-go]"); if(g){ e.stopPropagation(); aideClose(); go(g.dataset.aideGo); return; }
+}, true);
+document.addEventListener("keydown", e=>{
+  if(e.key==="Escape" && document.querySelector("#aideHost .aide")){ e.stopPropagation(); aideClose(); return; }
+  if(e.key==="?" && !e.ctrlKey && !e.metaKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||"") && !document.activeElement?.isContentEditable && AIDE[view]){ e.preventDefault(); document.querySelector("#aideHost .aide") ? aideClose() : aideOpen(view); }
+}, true);
 
 document.addEventListener("click", e=>{ const t=e.target; if(!(t instanceof Element)) return; const b=t.closest("[data-ap-equipe]"); if(b){ e.stopPropagation(); apAjouterEquipe(b); } }, true);
 

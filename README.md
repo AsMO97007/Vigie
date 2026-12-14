@@ -126,6 +126,15 @@ Vigie suit le processus de contrôle en cinq étapes. Il est affiché en haut de
 
 **Grille de cotation des risques.** Sous chaque échelle de probabilité et d'impact s'affiche la définition du niveau choisi, par exemple « 4 · Plusieurs fois par an ». Une mini-matrice situe le risque. Les seuils financiers proposés pour l'impact sont indicatifs : adaptez-les à votre organisation.
 
+## Nouveautés de la version 7.4
+
+- **La roue dans les documents** : les exports PDF et Word des risques majeurs (complets ou « risques majeurs seuls ») et le rapport au comité d'audit contiennent la roue de répartition, avec la liste des risques majeurs par niveau.
+- **Aujourd'hui** : un bloc « Votre dispositif en un coup d'œil » (roue des risques majeurs et quatre jauges : risques couverts, contrôles clés testés, actions dans les délais, contrôles prévus ce mois-ci). Sous les 7 prochains jours, la liste des échéances suivantes ; les jours vides sont marqués « Libre ».
+- **Tableau de bord** : tant qu'aucun indicateur de risque n'est suivi, la carte vide laisse place à la roue des risques majeurs.
+- **Score de conformité** : la rose des piliers montre d'un coup d'œil le pilier qui tire le score vers le bas.
+- **Indicateurs de risque** : Vigie propose des indicateurs usuels pour vos risques les plus critiques, avec seuils et mode de calcul ; un clic les ajoute.
+- **Incidents** : un guide de démarrage et des boutons pour déclarer un incident par type.
+
 ## La roue des risques majeurs et les panoramas
 
 La page **Risques majeurs** s'ouvre sur un bandeau « En un coup d'œil » :

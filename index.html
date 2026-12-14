@@ -6,7 +6,7 @@
 <title>Vigie Contrôle Interne</title>
 <meta name="description" content="Pilotage du contrôle interne : risques, contrôles, tests, plans d'action, conformité, équipe, formations et veille.">
 <meta name="theme-color" content="#003865">
-<script>window.VIGIE_VERSION = "7.3 du 14 décembre 2026";</script>
+<script>window.VIGIE_VERSION = "7.4 du 14 décembre 2026";</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -1900,6 +1900,50 @@ tr.grouprow .sub{color:var(--muted) !important; opacity:1}
 .mjp-r{display:grid; grid-template-columns:auto minmax(0,1fr) minmax(180px,240px); gap:12px; align-items:center; padding:8px 10px; border-radius:10px; border:1px solid var(--line)}
 .mjp-r b{display:block; font-size:14px} .mjp-r small{font-size:12px; color:var(--muted)}
 .mjp-r input{width:100%}
+
+/* ---- 7.4 : accueil, tableau de bord, rose, suggestions ---- */
+.tp{margin-bottom:20px}
+.tp-g{display:grid; grid-template-columns:auto minmax(0,1fr); gap:28px; align-items:center}
+.tp-rs{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px}
+.tp-r{display:flex; align-items:center; gap:12px; text-align:left; padding:10px 12px; border-radius:12px; border:1px solid var(--line); background:var(--surface-2); font:inherit; color:var(--ink); cursor:pointer; transition:border-color .15s, transform .15s}
+.tp-r:hover{border-color:var(--accent); transform:translateY(-1px)}
+.tp-r > span{display:flex; flex-direction:column; min-width:0}
+.tp-r b{font-family:var(--f-display); font-size:20px; line-height:1.1; color:var(--heading,var(--ink))}
+.tp-r span span{font-size:12.5px; font-weight:600; color:var(--ink-2)} .tp-r small{font-size:11.5px; color:var(--muted)}
+@media (max-width:820px){ .tp-g{grid-template-columns:1fr} }
+.ap7{margin-top:14px; border-top:1px solid var(--line); padding-top:12px; display:grid; gap:4px}
+.ap7-h{font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-bottom:4px}
+.ap7-r{display:grid; grid-template-columns:70px 10px 80px minmax(0,1fr); gap:10px; align-items:center; text-align:left; padding:7px 10px; border-radius:10px; border:0; background:none; font:inherit; font-size:13.5px; color:var(--ink); cursor:pointer}
+.ap7-r:hover{background:var(--surface-2)}
+.ap7-r i{width:10px; height:10px; border-radius:3px}
+.ap7-d{font-variant-numeric:tabular-nums; color:var(--muted)} .ap7-k{font-size:12px; color:var(--muted)} .ap7-t{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.week .day:not(:has(.ev))::after{content:"Libre"; display:block; margin-top:22px; font-size:12px; color:var(--muted); opacity:.55; text-align:center}
+.dr{display:flex; flex-direction:column; align-items:center; padding:6px 0 2px}
+.dr .mjh-hint .linkbtn{font-size:12px; padding:0}
+.rose{display:flex; flex-direction:column; align-items:center; gap:6px; width:100%; margin-top:14px; padding-top:16px; border-top:1px solid var(--line)}
+.rose .h3s{margin:0 0 4px}
+.rose-bg{fill:var(--surface-2); stroke:var(--line); stroke-width:1}
+.rose-fg{stroke:var(--surface); stroke-width:1.5}
+.rose-grid{fill:none; stroke:var(--line); stroke-dasharray:2 4; pointer-events:none}
+.rose-l{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px 16px; width:100%; max-width:420px; font-size:12.5px}
+.rose-l span{display:flex; align-items:center; gap:8px; color:var(--ink-2)}
+.rose-l i{width:10px; height:10px; border-radius:3px; flex:none}
+.rose-l b{margin-left:auto; font-variant-numeric:tabular-nums; color:var(--ink)}
+.sug{margin-bottom:16px}
+.sug-l{display:grid; gap:8px}
+.sug-r{display:flex; align-items:center; gap:14px; padding:10px 14px; border-radius:12px; border:1px solid var(--line); background:var(--surface-2)}
+.sug-r > div{display:flex; flex-direction:column; min-width:0; flex:1}
+.sug-r b{font-size:14px} .sug-r small{font-size:12px; color:var(--muted)} .sug-r .sug-s{color:var(--ink-2)}
+.inc-s{margin-bottom:16px}
+.inc-steps{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px}
+.inc-steps > div{display:flex; flex-direction:column; gap:4px; padding:14px; border-radius:12px; background:var(--surface-2); border:1px solid var(--line)}
+.inc-steps span{width:26px; height:26px; border-radius:50%; display:grid; place-items:center; font-weight:700; font-size:13px; background:var(--crit-soft,#FBE4E8); color:var(--crit)}
+.inc-steps b{font-size:14.5px} .inc-steps small{font-size:12.5px; color:var(--muted); line-height:1.45}
+.inc-t{margin-top:14px} .inc-t .h3s{display:block; margin-bottom:8px}
+.inc-t .chips{display:flex; flex-wrap:wrap; gap:8px}
+.inc-t .chip{border:1px solid var(--line); background:var(--surface); border-radius:999px; padding:6px 13px; font:inherit; font-size:13px; font-weight:600; color:var(--ink); cursor:pointer}
+.inc-t .chip:hover{border-color:var(--crit); color:var(--crit); background:var(--crit-soft,#FBE4E8)}
+@media (max-width:760px){ .inc-steps{grid-template-columns:1fr} }
 
 /* ---- identification des risques majeurs ---- */
 .mj-opts{display:flex; flex-wrap:wrap; gap:12px 22px; padding:12px 22px; border-bottom:1px solid var(--line); background:var(--surface-2)}
@@ -6400,10 +6444,11 @@ function renderToday(){
         </section>
       </div>
     </div>
+    ${todayPano()}
     <section class="panel" style="margin-bottom:20px"><div class="panel-head"><div><h2>Les 7 prochains jours</h2><p>Échéances des actions, tests planifiés et tâches.</p></div></div>
       <div class="week">${days.map(d=>{ const k=iso(d), list=ev[k]||[], we=[0,6].includes(d.getDay());
         return `<div class="day ${k===TODAY_ISO?"today-d":""} ${we?"we":""}"><div class="dh"><span>${k===TODAY_ISO?"Auj.":d.toLocaleDateString("fr-FR",{weekday:"short"})}</span><b>${d.getDate()}</b></div>${list.map(e=>`<div class="ev" style="--evc:${e.c}" data-open="${e.o}" role="button" tabindex="0">${esc(e.t)}</div>`).join("")}</div>`; }).join("")}</div>
-      <div class="legend"><span><i style="background:#3C3732"></i>Action</span><span><i style="background:#BA6AA7"></i>Test</span><span><i style="background:#0088CE"></i>Tâche</span></div>
+      <div class="legend"><span><i style="background:#3C3732"></i>Action</span><span><i style="background:#BA6AA7"></i>Test</span><span><i style="background:#0088CE"></i>Tâche</span></div>${apres7()}
     </section>
     ${news.length?`<section class="panel"><div class="panel-head"><div class="ph">${tile("actualites","sm")}<div><h2>À lire</h2><p>Les dernières actualités de votre veille.</p></div></div><button class="linkbtn" data-go="actualites">Toute la veille</button></div>
       <div class="list-rows">${news.map(x=>`<div class="lr" data-go="actualites" role="button" tabindex="0"><span class="d">${shortD(x.date)}</span><span class="t"><b>${esc(x.titre)}</b><small>${esc(x.source||"")}</small></span><span class="th">${esc(x.theme||"")}</span></div>`).join("")}</div></section>`:""}`;
@@ -6513,7 +6558,7 @@ function renderConformite(){
     canWrite?`<button class="btn primary" data-new="exigences">${plus}Nouvelle exigence</button>`:"")
   + `<div class="toprow">
       <section class="panel" style="display:flex;flex-direction:column;align-items:center;gap:10px;justify-content:center">${gauge(sc,"lg")}<span class="grade" style="color:${g.c};background:${g.b}">${g.n}</span>
-        <p class="sub" style="text-align:center;max-width:36ch">Maîtrisé ≥ 85 · Satisfaisant 70–84 · À renforcer 50–69 · Insuffisant &lt; 50</p></section>
+        <p class="sub" style="text-align:center;max-width:36ch">Maîtrisé ≥ 85 · Satisfaisant 70–84 · À renforcer 50–69 · Insuffisant &lt; 50</p>${rosePiliers(P)}</section>
       <section class="panel"><div class="panel-head"><div><h2>Les six piliers</h2><p>Un pilier sans donnée est exclu du calcul et les poids sont recalculés.</p></div></div>
         <div class="pillars">${P.map(p=>{ const v=p.v===null?null:Math.round(p.v*100), gg=grade(v); return `<div class="pillar"><span><b>${esc(p.l)}</b><span class="w">poids ${p.w}</span></span><span class="meter" style="margin:0"><i style="width:${v??0}%;background:${gg.c}"></i></span><span class="pv" style="color:${gg.c}">${v===null?'<span class="na">n/d</span>':v+" %"}</span><span class="d">${esc(p.d)}</span>${p.tip?`<span class="tip">→ ${esc(p.tip)}</span>`:""}</div>`; }).join("")}</div>
       </section></div>
@@ -8869,6 +8914,7 @@ document.addEventListener("click", e=>{
   const a=t.closest("[data-rw-act]"); if(!a) return;
   const v=a.dataset.rwAct; if(!v) return; e.stopPropagation();
   const i=v.indexOf(":"), k=v.slice(0,i), x=v.slice(i+1);
+  if(k==="gomaj") return;
   if(k==="open"){ openDrawer("majeurs", x); return; }
   if(view==="majeurs"){ if(k==="niv"){ MJV.niv = MJV.niv===x?"":x; MJV.cat=""; } if(k==="cat"){ MJV.cat = MJV.cat===x?"":x; MJV.niv=""; } mjvSave(); render(); return; }
   if(k==="clear"){ F.cat=""; F.extra=""; }
@@ -8913,6 +8959,154 @@ function kriTop(){
 }
 const LIST_TOP = { incidents:incidentsTop, kri:kriTop };
 ["risques","controles","tests","actions"].forEach(c=>{ const prev=LIST_TOP[c]; LIST_TOP[c]=()=>panorama(c)+(prev?prev():""); });
+/* =========================================================
+   7.4 : roue dans les exports, accueil, tableau de bord, rose des piliers, indicateurs suggérés, incidents
+   ========================================================= */
+const RW_HEX={"var(--rw-4)":"#C8243D","var(--rw-3)":"#E07B39","var(--rw-2)":"#E3B341","var(--rw-1)":"#1F8A52","var(--rw-0)":"#D5DBE1","var(--accent)":"#0088CE","var(--sky)":"#97C7EC"};
+const rwHex = c => RW_HEX[c] || c;
+
+/* ---------- la roue dans les documents exportés ---------- */
+function roueBloc(M){
+  const G=NIVX.map(([n])=>{ const L=M.filter(m=>nivOf(majCot(m).s)===n).sort((a,b)=>majCot(b).s-majCot(a).s||sortRef(a,b));
+    return {l:n, c:RW_NIV[n], refs:L.map(m=>m.ref), children:L.map((m,i)=>({v:Math.max(1,linkedRisks(m.id).length), c:RW_NIV[n], op:i%2?.58:.8}))}; }).filter(g=>g.children.length);
+  return {roue:{G, centre:{n:M.length, l:plural(M.length,"risque majeur","risques majeurs")}}};
+}
+function roueDessin(R){
+  const W=1600, H=Math.max(760, 150+R.G.length*150), cv=document.createElement("canvas"); cv.width=W; cv.height=H;
+  const x=cv.getContext("2d"); x.fillStyle="#FFFFFF"; x.fillRect(0,0,W,H);
+  const c=380, cy=H/2, rr=360, tot=R.G.reduce((s,g)=>s+g.children.reduce((t,k)=>t+k.v,0),0)||1, gap=R.G.length>1?0.014:0;
+  const sect=(r0,r1,a0,a1,col,op)=>{ x.globalAlpha=op??1; x.beginPath(); x.arc(c,cy,r1,a0-Math.PI/2,a1-Math.PI/2); x.arc(c,cy,r0,a1-Math.PI/2,a0-Math.PI/2,true); x.closePath(); x.fillStyle=rwHex(col); x.fill(); x.globalAlpha=1; x.lineWidth=4; x.strokeStyle="#FFFFFF"; x.stroke(); };
+  let a=0;
+  R.G.forEach(g=>{ const gv=g.children.reduce((t,k)=>t+k.v,0), a1=a+gv/tot*2*Math.PI; sect(rr*.40, rr*.64, a+gap/2, a1-gap/2, g.c, 1);
+    let b=a; g.children.forEach(k=>{ const b1=b+k.v/tot*2*Math.PI; sect(rr*.675, rr*.98, b+gap/2, b1-gap/2, k.c, k.op); b=b1; }); a=a1; });
+  x.fillStyle="#003865"; x.textAlign="center"; x.textBaseline="middle"; x.font="bold 120px Arial, Helvetica, sans-serif"; x.fillText(String(R.centre.n), c, cy-18);
+  x.fillStyle="#6E6862"; x.font="34px Arial, Helvetica, sans-serif"; x.fillText(R.centre.l, c, cy+62);
+  x.textAlign="left"; x.textBaseline="alphabetic"; let y=Math.max(90, cy-R.G.length*75+40);
+  R.G.forEach(g=>{
+    x.fillStyle=rwHex(g.c); x.beginPath(); x.roundRect ? x.roundRect(820,y-32,40,40,9) : x.rect(820,y-32,40,40); x.fill();
+    x.fillStyle="#003865"; x.font="bold 40px Arial, Helvetica, sans-serif"; x.fillText(`${g.l}`, 880, y);
+    const w=x.measureText(g.l).width; x.fillStyle="#6E6862"; x.font="36px Arial, Helvetica, sans-serif"; x.fillText(` · ${g.refs.length} ${plural(g.refs.length,"risque majeur","risques majeurs")}`, 880+w, y);
+    x.font="30px Arial, Helvetica, sans-serif"; x.fillStyle="#4F4943"; let line="", yy=y+44;
+    g.refs.forEach(r=>{ const t=line?line+"  "+r:r; if(x.measureText(t).width>690){ x.fillText(line,880,yy); yy+=38; line=r; } else line=t; }); if(line) x.fillText(line,880,yy);
+    y=yy+64; });
+  x.fillStyle="#8A939C"; x.font="italic 26px Arial, Helvetica, sans-serif"; x.fillText("Anneau intérieur : niveau de criticité.", 820, H-96); x.fillText("Anneau extérieur : un segment par risque majeur, d'autant", 820, H-62); x.fillText("plus large qu'il regroupe de risques opérationnels.", 820, H-28);
+  R.h=H; return cv.toDataURL("image/png");
+}
+async function roueRaster(model){ (model.sections||[]).forEach(s=>s.blocks.forEach(b=>{ if(b.roue && !b.roue.png){ try{ b.roue.png=roueDessin(b.roue); }catch(_){ b.roue=null; } } })); }
+function b64Bytes(d){ const s=atob(d.split(",")[1]); const u=new Uint8Array(s.length); for(let i=0;i<s.length;i++) u[i]=s.charCodeAt(i); return u; }
+function dImg(R, IMGS){
+  const n=IMGS.length+1, name=`roue${n}.png`, id=`rIdImg${n}`, cx=6100000, cy=Math.round(cx*R.h/1600);
+  IMGS.push({name, id, bytes:b64Bytes(R.png)});
+  return `<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:after="160"/></w:pPr><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="${n}" name="Roue ${n}"/><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="${n}" name="${name}"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="${id}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`;
+}
+
+/* ---------- accueil : le dispositif en un coup d'œil et les échéances suivantes ---------- */
+function todayPano(){
+  if(!["risques","controles","tests","actions","majeurs"].every(c=>loaded[c]) || !S.risques.length) return "";
+  const M=S.majeurs, G = M.length
+    ? NIVX.map(([n])=>{ const L=M.filter(m=>nivOf(majCot(m).s)===n); return {l:n, c:RW_NIV[n], act:`gomaj:${n}`, children:L.map((m,i)=>({l:`${m.ref} · ${m.titre}`, v:Math.max(1,linkedRisks(m.id).length), n:majCot(m).s||"—", c:RW_NIV[n], op:i%2?.6:.82, act:`open:${m.id}`}))}; })
+    : CATEGORIES.map(k=>{ const R=S.risques.filter(r=>catOf(r)===k); return {l:k, c:rwCat(k), children:NIVX.map(([n])=>({l:`${k} · ${n.toLowerCase()}`, v:R.filter(r=>nivOf(cur(r))===n).length, c:RW_NIV[n]}))}; });
+  const keys=S.controles.filter(k=>k.cle), kt=keys.filter(testedThisYear).length, cov=S.risques.filter(couvert).length;
+  const ouv=S.actions.filter(isOpen), late=ouv.filter(isLate).length;
+  const m0=TODAY_ISO.slice(0,7), plan=S.tests.filter(t=>t.resultat==="Planifié" && String(t.date||"").slice(0,7)===m0).length;
+  const nextM=S.tests.filter(t=>t.resultat==="Planifié" && t.date>TODAY_ISO).sort((a,b)=>String(a.date).localeCompare(String(b.date)))[0];
+  const rg=(lbl,pc,val,sub,tone,go)=>`<button class="tp-r" ${go?`data-go="${go}"`:""}>${bague(pc,tone)}<span><b>${val}</b><span>${lbl}</span><small>${sub}</small></span></button>`;
+  const roueHtml = roue(G, M.length?{n:M.length, l:plural(M.length,"risque majeur","risques majeurs")}:{n:S.risques.length, l:"risques"}, 190);
+  return `<section class="panel tp"><div class="panel-head"><div class="ph">${tile(M.length?"majeurs":"risques","sm")}<div><h2>Votre dispositif en un coup d'œil</h2><p>${M.length?"Risques majeurs par niveau de criticité : survolez pour lire, cliquez pour ouvrir.":"Risques par catégorie et par niveau."}</p></div></div><button class="linkbtn" data-go="${M.length?"majeurs":"risques"}">${M.length?"Cartographie":"Registre"}</button></div>
+    <div class="tp-g"><div class="tp-w">${roueHtml}</div>
+      <div class="tp-rs">
+        ${rg("risques couverts", S.risques.length?cov/S.risques.length*100:0, S.risques.length?Math.round(cov/S.risques.length*100)+" %":"—", `${cov} sur ${S.risques.length} ont un contrôle`, cov<S.risques.length?"warn":"ok", "risques")}
+        ${rg("contrôles clés testés", keys.length?kt/keys.length*100:0, keys.length?Math.round(kt/keys.length*100)+" %":"—", `${kt} sur ${keys.length} en ${YEAR}`, keys.length&&kt/keys.length<.5?"crit":"warn", "controles")}
+        ${rg("actions dans les délais", ouv.length?(ouv.length-late)/ouv.length*100:0, ouv.length?Math.round((ouv.length-late)/ouv.length*100)+" %":"—", ouv.length?`${late} en retard sur ${ouv.length}`:"aucune action ouverte", late?"crit":ouv.length?"ok":"", "actions")}
+        ${rg("contrôles prévus ce mois-ci", plan?100:0, String(plan), plan?"au plan de contrôle":nextM?`prochain le ${shortD(nextM.date)}`:"aucun planifié", plan?"ok":"", "tests")}
+      </div></div></section>`;
+}
+function apres7(){
+  const L=[], lim=addDays(6);
+  S.actions.filter(isOpen).forEach(a=>a.echeance>lim && L.push({d:a.echeance, t:a.titre, c:"#3C3732", o:"actions:"+a.id, k:"Action"}));
+  S.tests.filter(testPending).forEach(t=>t.date>lim && L.push({d:t.date, t:byId("controles",t.controleId)?.titre||t.ref, c:"#BA6AA7", o:"tests:"+t.id, k:estTest(t)?"Test":"Contrôle"}));
+  S.taches.filter(taskOpen).forEach(t=>t.echeance>lim && L.push({d:t.echeance, t:t.titre, c:"#0088CE", o:"taches:"+t.id, k:"Tâche"}));
+  L.sort((a,b)=>String(a.d).localeCompare(String(b.d)));
+  if(!L.length) return "";
+  return `<div class="ap7"><div class="ap7-h">Ensuite</div>${L.slice(0,5).map(e=>`<button class="ap7-r" data-open="${e.o}"><span class="ap7-d">${shortD(e.d)}</span><i style="background:${e.c}"></i><span class="ap7-k">${e.k}</span><span class="ap7-t">${esc(e.t)}</span></button>`).join("")}${L.length>5?`<button class="linkbtn" data-go="tests">et ${L.length-5} autres échéances</button>`:""}</div>`;
+}
+
+/* ---------- tableau de bord : la roue à la place d'une carte vide ---------- */
+function dashRoue(){
+  const M=S.majeurs; if(!M.length) return "";
+  const G=NIVX.map(([n])=>{ const L=M.filter(m=>nivOf(majCot(m).s)===n); return {l:n, c:RW_NIV[n], act:`gomaj:${n}`, children:L.map((m,i)=>({l:`${m.ref} · ${m.titre}`, v:Math.max(1,linkedRisks(m.id).length), n:majCot(m).s||"—", c:RW_NIV[n], op:i%2?.6:.82, act:`open:${m.id}`}))}; });
+  return `<section class="panel"><div class="panel-head"><div class="ph">${tile("majeurs","sm")}<div><h2>Répartition des risques majeurs</h2><p>Par niveau de criticité ; chaque segment extérieur est un risque majeur.</p></div></div><button class="linkbtn" data-go="kri">Indicateurs de risque</button></div>
+    <div class="dr">${roue(G,{n:M.length,l:plural(M.length,"risque majeur","risques majeurs")},250)}${rwLegende(G)}
+    <p class="mjh-hint">Aucun indicateur de risque n'est encore suivi : <button class="linkbtn" data-go="kri">Vigie vous en propose pour vos risques prioritaires</button>.</p></div></section>`;
+}
+
+/* ---------- score de conformité : la rose des piliers ---------- */
+function rosePiliers(P){
+  const Q=P.filter(p=>p.w>0); if(!Q.length) return "";
+  const S0=280, c=S0/2, R=c-8, r0=34, totW=Q.reduce((s,p)=>s+p.w,0), gap=.025; let a=0;
+  const short={"Couverture des risques":"Couverture","Plans d'action dans les délais":"Plans d'action","Maîtrise des risques critiques":"Risques critiques","Exigences réglementaires":"Exigences"};
+  const parts=Q.map(p=>{ const a0=a, a1=a+p.w/totW*2*Math.PI; a=a1; const v=p.v==null?null:Math.max(0,Math.min(1,p.v)), g=grade(v==null?null:Math.round(v*100));
+    const bg=`<path d="${rwArc(c,r0,R,a0+gap/2,a1-gap/2)}" class="rose-bg"/>`;
+    const fg=v==null?"":`<path d="${rwArc(c,r0,r0+(R-r0)*Math.max(.04,v),a0+gap/2,a1-gap/2)}" fill="${g.c}" class="rw-s rose-fg" data-rw-n="${Math.round(v*100)} %" data-rw-l="${esc(p.l)}"><title>${esc(p.l)} : ${Math.round(v*100)} %</title></path>`;
+    return {p, v, g, bg, fg}; });
+  const sc=total(P);
+  return `<div class="rose"><div class="h3s">La rose des piliers</div>
+    <div class="roue" style="width:${S0}px;height:${S0}px"><svg viewBox="0 0 ${S0} ${S0}" role="img" aria-label="Rose des six piliers">${parts.map(x=>x.bg).join("")}${parts.map(x=>x.fg).join("")}${[.25,.5,.75].map(f=>`<circle cx="${c}" cy="${c}" r="${r0+(R-r0)*f}" class="rose-grid"/>`).join("")}</svg>
+      <div class="roue-c" data-n="${sc??"—"}" data-l="sur 100"><b>${sc??"—"}</b><small>sur 100</small></div></div>
+    <p class="mjh-hint">Chaque pétale est un pilier : sa largeur suit son poids, sa longueur son résultat. Un pétale court montre où agir.</p>
+    <div class="rose-l">${parts.map(x=>`<span><i style="background:${x.v==null?"var(--surface-3)":x.g.c}"></i>${esc(short[x.p.l]||x.p.l.replace(/ en \d{4}$/,""))}<b>${x.v==null?"n/d":Math.round(x.v*100)+" %"}</b></span>`).join("")}</div></div>`;
+}
+
+/* ---------- indicateurs de risque : suggestions automatiques ---------- */
+const KRI_LIB = [
+  [/rib|coordonnées bancaires|virement|fraude au paiement/i,"Modifications de coordonnées bancaires fournisseurs sans contre-appel","nombre","Une hausse est défavorable",1,3,"Mensuelle","Fichier des tiers : modifications de RIB du mois, rapprochées des preuves de contre-appel."],
+  [/vulnérab/i,"Vulnérabilités critiques non corrigées depuis plus de 30 jours","nombre","Une hausse est défavorable",1,5,"Mensuelle","Rapport de l'outil de scan de vulnérabilités, au dernier jour du mois."],
+  [/sauvegard|non restaurables|restaur/i,"Taux de réussite des sauvegardes","%","Une baisse est défavorable",98,95,"Mensuelle","Journal des sauvegardes : sauvegardes réussies / sauvegardes prévues."],
+  [/accès indus?|droits excessifs|compte privilégié|départs?\b.*accès/i,"Comptes actifs de personnes ayant quitté l'entreprise","nombre","Une hausse est défavorable",1,3,"Mensuelle","Rapprochement de l'annuaire et de la liste des départs du mois."],
+  [/droits des personnes|données personnelles/i,"Demandes d'exercice de droits traitées hors délai","nombre","Une hausse est défavorable",1,3,"Trimestrielle","Registre des demandes du DPO."],
+  [/sécurité des équipes|accident|santé et (à )?la sécurité|coactivité/i,"Accidents du travail avec arrêt","nombre","Une hausse est défavorable",1,2,"Mensuelle","Déclarations d'accident du travail du mois (service RH)."],
+  [/surcharge|rps|psychosoc/i,"Taux d'absentéisme","%","Une hausse est défavorable",4,6,"Mensuelle","Paie : jours d'absence / jours théoriques travaillés."],
+  [/personne clé|compétences critiques|dépendance à une personne/i,"Fonctions critiques sans binôme formé","nombre","Une hausse est défavorable",2,5,"Trimestrielle","Cartographie des compétences critiques."],
+  [/facture/i,"Factures payées en double ou sans bon de commande","%","Une hausse est défavorable",5,10,"Mensuelle","Extraction comptable : factures sans commande rapprochée / factures payées."],
+  [/échéance contractuelle/i,"Contrats à échéance sous 90 jours sans décision","nombre","Une hausse est défavorable",2,5,"Mensuelle","Registre des contrats."],
+  [/intelligence artificielle|\bia\b/i,"Usages d'outils d'IA non déclarés détectés","nombre","Une hausse est défavorable",1,3,"Trimestrielle","Journal du proxy ou de l'outil de sécurité, rapproché du registre des usages."],
+  [/créance|recouvr|impayé|non paiement/i,"Créances échues de plus de 90 jours","k€","Une hausse est défavorable",50,100,"Mensuelle","Balance âgée clients, au dernier jour du mois."],
+];
+function kriSuggestions(){
+  const R=S.risques.slice().sort((a,b)=>(cur(b)||0)-(cur(a)||0));
+  return KRI_LIB.map(t=>{ const r=R.find(x=>t[0].test(String(x.titre||""))); if(!r || S.kri.some(k=>norm(k.titre)===norm(t[1]))) return null;
+    return {r, titre:t[1], unite:t[2], sens:t[3], seuilAlerte:t[4], seuilCritique:t[5], frequence:t[6], source:t[7]}; }).filter(Boolean);
+}
+function kriSugHtml(){
+  if(S.kri.length>=6 || !loaded.risques) return ""; const L=kriSuggestions(); if(!L.length) return "";
+  return `<section class="panel sug"><div class="panel-head"><div class="ph">${tile("kri","sm")}<div><h2>Indicateurs suggérés pour vos risques</h2><p>Vigie a rapproché vos risques les plus critiques d'indicateurs usuels. Ajoutez-les en un clic, puis ajustez seuils et responsable.</p></div></div>${canWrite?`<button class="btn sm primary" data-kri-sug="all">Ajouter les ${L.length}</button>`:""}</div>
+    <div class="sug-l">${L.map((s,i)=>`<div class="sug-r"><div><b>${esc(s.titre)}</b><small>${esc(s.r.ref)} · ${esc(s.r.titre)}</small><small class="sug-s">Alerte à ${String(s.seuilAlerte).replace(".",",")} ${esc(s.unite)}, critique à ${String(s.seuilCritique).replace(".",",")} ${esc(s.unite)} · ${esc(s.frequence.toLowerCase())}</small></div>${canWrite?`<button class="btn sm" data-kri-sug="${i}">Ajouter</button>`:""}</div>`).join("")}</div></section>`;
+}
+async function kriAjouter(btn, which){
+  const L=kriSuggestions(), sel=which==="all"?L:[L[+which]].filter(Boolean); if(!sel.length) return;
+  btn.disabled=true; const now=nowIso(), next=refSeq("kri");
+  for(const s of sel) await W.add("kri", {ref:next(), titre:s.titre, risqueId:s.r.id, unite:s.unite, sens:s.sens, seuilAlerte:s.seuilAlerte, seuilCritique:s.seuilCritique, frequence:s.frequence, source:s.source, responsable:s.r.proprietaire||"", mesuresTexte:"", exemple:false, creeLe:now, modifieLe:now});
+  logHist("kri","",{titre:`${sel.length} ${plural(sel.length,"indicateur ajouté","indicateurs ajoutés")} depuis les suggestions`},"creation");
+  toast(`${sel.length} ${plural(sel.length,"indicateur ajouté","indicateurs ajoutés")} : saisissez la première mesure`); render();
+}
+LIST_TOP.kri = (p=>()=>p()+kriSugHtml())(LIST_TOP.kri);
+
+/* ---------- incidents : bien démarrer ---------- */
+function incStart(){
+  if(S.incidents.length || !loaded.incidents) return "";
+  return `<section class="panel inc-s"><div class="panel-head"><div class="ph">${tile("incidents","sm")}<div><h2>Bien démarrer le registre</h2><p>Un incident déclaré, même sans perte, éclaire la cotation de vos risques et nourrit le rapport au comité d'audit.</p></div></div></div>
+    <div class="inc-steps"><div><span>1</span><b>Déclarer vite</b><small>Dès qu'un événement survient : ce qui s'est passé, quand, et le risque concerné.</small></div><div><span>2</span><b>Chiffrer</b><small>Perte brute et montant récupéré (assurance, avoir) : Vigie calcule la perte nette.</small></div><div><span>3</span><b>Corriger</b><small>Une action corrective pour que l'incident ne se reproduise pas.</small></div></div>
+    ${canWrite?`<div class="inc-t"><span class="h3s">Déclarer un incident de type</span><div class="chips">${INC_TYPES.map(t=>`<button class="chip" data-inc-type="${esc(t)}">${esc(t)}</button>`).join("")}</div></div>`:""}</section>`;
+}
+LIST_TOP.incidents = (p=>()=>p()+incStart())(LIST_TOP.incidents);
+
+document.addEventListener("click", e=>{
+  const t=e.target; if(!(t instanceof Element)) return;
+  const k=t.closest("[data-kri-sug]"); if(k){ e.stopPropagation(); kriAjouter(k, k.dataset.kriSug); return; }
+  const it=t.closest("[data-inc-type]"); if(it){ e.stopPropagation(); openDrawer("incidents", null, {type:it.dataset.incType, date:TODAY_ISO, statut:"Déclaré"}); return; }
+  const g=t.closest('[data-rw-act^="gomaj:"]'); if(g){ e.stopPropagation(); MJV.niv=g.dataset.rwAct.slice(6); MJV.cat=""; mjvSave(); go("majeurs"); return; }
+}, true);
+
 const PLUS_FILTER = {
   incidents:(o,x)=> x==="an" ? o.date>=addDays(-365) : o.statut===x,
   kri:(o,x)=> x==="retard" ? kriStale(o) : kriState(o).s===x,
@@ -9409,6 +9603,7 @@ function modelMajeurs(o){
   const sec=[{h:"Synthèse", blocks:[
     {kpis:[["Risques majeurs",M.length],["Critiques",M.filter(m=>majCot(m).s>=15).length],["Élevés",M.filter(m=>{const s=majCot(m).s;return s>=10&&s<15;}).length],["Risques opérationnels",S.risques.length]]},
     {p:"Chaque risque majeur regroupe des risques opérationnels et prend la cotation résiduelle du plus critique d'entre eux, sauf cotation manuelle."},
+    roueBloc(M),
     {heat:heatModel(M.map(m=>{ const c=majCot(m); return {ref:m.ref, p:c.p, i:c.i}; }))},
     {table:{head:["Réf.","Risque majeur","Propriétaire","Cotation","Niveau","Risques op.","Tendance"], widths:[9,40,17,9,10,8,7], rows:M.map(m=>{ const c=majCot(m); return [m.ref, m.titre, m.proprietaire||"", {t:c.s||"", fill:level(c.s)?.c}, level(c.s)?.n||"", String(c.n), m.tendance||""]; })}}]}];
   M.forEach(m=>{ const st=majStats(m), c=majCot(m);
@@ -9426,7 +9621,7 @@ function modelComite(o){
     {kpis:[["Incidents (12 mois)",I12.length],["Perte nette (12 mois)",eur(I12.reduce((s,x)=>s+incNet(x),0))],["Indicateurs en alerte",KA.length],["Niveau du dispositif",g.n]]},
     ...(o.commentaire?[{h3:"Message du contrôle interne"},{p:o.commentaire}]:[])]});
   if(S.majeurs.length){ const M=S.majeurs.slice().sort((a,b)=>majCot(b).s-majCot(a).s);
-    sec.push({h:"2. Risques majeurs", blocks:[{heat:heatModel(M.map(m=>{ const c=majCot(m); return {ref:m.ref,p:c.p,i:c.i}; }))},
+    sec.push({h:"2. Risques majeurs", blocks:[roueBloc(M),{heat:heatModel(M.map(m=>{ const c=majCot(m); return {ref:m.ref,p:c.p,i:c.i}; }))},
       {table:{head:["Réf.","Risque majeur","Cotation","Contrôles","Actions ouvertes","Tendance"], widths:[9,47,10,11,13,10], rows:M.map(m=>{ const c=majCot(m), st=majStats(m); return [m.ref, m.titre, {t:c.s||"",fill:level(c.s)?.c}, String(st.C.length), String(st.A.length)+(st.late.length?` (${st.late.length} en retard)`:""), m.tendance||""]; })}}]}); }
   else { const T=S.risques.slice().sort((a,b)=>cur(b)-cur(a)).slice(0,10);
     sec.push({h:"2. Principaux risques", blocks:[{heat:heatModel(S.risques.map(r=>({ref:r.ref,p:r.probaR||r.proba,i:r.impactR||r.impact})))},{table:{head:["Réf.","Risque","Catégorie","Criticité"], widths:[9,55,24,12], rows:T.map(r=>[r.ref,r.titre,catOf(r),{t:cur(r)||"",fill:level(cur(r))?.c}])}}]}); }
@@ -9461,24 +9656,26 @@ function dHeat(cells){ const rows=[]; for(let i=5;i>=1;i--){ const r=[{t:`${i} $
   rows.push([{t:"Impact / Probabilité",b:true}, ...PROBA.map((l,i)=>({t:`${i+1} ${l}`,b:true}))]);
   return dTable(null, rows, [20,16,16,16,16,16]); }
 function docxBlob(model){
-  let b = dP("VIGIE · CONTRÔLE INTERNE",{color:"0088CE",b:true,sz:18,after:60}) + dP(model.titre,{style:"Title"}) + dP(model.sous,{color:"6E6862",sz:20,after:240});
+  const IMGS=[]; let b = dP("VIGIE · CONTRÔLE INTERNE",{color:"0088CE",b:true,sz:18,after:60}) + dP(model.titre,{style:"Title"}) + dP(model.sous,{color:"6E6862",sz:20,after:240});
   model.sections.forEach(s=>{ b+=dP(s.h,{style:"Heading1"}); s.blocks.forEach(x=>{
     if(x.p) b+=dP(x.p); if(x.h3) b+=dP(x.h3,{style:"Heading2"});
     if(x.kpis) b+=dTable(null,[x.kpis.map(k=>({t:`${k[1]}\n${k[0]}`,b:true}))], x.kpis.map(()=>1));
     if(x.table) b+=dTable(x.table.head, x.table.rows, x.table.widths);
+    if(x.roue&&x.roue.png) b+=dImg(x.roue, IMGS);
     if(x.heat) b+=dHeat(x.heat); }); });
-  const doc=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${b}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+  const doc=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><w:body>${b}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>`;
   const styles=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="Calibri"/><w:sz w:val="20"/><w:szCs w:val="20"/><w:color w:val="3C3732"/><w:lang w:val="fr-FR"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="100" w:line="264" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>
 <w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style>
 <w:style w:type="paragraph" w:styleId="Title"><w:name w:val="Title"/><w:basedOn w:val="Normal"/><w:pPr><w:spacing w:after="60"/></w:pPr><w:rPr><w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/><w:b/><w:color w:val="003865"/><w:sz w:val="44"/><w:szCs w:val="44"/></w:rPr></w:style>
 <w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:pPr><w:keepNext/><w:spacing w:before="320" w:after="120"/><w:pBdr><w:bottom w:val="single" w:sz="8" w:space="2" w:color="0088CE"/></w:pBdr><w:outlineLvl w:val="0"/></w:pPr><w:rPr><w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/><w:b/><w:color w:val="003865"/><w:sz w:val="28"/><w:szCs w:val="28"/></w:rPr></w:style>
 <w:style w:type="paragraph" w:styleId="Heading2"><w:name w:val="heading 2"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:pPr><w:keepNext/><w:spacing w:before="200" w:after="80"/><w:outlineLvl w:val="1"/></w:pPr><w:rPr><w:b/><w:color w:val="800064"/><w:sz w:val="22"/><w:szCs w:val="22"/></w:rPr></w:style></w:styles>`;
-  const ct=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>`;
+  const ct=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="png" ContentType="image/png"/><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>`;
   const rels=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>`;
-  const drels=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`;
+  const drels=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>${IMGS.map(im=>`<Relationship Id="${im.id}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/${im.name}"/>`).join("")}</Relationships>`;
   const core=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>${xe(model.titre)}</dc:title><dc:creator>${xe(whoAmI())}</dc:creator><dcterms:created xsi:type="dcterms:W3CDTF">${nowIso().slice(0,19)}Z</dcterms:created></cp:coreProperties>`;
   const C=XLSX.CFB, z=C.utils.cfb_new(), enc=new TextEncoder();
   [["[Content_Types].xml",ct],["_rels/.rels",rels],["word/document.xml",doc],["word/styles.xml",styles],["word/_rels/document.xml.rels",drels],["docProps/core.xml",core]].forEach(([p,s])=>C.utils.cfb_add(z,"/"+p,enc.encode(s)));
+  IMGS.forEach(im=>C.utils.cfb_add(z,"/word/media/"+im.name, im.bytes));
   const out=C.write(z,{fileType:"zip", type:"array", compression:true});
   return new Blob([out instanceof Uint8Array?out:new Uint8Array(out)], {type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"});
 }
@@ -9502,6 +9699,7 @@ function pdfBlob(model){
       if(x.h3){ need(10); doc.setFont("helvetica","bold"); doc.setFontSize(10.5); doc.setTextColor(...PDF_RGB.plum); doc.text(pdfTxt(x.h3), M, y); y+=6; }
       if(x.p){ doc.setFont("helvetica","normal"); doc.setFontSize(9.5); doc.setTextColor(...PDF_RGB.ink); const L=doc.splitTextToSize(pdfTxt(x.p), W-2*M); need(L.length*4.6+2); doc.text(L, M, y); y+=L.length*4.6+3; }
       if(x.kpis){ need(20); const n=x.kpis.length, gap=3, cw=(W-2*M-gap*(n-1))/n; x.kpis.forEach((k,i)=>{ const xx=M+i*(cw+gap); doc.setFillColor(...PDF_RGB.soft); doc.roundedRect(xx,y,cw,17,2,2,"F"); doc.setFont("times","bold"); doc.setFontSize(15); doc.setTextColor(...PDF_RGB.navy); doc.text(pdfTxt(String(k[1])), xx+4, y+8); doc.setFont("helvetica","normal"); doc.setFontSize(7.8); doc.setTextColor(...PDF_RGB.muted); doc.text(doc.splitTextToSize(pdfTxt(k[0]), cw-8), xx+4, y+13); }); y+=21; }
+      if(x.roue&&x.roue.png){ const w=W-2*M, h=w*x.roue.h/1600; need(h+4); doc.addImage(x.roue.png,"PNG",M,y,w,h); y+=h+5; }
       if(x.heat){ const cs=13.5, lw=30, h=cs*5+12; need(h+4); const x0=M+lw;
         for(let i=5;i>=1;i--){ const yy=y+(5-i)*cs; doc.setFont("helvetica","normal"); doc.setFontSize(7.5); doc.setTextColor(...PDF_RGB.muted); doc.text(pdfTxt(`${i} ${IMPACT[i-1]}`), x0-2, yy+cs/2+1, {align:"right"});
           for(let p=1;p<=5;p++){ const xx=x0+(p-1)*(cs*2.1); doc.setFillColor(...PDF_RGB[level(p*i).c]); doc.roundedRect(xx,yy,cs*2.1-1.2,cs-1.2,1.2,1.2,"F"); const refs=x.heat[p+"-"+i]||[];
@@ -9523,6 +9721,7 @@ function pdfBlob(model){
 async function exportDoc(kind, fmt, opts){
   try{ await ensureLibs(); }catch(_){ toast("Le module d'export n'a pas pu être chargé."); return; }
   const model = kind==="risques" ? modelRisques() : kind==="majeurs" ? modelMajeurs(opts) : modelComite(opts||{});
+  await roueRaster(model);
   const blob = fmt==="pdf" ? pdfBlob(model) : docxBlob(model);
   await saveFile(`${slugId(model.titre)}-${TODAY_ISO}.${fmt}`, blob);
 }
@@ -10264,8 +10463,8 @@ function dashPlus(){
   if(!M.length && !S.kri.length) return "";
   return `<div class="grid2">
     <section class="panel"><div class="panel-head"><div class="ph">${tile("majeurs","sm")}<div><h2>Risques majeurs</h2><p>${M.length?`${M.length} risques majeurs, ${M.filter(m=>majCot(m).s>=15).length} critiques.`:"Regroupez vos risques opérationnels en risques majeurs."}</p></div></div><button class="linkbtn" data-go="majeurs">${M.length?"Cartographie":"Créer"}</button></div>${M.length?majMap(M,false):""}</section>
-    <section class="panel"><div class="panel-head"><div class="ph">${tile("kri","sm")}<div><h2>Indicateurs de risque</h2><p>${K.length?`${K.length} ${plural(K.length,"indicateur","indicateurs")} au-delà d'un seuil.`:`${S.kri.length} ${plural(S.kri.length,"indicateur suivi","indicateurs suivis")}, aucun en alerte.`}</p></div></div><button class="linkbtn" data-go="kri">Tout voir</button></div>
-      <div class="list-rows">${(K.length?K:S.kri.slice(0,4)).slice(0,5).map(k=>{ const s=kriState(k); return `<div class="lr" style="grid-template-columns:minmax(0,1fr) auto auto" data-open="kri:${k.id}" role="button" tabindex="0"><span class="t"><b>${esc(k.titre)}</b><small>${s.v==null?"Non mesuré":`${String(s.v).replace(".",",")} ${esc(k.unite||"")} · ${esc(moisLbl(s.p))}`}</small></span>${sparkline(k,90,26)}${pill(s.s,s.cls)}</div>`; }).join("")||'<p class="sub">Aucun indicateur.</p>'}</div></section></div>`;
+    ${!S.kri.length&&S.majeurs.length?dashRoue():`<section class="panel"><div class="panel-head"><div class="ph">${tile("kri","sm")}<div><h2>Indicateurs de risque</h2><p>${K.length?`${K.length} ${plural(K.length,"indicateur","indicateurs")} au-delà d'un seuil.`:`${S.kri.length} ${plural(S.kri.length,"indicateur suivi","indicateurs suivis")}, aucun en alerte.`}</p></div></div><button class="linkbtn" data-go="kri">Tout voir</button></div>
+      <div class="list-rows">${(K.length?K:S.kri.slice(0,4)).slice(0,5).map(k=>{ const s=kriState(k); return `<div class="lr" style="grid-template-columns:minmax(0,1fr) auto auto" data-open="kri:${k.id}" role="button" tabindex="0"><span class="t"><b>${esc(k.titre)}</b><small>${s.v==null?"Non mesuré":`${String(s.v).replace(".",",")} ${esc(k.unite||"")} · ${esc(moisLbl(s.p))}`}</small></span>${sparkline(k,90,26)}${pill(s.s,s.cls)}</div>`; }).join("")||'<p class="sub">Aucun indicateur.</p>'}</div></section>`}</div>`;
 }
 
 COL_LBL.pcif = "point PCIF";

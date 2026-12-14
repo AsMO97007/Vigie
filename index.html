@@ -6,7 +6,7 @@
 <title>Vigie Contrôle Interne</title>
 <meta name="description" content="Pilotage du contrôle interne : risques, contrôles, tests, plans d'action, conformité, équipe, formations et veille.">
 <meta name="theme-color" content="#003865">
-<script>window.VIGIE_VERSION = "7.2 du 4 décembre 2026";</script>
+<script>window.VIGIE_VERSION = "7.3 du 14 décembre 2026";</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -1802,6 +1802,105 @@ tr.grouprow .sub{color:var(--muted) !important; opacity:1}
 .au-bars div{display:flex; flex-direction:column; align-items:center; gap:2px}
 .au-bars span{width:70%; border-radius:6px 6px 2px 2px; background:var(--accent); opacity:.75}
 .au-bars b{font-size:11.5px} .au-bars small{font-size:11px; color:var(--muted)}
+/* ---- roue de répartition, panoramas, risques majeurs (7.3) ---- */
+:root{ --rw-4:var(--crit,#C8243D); --rw-3:#E07B39; --rw-2:#E3B341; --rw-1:var(--ok,#1F8A52); --rw-0:var(--surface-3); }
+.roue{position:relative; flex:none; margin:0 auto}
+.roue svg{width:100%; height:100%; overflow:visible; display:block}
+.rw-s{stroke:var(--surface); stroke-width:1.5; transition:transform .18s ease, opacity .18s ease, filter .18s ease; transform-origin:50% 50%; transform-box:view-box}
+.rw-s[data-rw-act]{cursor:pointer}
+.roue svg:hover .rw-s{opacity:.55}
+.roue svg .rw-s:hover, .roue svg .rw-s:focus-visible{opacity:1; transform:scale(1.035); filter:drop-shadow(0 4px 10px rgba(0,30,60,.25)); outline:none}
+.roue-c{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; pointer-events:none; padding:0 30%}
+.roue-c b{font-family:var(--f-display); font-size:34px; line-height:1; color:var(--heading,var(--ink)); letter-spacing:-.02em}
+.roue-c small{margin-top:5px; font-size:12px; line-height:1.3; color:var(--muted); display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden}
+.roue-c.hov b{font-size:26px}
+.rw-leg{display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin-top:12px}
+.rw-li{display:inline-flex; align-items:center; gap:7px; padding:5px 10px; border-radius:999px; border:1px solid var(--line); background:var(--surface); font:inherit; font-size:12.5px; color:var(--ink); cursor:pointer}
+.rw-li:disabled{cursor:default}
+.rw-li:not(:disabled):hover{border-color:var(--accent); background:var(--accent-soft)}
+.rw-li i{width:10px; height:10px; border-radius:3px; flex:none}
+.rw-li b{font-variant-numeric:tabular-nums}
+.bague{width:52px; height:52px; flex:none}
+.bague .bg{fill:none; stroke:var(--gauge-track,var(--surface-3)); stroke-width:6}
+.bague .fg{fill:none; stroke:var(--accent); stroke-width:6; stroke-linecap:round; transition:stroke-dasharray .6s ease}
+.bague.ok .fg{stroke:var(--ok)} .bague.warn .fg{stroke:var(--warn)} .bague.crit .fg{stroke:var(--crit)}
+.mjh-hint{margin:10px 0 0; font-size:12px; line-height:1.45; color:var(--muted); text-align:center}
+
+/* en-tête des risques majeurs */
+.mjh{display:grid; grid-template-columns:minmax(300px,380px) minmax(0,1fr); gap:28px; padding:24px 26px; margin:0 0 18px; border-radius:var(--r-hero,18px); background:linear-gradient(135deg,var(--hero-a,var(--surface)),var(--surface) 55%,var(--hero-b,var(--surface))); border:1px solid var(--line); box-shadow:var(--sh-1)}
+.mjh-w{display:flex; flex-direction:column; align-items:center}
+.seg-tog{display:inline-flex; padding:3px; border-radius:999px; background:var(--surface-2); border:1px solid var(--line); margin-bottom:14px}
+.seg-tog button{border:0; background:none; font:inherit; font-size:12.5px; font-weight:600; color:var(--muted); padding:5px 12px; border-radius:999px; cursor:pointer}
+.seg-tog button.on{background:var(--surface); color:var(--heading,var(--ink)); box-shadow:0 1px 3px rgba(0,30,60,.12)}
+.mjh-t{display:flex; flex-direction:column; gap:16px; min-width:0}
+.mjh-t h2{margin:2px 0 0; font-family:var(--f-display); font-size:24px; line-height:1.25; color:var(--heading,var(--ink)); letter-spacing:-.01em}
+.mjh-top{display:grid; gap:8px}
+.mjh-p{display:flex; align-items:center; gap:12px; text-align:left; width:100%; padding:10px 14px; border-radius:12px; border:1px solid var(--line); background:var(--surface); font:inherit; color:var(--ink); cursor:pointer; transition:transform .15s, box-shadow .15s}
+.mjh-p:hover{transform:translateY(-1px); box-shadow:var(--sh-1); border-color:var(--accent)}
+.mjh-rank{width:24px; height:24px; border-radius:50%; display:grid; place-items:center; font-size:12px; font-weight:700; background:var(--accent-soft); color:var(--heading,var(--accent)); flex:none}
+.mjh-pt{display:flex; flex-direction:column; min-width:0}
+.mjh-pt b{font-size:14.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.mjh-pt small{font-size:12px; color:var(--muted)}
+.mjh-rs{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:auto}
+.mjh-r{display:flex; align-items:center; gap:12px; padding:10px 12px; border-radius:12px; background:var(--surface); border:1px solid var(--line)}
+.mjh-r div{display:flex; flex-direction:column; min-width:0}
+.mjh-r b{font-family:var(--f-display); font-size:20px; line-height:1.1; color:var(--heading,var(--ink))}
+.mjh-r span{font-size:12.5px; font-weight:600; color:var(--ink-2)}
+.mjh-r small{font-size:11.5px; color:var(--muted)}
+.mjh-r .linkbtn{font-size:12px; padding:0}
+@media (max-width:960px){ .mjh{grid-template-columns:1fr} }
+.mj-seuls{margin-left:2px}
+
+/* cartes épurées */
+.mj-card2{position:relative; display:flex; flex-direction:column; gap:10px; padding:18px 18px 14px; border-radius:16px; background:var(--surface); border:1px solid var(--line); box-shadow:var(--sh-1); cursor:pointer; transition:transform .18s, box-shadow .18s, border-color .18s; overflow:hidden}
+.mj-card2::before{content:""; position:absolute; inset:0 0 auto 0; height:64px; background:linear-gradient(180deg,var(--lvbg,transparent),transparent); pointer-events:none}
+.mj-card2.lv4{--lvbg:color-mix(in srgb,var(--rw-4) 13%,transparent)} .mj-card2.lv3{--lvbg:color-mix(in srgb,var(--rw-3) 13%,transparent)}
+.mj-card2.lv2{--lvbg:color-mix(in srgb,var(--rw-2) 13%,transparent)} .mj-card2.lv1{--lvbg:color-mix(in srgb,var(--rw-1) 11%,transparent)}
+.mj-card2:hover{transform:translateY(-2px); box-shadow:var(--sh-2); border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.mj-card2 header{position:relative; display:flex; align-items:center; gap:10px}
+.mj-ci{width:36px; height:36px; border-radius:11px; display:grid; place-items:center; background:color-mix(in srgb,var(--cc) 14%,var(--surface)); color:var(--cc); flex:none}
+.mj-ht{display:flex; flex-direction:column; min-width:0; flex:1}
+.mj-ht .mono{font-size:12px; color:var(--muted)}
+.mj-cat{font-size:12px; font-weight:600; color:var(--ink-2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.mj-gauge{position:relative; width:52px; height:52px; flex:none}
+.mj-gauge svg{width:100%; height:100%}
+.mj-gauge .bg{fill:none; stroke:var(--surface-3); stroke-width:5}
+.mj-gauge .fg{fill:none; stroke:var(--rw-0); stroke-width:5; stroke-linecap:round}
+.mj-gauge.g4 .fg{stroke:var(--rw-4)} .mj-gauge.g3 .fg{stroke:var(--rw-3)} .mj-gauge.g2 .fg{stroke:var(--rw-2)} .mj-gauge.g1 .fg{stroke:var(--rw-1)}
+.mj-gauge b{position:absolute; inset:0; display:grid; place-items:center; font-family:var(--f-display); font-size:16px; color:var(--heading,var(--ink))}
+.mj-card2 h3{margin:0; font-family:var(--f-display); font-size:17px; line-height:1.3; color:var(--heading,var(--ink))}
+.mj-meta{display:flex; flex-wrap:wrap; align-items:center; gap:8px; font-size:12px; color:var(--muted)}
+.mj-pi{font-variant-numeric:tabular-nums}
+.mj-card2 .mj-desc{margin:0; font-size:13px; line-height:1.5; color:var(--ink-2); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+.mj-k3{display:grid; grid-template-columns:repeat(auto-fit,minmax(60px,1fr)); gap:6px; padding:10px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
+.mj-k3 div{display:flex; flex-direction:column}
+.mj-k3 b{font-family:var(--f-display); font-size:18px; color:var(--heading,var(--ink))} .mj-k3 b.late{color:var(--crit)}
+.mj-k3 small{font-size:11.5px; color:var(--muted)}
+.mj-card2 footer{text-align:left; display:flex; align-items:center; flex-wrap:wrap; gap:8px 10px; margin-top:auto; font-size:12.5px}
+.mj-card2 footer .who{display:inline-flex; align-items:center; gap:6px; font-weight:600}
+.mj-nop{display:inline-flex; align-items:center; gap:5px; color:var(--warn); font-weight:600}
+.mj-nx{display:inline-flex; align-items:center; gap:5px; color:var(--ink-2); flex:1 1 150px; min-width:0; text-align:left}
+.mj-nx.ok{color:var(--ok)}
+.mj-card2 footer .btn{margin-left:auto}
+
+/* panoramas */
+.pano{display:grid; grid-template-columns:auto minmax(0,1fr); gap:26px; align-items:center; padding:18px 22px; margin:0 0 16px; border-radius:var(--r-hero,18px); background:var(--surface); border:1px solid var(--line); box-shadow:var(--sh-1)}
+.pano-h{display:flex; align-items:center; justify-content:space-between; margin-bottom:6px}
+.pano-h b{font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+.pano-l{margin:0 0 4px; padding:0; list-style:none; display:grid; gap:6px; font-size:14.5px; line-height:1.45; color:var(--ink)}
+.pano-l li{padding-left:18px; position:relative}
+.pano-l li::before{content:""; position:absolute; left:2px; top:.55em; width:7px; height:7px; border-radius:50%; background:var(--accent)}
+.pano-l b{font-family:var(--f-display); color:var(--heading,var(--ink))} .pano-l b.crit{color:var(--crit)}
+.pano .rw-leg{justify-content:flex-start} .pano .mjh-hint{text-align:left}
+.pano-pill{margin:0 0 14px}
+@media (max-width:760px){ .pano{grid-template-columns:1fr} }
+
+/* attribution des propriétaires */
+.mjp{display:grid; gap:6px}
+.mjp-r{display:grid; grid-template-columns:auto minmax(0,1fr) minmax(180px,240px); gap:12px; align-items:center; padding:8px 10px; border-radius:10px; border:1px solid var(--line)}
+.mjp-r b{display:block; font-size:14px} .mjp-r small{font-size:12px; color:var(--muted)}
+.mjp-r input{width:100%}
+
 /* ---- identification des risques majeurs ---- */
 .mj-opts{display:flex; flex-wrap:wrap; gap:12px 22px; padding:12px 22px; border-bottom:1px solid var(--line); background:var(--surface-2)}
 .mj-opts > div{display:flex; flex-direction:column; gap:6px}
@@ -7878,7 +7977,7 @@ function insightsFor(v){
     const gros=S.majeurs.filter(m=>{ const n=linkedRisks(m.id).length; return n>=15 && tot && n/tot>=0.3; });
     add("warn", gros.length, plural(gros.length,"risque majeur trop large","risques majeurs trop larges"), gros.length?`« ${gros[0].titre} » regroupe ${linkedRisks(gros[0].id).length} risques : scindez-le pour une lecture plus fine.`:"", it("majeurs",gros), {k:"scinder", l:"Scinder"});
     const sp=S.majeurs.filter(m=>!m.proprietaire);
-    add("warn", sp.length, plural(sp.length,"risque majeur sans propriétaire","risques majeurs sans propriétaire"), "Chaque risque majeur doit être porté par un membre de la direction.", it("majeurs",sp));
+    add("warn", sp.length, plural(sp.length,"risque majeur sans propriétaire","risques majeurs sans propriétaire"), "Chaque risque majeur doit être porté par un membre de la direction.", it("majeurs",sp), {k:"proprios", l:"Attribuer"});
     const nc=S.majeurs.filter(m=>!majCot(m).s && linkedRisks(m.id).length);
     add("info", nc.length, plural(nc.length,"risque majeur non coté","risques majeurs non cotés"), "Aucun des risques rattachés n'a de probabilité ni d'impact.", it("majeurs",nc));
     const vides=S.majeurs.filter(m=>!linkedRisks(m.id).length);
@@ -7968,6 +8067,7 @@ document.addEventListener("click", e=>{
     if(x.act.k==="identifier") majPropose();
     else if(x.act.k==="scinder"){ majPropose(); if(MJ){ MJ.portee="tout"; majCalc(); majPeint(); } }
     else if(x.act.k==="go") go(x.act.v);
+    else if(x.act.k==="proprios") mjProprios();
     else if(x.act.k==="new") openDrawer(x.act.v);
   }
 }, true);
@@ -7977,7 +8077,7 @@ document.addEventListener("click", e=>{
    ========================================================= */
 const MJV_LS="vigie.majeurs.vue";
 let MJV = (()=>{ try{ return {vue:"cartes", q:"", niv:"", cat:"", tri:"crit", ...JSON.parse(localStorage.getItem(MJV_LS)||"{}"), q:""}; }catch(_){ return {vue:"cartes", q:"", niv:"", cat:"", tri:"crit"}; } })();
-const mjvSave = () => { try{ localStorage.setItem(MJV_LS, JSON.stringify({vue:MJV.vue, tri:MJV.tri})); }catch(_){} };
+const mjvSave = () => { try{ localStorage.setItem(MJV_LS, JSON.stringify({vue:MJV.vue, tri:MJV.tri, roue:MJV.roue||"", seuls:MJV.seuls||""})); }catch(_){} };
 const NIVX = [["Critique",4,"p-crit"],["Élevé",3,"p-high"],["Modéré",2,"p-warn"],["Faible",1,"p-ok"],["Non coté",0,"p-neutral"]];
 const nivOf = s => { const L=level(s); return L?L.n:"Non coté"; };
 function mjInfos(m){
@@ -8053,17 +8153,12 @@ function renderMajeursV2(){
     : MJV.vue==="carte" ? `<div class="mj-mapv"><section class="panel"><div class="panel-head"><div><h2>Carte des risques majeurs</h2><p>Position selon la cotation consolidée. Cliquez une étiquette pour ouvrir le risque.</p></div></div>${majMap(L,false)}
         <div class="legend"><span><i class="c1"></i>Faible</span><span><i class="c2"></i>Modéré</span><span><i class="c3"></i>Élevé</span><span><i class="c4"></i>Critique</span></div>${L.some(m=>!majCot(m).s)?`<p class="sub">${L.filter(m=>!majCot(m).s).length} risque(s) majeur(s) non coté(s) n'apparaissent pas sur la carte.</p>`:""}</section>
         <section class="panel"><div class="panel-head"><div><h2>Classement</h2><p>${nb("Critique")} ${plural(nb("Critique"),"critique")} · ${nb("Élevé")} ${plural(nb("Élevé"),"élevé")}</p></div></div><div class="list-rows">${L.map(m=>{ const c=majCot(m); return `<div class="lr" style="grid-template-columns:62px minmax(0,1fr) auto" data-open="majeurs:${m.id}" role="button" tabindex="0"><span class="mono">${esc(m.ref)}</span><span class="t"><b>${esc(m.titre)}</b><small>${linkedRisks(m.id).length} ${plural(linkedRisks(m.id).length,"risque")}${m.proprietaire?` · ${esc(m.proprietaire)}`:""}</small></span>${scoreChip(c.s)}</div>`; }).join("")}</div></section></div>`
-    : MJV.vue==="tableau" ? mjTable(L)
-    : `<div class="mj-grid">${L.map(mjCard).join("")}</div>`;
-  return head + `<div class="mj-kpis-top">
-      ${kpi("Risques majeurs", M.length, `${nb("Critique")} ${plural(nb("Critique"),"critique")} · ${nb("Élevé")} ${plural(nb("Élevé"),"élevé")}`, null, nb("Critique")?"crit":"")}
-      ${kpi("Risques opérationnels rattachés", tot?Math.round(rat/tot*100)+" %":"—", `${rat} sur ${tot}`, tot?rat/tot*100:0, libres.length?"warn":"ok")}
-      ${kpi("Risques majeurs cotés", M.length?Math.round(cotes/M.length*100)+" %":"—", `${cotes} sur ${M.length}`, M.length?cotes/M.length*100:0, cotes<M.length?"warn":"ok")}
-      ${kpi("Avec propriétaire", M.filter(m=>m.proprietaire).length+" / "+M.length, M.filter(m=>!m.proprietaire).length?"à désigner à la direction":"tous désignés", M.length?M.filter(m=>m.proprietaire).length/M.length*100:0, M.some(m=>!m.proprietaire)?"warn":"ok")}
-    </div>
+    : MJV.vue==="tableau" ? mjTable2(L)
+    : `<div class="mj-grid">${L.map(mjCard2).join("")}</div>`;
+  return head + mjHero(M) + `
     <div class="mj-bar">
       <div class="mj-views">${vb("cartes","Cartes",'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>')}${vb("carte","Carte",'<path d="M3 21V3M3 21h18"/><circle cx="9" cy="14" r="2"/><circle cx="15" cy="8" r="2"/>')}${vb("tableau","Tableau",'<path d="M3 5h18M3 12h18M3 19h18"/>')}</div>
-      <label class="search mj-q">${svg('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',16)}<input id="mjQ" type="search" placeholder="Rechercher un risque majeur ou un risque rattaché" value="${esc(MJV.q)}"></label>
+      <button class="mj-vb mj-seuls ${MJV.seuls?"on":""}" data-mjv="seuls:${MJV.seuls?"":"1"}" aria-pressed="${!!MJV.seuls}" title="Afficher uniquement les risques majeurs, sans les risques opérationnels rattachés">${svg('<path d="M3 12s3.5-7 9-7 9 7 9 7-3.5 7-9 7-9-7-9-7z"/><circle cx="12" cy="12" r="3"/>',15,2)}Majeurs seuls</button><label class="search mj-q">${svg('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',16)}<input id="mjQ" type="search" placeholder="Rechercher un risque majeur ou un risque rattaché" value="${esc(MJV.q)}"></label>
       <select data-mjv-sel="tri" aria-label="Trier"><option value="crit" ${MJV.tri==="crit"?"selected":""}>Tri : criticité</option><option value="taille" ${MJV.tri==="taille"?"selected":""}>Tri : nombre de risques</option><option value="ref" ${MJV.tri==="ref"?"selected":""}>Tri : référence</option><option value="titre" ${MJV.tri==="titre"?"selected":""}>Tri : intitulé</option></select>
     </div>
     <div class="mj-chips">${NIVX.map(([n,,p])=>{ const k=nb(n); return k?`<button class="mj-chip ${MJV.niv===n?"on":""}" data-mjv="niv:${n}"><span class="pill ${p}">${n}</span><b>${k}</b></button>`:""; }).join("")}
@@ -8560,6 +8655,242 @@ insightsFor = function(v){
   return I.sort((a,b)=>({crit:0,warn:1,info:2}[a.lvl]-{crit:0,warn:1,info:2}[b.lvl]));
 };
 
+/* =========================================================
+   Roue de répartition, panoramas et nouvelle cartographie des risques majeurs (v7.3)
+   ========================================================= */
+const RW_NIV = {Critique:"var(--rw-4)", "Élevé":"var(--rw-3)", "Modéré":"var(--rw-2)", Faible:"var(--rw-1)", "Non coté":"var(--rw-0)"};
+const RW_CAT = {"Stratégique":"#5B5FC7","Opérationnel":"#0088CE","Financier et comptable":"#0E8C8C","Fraude et corruption":"#C8243D","Conformité et juridique":"#800064","Systèmes d'information et cyber":"#1F6FB2","Ressources humaines":"#B86A06","RSE et environnement":"#1F8A52","Non classé":"#8A939C"};
+const rwCat = c => RW_CAT[c] || "#8A939C";
+function rwArc(c, r0, r1, a0, a1){
+  if(a1-a0 >= 2*Math.PI-1e-4) a1 = a0 + 2*Math.PI - 1e-3;
+  const p=(r,a)=>`${(c+r*Math.sin(a)).toFixed(2)} ${(c-r*Math.cos(a)).toFixed(2)}`, L=(a1-a0)>Math.PI?1:0;
+  return `M${p(r1,a0)}A${r1} ${r1} 0 ${L} 1 ${p(r1,a1)}L${p(r0,a1)}A${r0} ${r0} 0 ${L} 0 ${p(r0,a0)}Z`;
+}
+/* G = [{l, c, n?, act?, children:[{l, v, c, n?, act?}]}] ; centre = {n, l} */
+function roue(G, centre, size){
+  const S0=size||260, c=S0/2, tot=G.reduce((s,g)=>s+g.children.reduce((t,x)=>t+(x.v||0),0),0);
+  if(!tot) return `<div class="roue" style="width:${S0}px;height:${S0}px"><svg viewBox="0 0 ${S0} ${S0}" aria-hidden="true"><circle cx="${c}" cy="${c}" r="${c*0.8}" fill="none" stroke="var(--surface-3)" stroke-width="${c*0.36}"/></svg><div class="roue-c"><b>0</b><small>${esc(centre.l)}</small></div></div>`;
+  const gap = G.filter(g=>g.children.some(x=>x.v)).length>1 ? 0.014 : 0;
+  let a=0, inner="", outer="";
+  const seg=(d,fill,n,l,act,cls)=>`<path d="${d}" fill="${fill}" class="rw-s ${cls}" data-rw-n="${esc(String(n))}" data-rw-l="${esc(l)}"${act?` data-rw-act="${esc(act)}" tabindex="0" role="button"`:""}><title>${esc(l)} : ${esc(String(n))}</title></path>`;
+  G.forEach(g=>{
+    const gv=g.children.reduce((t,x)=>t+(x.v||0),0); if(!gv) return;
+    const a0=a, a1=a+gv/tot*2*Math.PI;
+    inner+=seg(rwArc(c, c*0.40, c*0.64, a0+gap/2, a1-gap/2), g.c, g.n??gv, g.l, g.act, "in");
+    let b=a0;
+    g.children.forEach(x=>{ if(!x.v) return; const b1=b+x.v/tot*2*Math.PI; outer+=seg(rwArc(c, c*0.675, c*0.98, b+gap/2, b1-gap/2), x.c, x.n??x.v, x.l, x.act, "out").replace("<path ", x.op!=null&&x.op<1?`<path fill-opacity="${x.op}" `:"<path "); b=b1; });
+    a=a1;
+  });
+  return `<div class="roue" style="width:${S0}px;height:${S0}px"><svg viewBox="0 0 ${S0} ${S0}" role="img" aria-label="${esc(centre.l)}">${inner}${outer}</svg>
+    <div class="roue-c" data-n="${esc(String(centre.n))}" data-l="${esc(centre.l)}"><b>${esc(String(centre.n))}</b><small>${esc(centre.l)}</small></div></div>`;
+}
+function rwLegende(G, kind){
+  return `<div class="rw-leg">${G.filter(g=>g.children.some(x=>x.v)).map(g=>{ const n=g.n??g.children.reduce((t,x)=>t+(x.v||0),0);
+    return `<button class="rw-li" ${g.act?`data-rw-act="${esc(g.act)}"`:"disabled"}><i style="background:${g.c}"></i><span>${esc(g.l)}</span><b>${n}</b></button>`; }).join("")}</div>`;
+}
+function bague(pc, tone){
+  const r=21, C=2*Math.PI*r, v=Math.max(0,Math.min(100,pc||0));
+  return `<svg class="bague ${tone||""}" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="${r}" class="bg"/><circle cx="26" cy="26" r="${r}" class="fg" stroke-dasharray="${(C*v/100).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 26 26)"/></svg>`;
+}
+/* survol : le centre de la roue affiche le segment pointé */
+document.addEventListener("mouseover", e=>{
+  const t=e.target; if(!(t instanceof Element)) return;
+  const s=t.closest(".rw-s"); const w=t.closest(".roue"); if(!w) return;
+  const c=w.querySelector(".roue-c"); if(!c) return;
+  if(s){ c.innerHTML=`<b>${esc(s.dataset.rwN)}</b><small>${esc(s.dataset.rwL)}</small>`; c.classList.add("hov"); }
+});
+document.addEventListener("mouseout", e=>{
+  const t=e.target; if(!(t instanceof Element)) return; const w=t.closest(".roue"); if(!w || (e.relatedTarget && w.contains(e.relatedTarget))) return;
+  const c=w.querySelector(".roue-c"); if(c){ c.innerHTML=`<b>${esc(c.dataset.n)}</b><small>${esc(c.dataset.l)}</small>`; c.classList.remove("hov"); }
+});
+
+/* ---------- risques majeurs : en-tête « en un coup d'œil » ---------- */
+function mjRoueGroupes(M){
+  const grp = MJV.roue==="cat" ? [...new Set(M.map(m=>m.categorie||"Non classé"))].sort((a,b)=>a.localeCompare(b,"fr")).map(k=>({l:k, c:rwCat(k), key:k, test:m=>(m.categorie||"Non classé")===k, act:`cat:${k}`}))
+    : NIVX.map(([n])=>({l:n, c:RW_NIV[n], key:n, test:m=>nivOf(majCot(m).s)===n, act:`niv:${n}`}));
+  return grp.map(g=>{ const L=M.filter(g.test).sort((a,b)=>majCot(b).s-majCot(a).s);
+    return {l:g.l, c:g.c, n:L.length, act:g.act, children:L.map(m=>{ const s=majCot(m).s; return {l:`${m.ref} · ${m.titre}`, v:Math.max(1,linkedRisks(m.id).length), n:s?`${s}`:"—", c: MJV.roue==="cat" ? RW_NIV[nivOf(s)] : g.c, op: MJV.roue==="cat" ? 1 : (L.indexOf(m)%2 ? .62 : .82), act:`open:${m.id}`}; })}; });
+}
+function mjHero(M){
+  const nb=k=>M.filter(m=>nivOf(majCot(m).s)===k).length, cr=nb("Critique"), el=nb("Élevé");
+  const libres=S.risques.filter(r=>!majOf(r)), tot=S.risques.length, rat=tot-libres.length;
+  const cotes=M.filter(m=>majCot(m).s).length, prop=M.filter(m=>m.proprietaire).length;
+  const LR=S.risques.filter(majOf), couv=LR.filter(couvert).length;
+  const top=M.slice().sort((a,b)=>majCot(b).s-majCot(a).s || linkedRisks(b.id).length-linkedRisks(a.id).length).slice(0,3);
+  const h = cr||el ? `${cr?`${cr} ${plural(cr,"risque majeur critique","risques majeurs critiques")}`:""}${cr&&el?" et ":""}${el?`${el} ${plural(el,"élevé","élevés")}`:""} ${cr+el>1?"demandent":"demande"} l'attention de la direction`
+    : "Aucun risque majeur critique ou élevé : la situation est sous contrôle";
+  const rg=(lbl,pc,val,sub,tone)=>`<div class="mjh-r">${bague(pc,tone)}<div><b>${val}</b><span>${lbl}</span><small>${sub}</small></div></div>`;
+  const G=mjRoueGroupes(M);
+  return `<section class="mjh">
+    <div class="mjh-w">
+      <div class="seg-tog" role="group" aria-label="Répartition de la roue"><button class="${MJV.roue!=="cat"?"on":""}" data-mjv="roue:niv">Par niveau</button><button class="${MJV.roue==="cat"?"on":""}" data-mjv="roue:cat">Par catégorie</button></div>
+      ${roue(G, {n:M.length, l:plural(M.length,"risque majeur","risques majeurs")}, 270)}
+      ${rwLegende(G)}
+      <p class="mjh-hint">Anneau intérieur : ${MJV.roue==="cat"?"catégories":"niveaux de criticité"}. Anneau extérieur : chaque risque majeur, d'autant plus large qu'il regroupe de risques opérationnels. Survolez pour lire, cliquez pour ouvrir ou filtrer.</p>
+    </div>
+    <div class="mjh-t">
+      <div class="eyebrow">En un coup d'œil</div>
+      <h2>${esc(h)}</h2>
+      ${top.length?`<div class="mjh-top">${top.map((m,i)=>{ const c=majCot(m), L=level(c.s); return `<button class="mjh-p" data-open="majeurs:${m.id}"><span class="mjh-rank">${i+1}</span>${scoreChip(c.s)}<span class="mjh-pt"><b>${esc(m.titre)}</b><small>${esc(m.ref)} · ${L?L.n:"non coté"}${c.s?` · P${c.p}×I${c.i}`:""} · ${linkedRisks(m.id).length} ${plural(linkedRisks(m.id).length,"risque rattaché","risques rattachés")}</small></span></button>`; }).join("")}</div>`:""}
+      <div class="mjh-rs">
+        ${rg("rattachés", tot?rat/tot*100:0, tot?Math.round(rat/tot*100)+" %":"—", `${rat} risques opérationnels sur ${tot}`, libres.length?"warn":"ok")}
+        ${rg("cotés", M.length?cotes/M.length*100:0, `${cotes} / ${M.length}`, "risques majeurs", cotes<M.length?"warn":"ok")}
+        ${rg("couverts", LR.length?couv/LR.length*100:0, LR.length?Math.round(couv/LR.length*100)+" %":"—", "des risques rattachés ont un contrôle", LR.length&&couv<LR.length?"warn":"ok")}
+        ${rg("propriétaires", M.length?prop/M.length*100:0, `${prop} / ${M.length}`, prop<M.length?`<button class="linkbtn" data-mj-proprios>Attribuer maintenant</button>`:"tous désignés", prop<M.length?"crit":"ok")}
+      </div>
+    </div>
+  </section>`;
+}
+/* ---------- carte d'un risque majeur, version épurée ---------- */
+function mjGauge(s){
+  const r=22, C=2*Math.PI*r, L=level(s), v=s?Math.min(25,s)/25:0;
+  return `<span class="mj-gauge ${L?"g"+L.c:""}">${`<svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="${r}" class="bg"/><circle cx="26" cy="26" r="${r}" class="fg" stroke-dasharray="${(C*v).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 26 26)"/></svg>`}<b>${s||"—"}</b></span>`;
+}
+function mjCard2(m){
+  const I=mjInfos(m), L=level(I.c.s), pc=I.L.length?Math.round(I.couv/I.L.length*100):0, seuls=!!MJV.seuls;
+  const top=I.L.slice().sort((a,b)=>(cur(b)||0)-(cur(a)||0)).slice(0,3), cat=m.categorie||"Non classé";
+  return `<article class="mj-card2 lv${L?L.c:0}" data-open="majeurs:${m.id}" role="button" tabindex="0" aria-label="${esc(m.ref)} ${esc(m.titre)}">
+    <header><span class="mj-ci" style="--cc:${rwCat(cat)}">${svg(CAT_ICON[cat]||ICON.majeurs,18)}</span>
+      <div class="mj-ht"><span class="mono">${esc(m.ref)}</span><span class="mj-cat">${esc(cat)}</span></div>
+      ${mjGauge(I.c.s)}</header>
+    <h3>${esc(m.titre)}</h3>
+    <div class="mj-meta">${L?pill(L.n,L.p):pill("Non coté","p-neutral")}${I.c.s?`<span class="mj-pi">P${I.c.p} × I${I.c.i}${I.c.manuel?" · manuelle":""}</span>`:""}${m.tendance?`<span class="mj-tend">${TREND[m.tendance]||""} ${esc(m.tendance.toLowerCase())}</span>`:""}${exTag(m)}</div>
+    ${m.description?`<p class="mj-desc">${esc(m.description)}</p>`:""}
+    ${seuls?"":mjDistBar(I)}
+    <div class="mj-k3">
+      ${seuls?"":`<div><b>${I.L.length}</b><small>${plural(I.L.length,"risque","risques")}</small></div>`}
+      <div title="Risques rattachés couverts par un contrôle"><b>${I.L.length?pc+" %":"—"}</b><small>couverts</small></div>
+      <div><b class="${I.st.late.length?"late":""}">${I.st.A.length}</b><small>${plural(I.st.A.length,"action")}${I.st.late.length?` · ${I.st.late.length} en retard`:""}</small></div>
+      <div><b>${I.st.inc.length}</b><small>${plural(I.st.inc.length,"incident")}</small></div>
+    </div>
+    ${!seuls&&top.length?`<ul class="mj-top">${top.map(r=>`<li>${scoreChip(cur(r))}<span>${esc(r.titre)}</span></li>`).join("")}</ul>`:""}
+    <footer>${m.proprietaire?`<span class="who">${avatar(m.proprietaire,"sm")}<span>${esc(m.proprietaire)}</span></span>`:`<span class="mj-nop">${svg('<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',15)}Sans propriétaire</span>`}
+      ${I.next?(!m.proprietaire&&/propriétaire/.test(I.next.t)?"":`<span class="mj-nx" title="Prochaine étape">${svg('<path d="M5 12h14M13 6l6 6-6 6"/>',14,2)}${esc(I.next.t)}</span>`):`<span class="mj-nx ok">${svg('<path d="M5 12l5 5L20 7"/>',14,2)}Documenté et suivi</span>`}
+      ${!seuls&&I.L.length?`<button class="btn sm ghost" data-mj-risques="${m.id}">Voir les ${I.L.length}</button>`:""}</footer>
+  </article>`;
+}
+function mjTable2(L){
+  if(!MJV.seuls) return mjTable(L);
+  return `<div class="tablewrap"><table class="data mj-table"><thead><tr><th>Réf.</th><th>Risque majeur</th><th>Catégorie</th><th>Cotation</th><th>Niveau</th><th>Tendance</th><th>Appétence</th><th>Propriétaire</th></tr></thead><tbody>
+    ${L.map(m=>{ const c=majCot(m), l=level(c.s); return `<tr data-open="majeurs:${m.id}"><td class="mono">${esc(m.ref)}</td><td><b>${esc(m.titre)}</b>${m.description?`<small class="sub">${esc(String(m.description).slice(0,140))}</small>`:""}</td><td>${esc(m.categorie||"")}</td><td>${scoreChip(c.s)}</td><td>${l?pill(l.n,l.p):"—"}</td><td>${esc(m.tendance||"")}</td><td>${esc(m.appetence||"")}</td><td>${m.proprietaire?esc(m.proprietaire):`<span class="mj-nop">À désigner</span>`}</td></tr>`; }).join("")}
+  </tbody></table></div>`;
+}
+/* ---------- exports « risques majeurs seuls » ---------- */
+async function mjExportSeuls(fmt){
+  const L=mjFiltres(S.majeurs.slice());
+  if(fmt==="xlsx"){
+    try{ await ensureLibs(); }catch(_){ toast("Le module Excel n'a pas pu être chargé."); return; }
+    const spec=EXPORT_PLUS.majeurs.filter(c=>!/^(Risques opérationnels|Nb risques)$/.test(c[0]));
+    const aoa=[spec.map(c=>c[0]), ...L.sort((a,b)=>majCot(b).s-majCot(a).s||sortRef(a,b)).map(o=>spec.map(c=>{ const v=c[1](o); return v==null?"":v; }))];
+    const ws=XLSX.utils.aoa_to_sheet(aoa);
+    ws["!cols"]=spec.map((c,i)=>({wch:Math.min(60, Math.max(8, ...aoa.map(r=>String(r[i]??"").length))+2)}));
+    ws["!autofilter"]={ref:XLSX.utils.encode_range({s:{r:0,c:0}, e:{r:Math.max(1,aoa.length-1), c:spec.length-1}})};
+    const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, "Risques majeurs");
+    await saveFile(`risques-majeurs-seuls-${TODAY_ISO}.xlsx`, new Blob([XLSX.write(wb,{bookType:"xlsx",type:"array"})], {type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}));
+  } else exportDoc("majeurs", fmt, {seuls:true, L});
+}
+/* ---------- attribuer les propriétaires en une fois ---------- */
+function mjProprios(){
+  const M=S.majeurs.slice().sort((a,b)=>(!!a.proprietaire-!!b.proprietaire) || majCot(b).s-majCot(a).s);
+  const noms=[...new Set([...(S.equipe||[]).map(x=>x.nom), ...S.majeurs.map(m=>m.proprietaire), ...S.risques.map(r=>r.proprietaire)].filter(Boolean))].sort((a,b)=>a.localeCompare(b,"fr"));
+  panel(`<div class="xp-head"><div><div class="eyebrow">Risques majeurs</div><h2>Attribuer les propriétaires</h2></div><button class="btn ghost" data-close-ov aria-label="Fermer">✕</button></div>
+    <div class="xp-body"><p class="sub" style="margin:0 0 12px">Chaque risque majeur est porté par un membre de la direction. Saisissez un nom ou choisissez-le dans la liste ; les noms déjà utilisés dans Vigie sont proposés. La suggestion grisée reprend le propriétaire le plus fréquent des risques rattachés.</p>
+      <datalist id="mjPropDL">${noms.map(n=>`<option value="${esc(n)}">`).join("")}</datalist>
+      <div class="mjp">${M.map(m=>{ const f={}; linkedRisks(m.id).forEach(r=>{ if(r.proprietaire) f[r.proprietaire]=(f[r.proprietaire]||0)+1; }); const sug=Object.entries(f).sort((a,b)=>b[1]-a[1])[0]?.[0]||"";
+        return `<div class="mjp-r">${scoreChip(majCot(m).s)}<div><b>${esc(m.titre)}</b><small>${esc(m.ref)} · ${esc(m.categorie||"")}</small></div><input type="text" list="mjPropDL" data-mjp="${m.id}" value="${esc(m.proprietaire||"")}" placeholder="${esc(sug||"Nom du propriétaire")}" data-sug="${esc(sug)}" aria-label="Propriétaire de ${esc(m.ref)}"></div>`; }).join("")}</div></div>
+    <div class="xp-foot"><button class="linkbtn" data-mjp-sug>Reprendre toutes les suggestions</button><span class="actions-row"><button class="btn" data-close-ov>Annuler</button><button class="btn primary" data-mjp-go ${canWrite?"":"disabled"}>Enregistrer</button></span></div>`, "wide");
+}
+async function mjPropriosGo(btn){
+  const ins=[...document.querySelectorAll("[data-mjp]")], now=nowIso(); let n=0; btn.disabled=true;
+  for(const i of ins){ const m=byId("majeurs",i.dataset.mjp), v=i.value.trim(); if(m && v!==(m.proprietaire||"")){ await W.update("majeurs", m.id, {proprietaire:v, modifieLe:now}); n++; } }
+  if(n) logHist("majeurs","",{titre:`${n} ${plural(n,"propriétaire attribué","propriétaires attribués")}`},"modification");
+  closeOverlay(); toast(n?`${n} ${plural(n,"propriétaire enregistré","propriétaires enregistrés")}`:"Aucun changement"); render();
+}
+
+/* ---------- panoramas des autres pages ---------- */
+const PANO_LS="vigie.pano.replie";
+let PANO_REPLIE=(()=>{ try{ return new Set(JSON.parse(localStorage.getItem(PANO_LS)||"[]")); }catch(_){ return new Set(); } })();
+const RES_C = {"Efficace":"var(--rw-1)","Partiellement efficace":"var(--rw-2)","Inefficace":"var(--rw-4)","Planifié":"var(--accent)","En cours":"var(--sky)","Non testé":"var(--rw-0)"};
+const GRAV_C = {"Critique":"var(--rw-4)","Élevée":"var(--rw-3)","Modérée":"var(--rw-2)","Faible":"var(--rw-1)","Non précisée":"var(--rw-0)"};
+function panoData(col){
+  if(col==="risques"){
+    const cats=CATEGORIES.concat(["Non classé"]);
+    const G=cats.map(k=>{ const R=S.risques.filter(r=>catOf(r)===k); return {l:k, c:rwCat(k), act:`cat:${k}`, children:NIVX.map(([n])=>({l:`${k} · ${n.toLowerCase()}`, v:R.filter(r=>nivOf(cur(r))===n).length, c:RW_NIV[n], act:n==="Non coté"?`cat:${k}`:`catniv:${k}|${n}`}))}; });
+    const ce=S.risques.filter(r=>cur(r)>=10).length, cs=S.risques.filter(r=>cur(r)>=15 && !couvert(r)).length;
+    const big=G.map(g=>({l:g.l, n:g.children.reduce((t,x)=>t+x.v,0)})).sort((a,b)=>b.n-a.n)[0];
+    return {G, centre:{n:S.risques.length, l:plural(S.risques.length,"risque","risques")}, inner:"catégories", outer:"niveaux de criticité résiduelle",
+      lignes:[`<b>${ce}</b> ${plural(ce,"risque critique ou élevé","risques critiques ou élevés")} sur ${S.risques.length}, soit ${S.risques.length?Math.round(ce/S.risques.length*100):0} %.`,
+        big&&big.n?`La catégorie la plus chargée est <b>${esc(big.l)}</b> (${big.n} ${plural(big.n,"risque")}).`:"",
+        cs?`<b class="crit">${cs}</b> ${plural(cs,"risque critique n'a","risques critiques n'ont")} aucun contrôle.`:`Tous les risques critiques ont au moins un contrôle.`]};
+  }
+  if(col==="controles"){
+    const types=[...new Set(S.controles.map(k=>k.type||"Non précisé"))].sort();
+    const pal=["#0088CE","#800064","#0E8C8C","#5B5FC7","#B86A06","#8A939C"];
+    const res=k=>{ const t=lastTest(k.id); return t&&!["Planifié","En cours"].includes(t.resultat)?t.resultat:"Non testé"; };
+    const G=types.map((ty,i)=>{ const K=S.controles.filter(k=>(k.type||"Non précisé")===ty); return {l:ty, c:pal[i%pal.length], children:["Efficace","Partiellement efficace","Inefficace","Non testé"].map(r=>({l:`${ty} · ${r.toLowerCase()}`, v:K.filter(k=>res(k)===r).length, c:RES_C[r], act:r==="Inefficace"?"extra:ineff":""}))}; });
+    const nt=S.controles.filter(k=>res(k)==="Non testé").length, cle=S.controles.filter(k=>k.cle).length, ine=S.controles.filter(k=>res(k)==="Inefficace").length;
+    return {G, centre:{n:S.controles.length, l:plural(S.controles.length,"fiche","fiches")}, inner:"types de contrôle", outer:"résultat du dernier contrôle ou test",
+      lignes:[`<b>${cle}</b> ${plural(cle,"contrôle clé","contrôles clés")} sur ${S.controles.length}.`, `<b>${nt}</b> ${plural(nt,"fiche n'a","fiches n'ont")} encore jamais été contrôlée${nt>1?"s":""}.`, ine?`<b class="crit">${ine}</b> ${plural(ine,"contrôle jugé inefficace","contrôles jugés inefficaces")} au dernier passage.`:"Aucun contrôle jugé inefficace au dernier passage."]};
+  }
+  if(col==="tests"){
+    const R=["Planifié","En cours","Efficace","Partiellement efficace","Inefficace"];
+    const G=["Contrôle","Test"].map((n,i)=>{ const T=S.tests.filter(t=>natCourte(t)===n); return {l:n==="Test"?"Tests de robustesse":"Contrôles de respect", c:i?"#800064":"#0088CE", children:R.map(r=>({l:`${n} · ${r.toLowerCase()}`, v:T.filter(t=>(t.resultat||"Planifié")===r).length, c:RES_C[r], act:`extra:${r}`}))}; });
+    const pl=S.tests.filter(t=>t.resultat==="Planifié"), ret=pl.filter(t=>t.date && t.date<TODAY_ISO).length, fait=S.tests.filter(t=>!["Planifié","En cours"].includes(t.resultat)), ok=fait.filter(t=>t.resultat==="Efficace").length;
+    return {G, centre:{n:S.tests.length, l:plural(S.tests.length,"réalisation","réalisations")}, inner:"contrôles et tests", outer:"résultat",
+      lignes:[`<b>${fait.length}</b> ${plural(fait.length,"réalisation terminée","réalisations terminées")}, dont <b>${fait.length?Math.round(ok/fait.length*100):0} %</b> efficaces.`, `<b>${pl.length}</b> ${plural(pl.length,"réalisation planifiée","réalisations planifiées")}.`, ret?`<b class="crit">${ret}</b> ${plural(ret,"réalisation planifiée est","réalisations planifiées sont")} en retard.`:"Aucune réalisation planifiée en retard."]};
+  }
+  if(col==="actions"){
+    const etat=a=>isLate(a)?"En retard":isOpen(a)?"En cours":"Clôturées";
+    const G=[["En retard","var(--rw-4)","extra:retard"],["En cours","var(--accent)","extra:ouvert"],["Clôturées","var(--rw-1)",""]].map(([n,c,act])=>{ const A=S.actions.filter(a=>etat(a)===n); return {l:n, c, act, children:["Critique","Élevée","Modérée","Faible","Non précisée"].map(g=>({l:`${n} · gravité ${g.toLowerCase()}`, v:A.filter(a=>(a.gravite||"Non précisée")===g).length, c:GRAV_C[g], act}))}; });
+    const ouv=S.actions.filter(isOpen).length, late=S.actions.filter(isLate).length, crit=S.actions.filter(a=>isOpen(a)&&["Critique","Élevée"].includes(a.gravite)).length;
+    return {G, centre:{n:S.actions.length, l:plural(S.actions.length,"action","actions")}, inner:"avancement", outer:"gravité du constat",
+      lignes:[`<b>${ouv}</b> ${plural(ouv,"action ouverte","actions ouvertes")} sur ${S.actions.length}.`, late?`<b class="crit">${late}</b> ${plural(late,"action en retard","actions en retard")} : pensez à relancer.`:"Aucune action en retard.", `<b>${crit}</b> ${plural(crit,"action ouverte","actions ouvertes")} de gravité critique ou élevée.`]};
+  }
+  return null;
+}
+function panorama(col){
+  if(!loaded[col] || !S[col].length) return "";
+  if(PANO_REPLIE.has(col)) return `<button class="ins-pill pano-pill" data-pano="${col}">${svg('<circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.5 6"/>',15,2)}Afficher le panorama</button>`;
+  const D=panoData(col); if(!D) return "";
+  return `<section class="pano"><div class="pano-w">${roue(D.G, D.centre, 210)}</div>
+    <div class="pano-t"><div class="pano-h"><b>Panorama</b><button class="linkbtn" data-pano="${col}">Masquer</button></div>
+      <ul class="pano-l">${D.lignes.filter(Boolean).map(l=>`<li>${l}</li>`).join("")}</ul>
+      ${rwLegende(D.G)}
+      ${F.cat||F.extra?`<button class="linkbtn pano-clear" data-rw-act="clear:1">Effacer le filtre de la roue${F.cat?` (${esc(F.cat)}${F.extra?` · ${esc(F.extra)}`:""})`:""}</button>`:""}<p class="mjh-hint">Anneau intérieur : ${D.inner}. Anneau extérieur : ${D.outer}. Cliquez un segment pour filtrer la liste.</p></div></section>`;
+}
+
+/* ---------- clics ---------- */
+document.addEventListener("click", e=>{
+  const t=e.target; if(!(t instanceof Element)) return;
+  const p=t.closest("[data-pano]"); if(p){ e.stopPropagation(); const c=p.dataset.pano; PANO_REPLIE.has(c)?PANO_REPLIE.delete(c):PANO_REPLIE.add(c); try{ localStorage.setItem(PANO_LS, JSON.stringify([...PANO_REPLIE])); }catch(_){} render(); return; }
+  if(t.closest("[data-mj-proprios]")){ e.stopPropagation(); mjProprios(); return; }
+  if(t.closest("[data-mjp-sug]")){ e.stopPropagation(); document.querySelectorAll("[data-mjp]").forEach(i=>{ if(!i.value && i.dataset.sug) i.value=i.dataset.sug; }); return; }
+  const g=t.closest("[data-mjp-go]"); if(g){ e.stopPropagation(); mjPropriosGo(g); return; }
+  const a=t.closest("[data-rw-act]"); if(!a) return;
+  const v=a.dataset.rwAct; if(!v) return; e.stopPropagation();
+  const i=v.indexOf(":"), k=v.slice(0,i), x=v.slice(i+1);
+  if(k==="open"){ openDrawer("majeurs", x); return; }
+  if(view==="majeurs"){ if(k==="niv"){ MJV.niv = MJV.niv===x?"":x; MJV.cat=""; } if(k==="cat"){ MJV.cat = MJV.cat===x?"":x; MJV.niv=""; } mjvSave(); render(); return; }
+  if(k==="clear"){ F.cat=""; F.extra=""; }
+  else if(k==="cat"){ F.cat = F.cat===x?"":x; F.extra=""; }
+  else if(k==="catniv"){ const [c,n]=x.split("|"); F.cat=c; F.extra=n; }
+  else if(k==="extra"){ F.extra = F.extra===x?"":x; }
+  render();
+}, true);
+document.addEventListener("keydown", e=>{ if(e.key!=="Enter" && e.key!==" ") return; const t=e.target; if(t instanceof Element && t.matches(".rw-s[data-rw-act]")){ e.preventDefault(); t.dispatchEvent(new MouseEvent("click",{bubbles:true})); } });
+function mjSeulsModel(md, o){
+  if(!o || !o.seuls) return md;
+  const s0=md.sections[0];
+  s0.blocks.forEach(b=>{
+    if(b.kpis) b.kpis=b.kpis.filter(k=>k[0]!=="Risques opérationnels");
+    if(b.table){ const i=b.table.head.indexOf("Risques op."); if(i>=0){ b.table.head.splice(i,1); b.table.widths.splice(i,1); b.table.widths[1]+=8; b.table.rows.forEach(r=>r.splice(i,1)); } }
+    if(b.p && /regroupe des risques opérationnels/.test(b.p)) b.p="Synthèse des risques majeurs suivis par la direction, sans le détail des risques opérationnels rattachés.";
+  });
+  md.sections.slice(1).forEach(s=>{ s.blocks=s.blocks.filter(b=>!b.table); });
+  md.titre="Risques majeurs"; md.sous=`${md.sections.length-1} ${plural(md.sections.length-1,"risque majeur","risques majeurs")} · état au ${longD(TODAY_ISO)}`;
+  return md;
+}
+
 /* ---------- incidents ---------- */
 function incNet(x){ return Math.max(0,(Number(x.perte)||0)-(Number(x.recupere)||0)); }
 function incidentsTop(){
@@ -8581,6 +8912,7 @@ function kriTop(){
     <div class="kpi"><span class="lbl">${tile("kri","sm")}Mesures en retard</span><span class="val">${stale}</span><span class="sub">valeur de la dernière période à saisir</span></div></div>`;
 }
 const LIST_TOP = { incidents:incidentsTop, kri:kriTop };
+["risques","controles","tests","actions"].forEach(c=>{ const prev=LIST_TOP[c]; LIST_TOP[c]=()=>panorama(c)+(prev?prev():""); });
 const PLUS_FILTER = {
   incidents:(o,x)=> x==="an" ? o.date>=addDays(-365) : o.statut===x,
   kri:(o,x)=> x==="retard" ? kriStale(o) : kriState(o).s===x,
@@ -8822,7 +9154,7 @@ let MENU_ITEMS=[];
 function exportMenu(btn, col){
   const label = view==="risques"&&(F.q||F.processus||F.extra||F.cat||F.cell) ? "risques filtrés" : "";
   const items=[];
-  if(col==="majeurs"){ items.push({ic:"pdf",l:"Cartographie en PDF",s:"Carte, classement et détail",run:()=>exportDoc("majeurs","pdf")},{ic:"docx",l:"Cartographie en Word",s:"Document modifiable",run:()=>exportDoc("majeurs","docx")},{ic:"xlsx",l:"Excel",s:"Risques majeurs et rattachements",run:()=>exportXlsx("majeurs")}); }
+  if(col==="majeurs"){ items.push({ic:"pdf",l:"Cartographie en PDF",s:"Carte, classement et détail",run:()=>exportDoc("majeurs","pdf")},{ic:"docx",l:"Cartographie en Word",s:"Document modifiable",run:()=>exportDoc("majeurs","docx")},{ic:"xlsx",l:"Excel",s:"Risques majeurs et rattachements",run:()=>exportXlsx("majeurs")},{ic:"xlsx",l:"Excel, risques majeurs seuls",s:"Sans les risques opérationnels rattachés",run:()=>mjExportSeuls("xlsx")},{ic:"pdf",l:"PDF, risques majeurs seuls",s:"Synthèse et fiches, sans le détail opérationnel",run:()=>mjExportSeuls("pdf")},{ic:"docx",l:"Word, risques majeurs seuls",s:"Document modifiable",run:()=>mjExportSeuls("docx")}); }
   else {
     items.push({ic:"xlsx",l:"Excel",s:col==="risques"?"Registre complet, mis en forme":label?`Les ${label}`:"Toutes les colonnes",run:()=>col==="risques"?rgExportXlsx():exportXlsx(col)});
     if(col==="risques"){ items.push({ic:"docx",l:"Word",s:"Cartographie et fiches par catégorie",run:()=>exportDoc("risques","docx")},{ic:"pdf",l:"PDF",s:"Cartographie et tableau des risques",run:()=>exportDoc("risques","pdf")}); }
@@ -9072,8 +9404,8 @@ function modelRisques(){
       rows:g.map(r=>[r.ref, r.titre+(r.description?"\n"+r.description:""), r.processus||"", r.proprietaire||"", {t:inh(r)||"", fill:level(inh(r))?.c}, {t:res(r)||"", fill:level(res(r))?.c}, String(S.controles.filter(k=>k.risqueId===r.id).length)])}}]}); });
   return {titre:"Cartographie des risques", sous:`${R.length} ${plural(R.length,"risque")} · état au ${longD(TODAY_ISO)}`, sections:sec};
 }
-function modelMajeurs(){
-  const M=S.majeurs.slice().sort((a,b)=>majCot(b).s-majCot(a).s||sortRef(a,b));
+function modelMajeurs(o){
+  const M=((o&&o.L)||S.majeurs).slice().sort((a,b)=>majCot(b).s-majCot(a).s||sortRef(a,b));
   const sec=[{h:"Synthèse", blocks:[
     {kpis:[["Risques majeurs",M.length],["Critiques",M.filter(m=>majCot(m).s>=15).length],["Élevés",M.filter(m=>{const s=majCot(m).s;return s>=10&&s<15;}).length],["Risques opérationnels",S.risques.length]]},
     {p:"Chaque risque majeur regroupe des risques opérationnels et prend la cotation résiduelle du plus critique d'entre eux, sauf cotation manuelle."},
@@ -9083,7 +9415,7 @@ function modelMajeurs(){
     sec.push({h:`${m.ref} · ${m.titre}`, blocks:[ ...(m.description?[{p:m.description}]:[]),
       {p:`Cotation ${c.s||"—"} (${level(c.s)?.n||"non coté"})${c.manuel?", cotation manuelle":""} · ${st.C.length} ${plural(st.C.length,"contrôle")} · ${st.A.length} ${plural(st.A.length,"action ouverte","actions ouvertes")}${st.late.length?`, dont ${st.late.length} en retard`:""} · ${st.inc.length} ${plural(st.inc.length,"incident")}.`},
       ...(st.L.length?[{table:{head:["Réf.","Risque opérationnel","Processus","Rés.","Contrôles"], widths:[9,55,16,8,12], rows:st.L.sort((a,b)=>cur(b)-cur(a)).map(r=>[r.ref, r.titre, r.processus||"", {t:cur(r)||"", fill:level(cur(r))?.c}, String(S.controles.filter(k=>k.risqueId===r.id).length)])}}]:[])]}); });
-  return {titre:"Cartographie des risques majeurs", sous:`${M.length} risques majeurs · état au ${longD(TODAY_ISO)}`, sections:sec};
+  return mjSeulsModel({titre:"Cartographie des risques majeurs", sous:`${M.length} risques majeurs · état au ${longD(TODAY_ISO)}`, sections:sec}, o);
 }
 function modelComite(o){
   const P=pillars(S.risques,true), sc=total(P), g=grade(sc), keys=S.controles.filter(c=>c.cle), tY=keys.filter(testedThisYear);
@@ -9190,7 +9522,7 @@ function pdfBlob(model){
 }
 async function exportDoc(kind, fmt, opts){
   try{ await ensureLibs(); }catch(_){ toast("Le module d'export n'a pas pu être chargé."); return; }
-  const model = kind==="risques" ? modelRisques() : kind==="majeurs" ? modelMajeurs() : modelComite(opts||{});
+  const model = kind==="risques" ? modelRisques() : kind==="majeurs" ? modelMajeurs(opts) : modelComite(opts||{});
   const blob = fmt==="pdf" ? pdfBlob(model) : docxBlob(model);
   await saveFile(`${slugId(model.titre)}-${TODAY_ISO}.${fmt}`, blob);
 }
@@ -9478,7 +9810,7 @@ document.addEventListener("click", e=>{
   const nc=t.closest("[data-new-ctl]"); if(nc){ e.stopPropagation(); openDrawer("controles", null, {risqueId:nc.dataset.newCtl}); return; }
 }, true);
 
-LIST_TOP.risques = registreTop;
+LIST_TOP.risques = ()=>panorama("risques")+registreTop();
 
 /* =========================================================
    Charte Égide : couleur par fonctionnalité, apparence Jour / Nuit / Auto, bouton Retour

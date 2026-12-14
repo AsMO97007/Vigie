@@ -126,6 +126,18 @@ Vigie suit le processus de contrôle en cinq étapes. Il est affiché en haut de
 
 **Grille de cotation des risques.** Sous chaque échelle de probabilité et d'impact s'affiche la définition du niveau choisi, par exemple « 4 · Plusieurs fois par an ». Une mini-matrice situe le risque. Les seuils financiers proposés pour l'impact sont indicatifs : adaptez-les à votre organisation.
 
+## La roue des risques majeurs et les panoramas
+
+La page **Risques majeurs** s'ouvre sur un bandeau « En un coup d'œil » :
+
+- **La roue** : l'anneau intérieur montre la répartition par niveau de criticité (ou par catégorie, au choix) ; l'anneau extérieur montre chaque risque majeur, d'autant plus large qu'il regroupe de risques opérationnels. Survolez un segment pour le lire, cliquez pour ouvrir le risque ou filtrer la page.
+- **Les trois priorités** de la direction, puis quatre jauges : risques rattachés, risques cotés, risques couverts par un contrôle, propriétaires désignés.
+- **Attribuer les propriétaires** : un seul écran pour désigner le propriétaire de chaque risque majeur, avec une suggestion tirée des risques rattachés.
+
+Le bouton **Majeurs seuls** affiche uniquement les risques majeurs, sans les risques opérationnels rattachés. Le menu **Exporter** propose les mêmes extractions « risques majeurs seuls » en Excel, PDF et Word ; elles respectent les filtres en cours.
+
+Les pages Risques opérationnels, Fiches de contrôle, Contrôles et tests réalisés et Plans d'action ont un **panorama** : une roue de répartition, trois phrases de lecture et une légende cliquable qui filtre la liste. Le lien « Masquer » le replie.
+
 ## Automatiser le contrôle
 
 Dans **Fiches de contrôle** ou **Contrôles et tests réalisés**, le bouton **⚡ Automatiser** ouvre trois outils :

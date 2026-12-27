@@ -128,6 +128,8 @@ Vigie suit le processus de contrôle en cinq étapes. Il est affiché en haut de
 
 ## Nouveautés de la version 8.3 : l'accueil sur le modèle d'Égide
 
+- La barre de recherche est dans le menu de gauche, au-dessus d'Accueil, comme dans Égide (sur petit écran, elle reste en haut de page).
+
 - Colonne centrée plus étroite que les autres pages, comme dans Égide.
 - Bandeau du score : anneau sur 100, « Bonjour … », titre qui dit l'évolution du mois (« Votre score de conformité a gagné N points ce mois-ci »), boutons « Commencer », « Voir le détail du score » (le détail des piliers s'ouvre juste en dessous) et « Ajouter… », ligne « Premiers pas : n sur 5 », courbe d'évolution relevée chaque jour.
 - « Vigie a fait N mises à jour pour vous cette semaine », avec son journal ; propositions d'Argos en attente.

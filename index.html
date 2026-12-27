@@ -6,7 +6,7 @@
 <title>Vigie Contrôle Interne</title>
 <meta name="description" content="Pilotage du contrôle interne : risques, contrôles, tests, plans d'action, conformité, équipe, formations et veille.">
 <meta name="theme-color" content="#003865">
-<script>window.VIGIE_VERSION = "8.3 du 27 décembre 2026";</script>
+<script>window.VIGIE_VERSION = "8.3.1 du 27 décembre 2026";</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -2430,6 +2430,15 @@ html body #drawerHost .body > .e8fiche{grid-column:1/-1}
 @media (max-width:900px){ .vh .wf-g{grid-template-columns:repeat(2,minmax(0,1fr))} .vh .hs{padding:22px} .vh .hs-txt h1{font-size:1.5rem} }
 @media (max-width:640px){ .vh .hs-spark{flex:1 1 100%} }
 @media (prefers-reduced-motion: reduce){ .vh .rise31, .vh .hs, .vh .hs-arc, .vh .pulse31{animation:none !important} }
+
+/* 8.3.1 : barre de recherche dans le menu */
+body.e8-railsearch .rail > .searchbtn{display:flex; align-items:center; gap:8px; flex:none; width:auto; max-width:none; margin:4px 12px 12px; padding:8px 10px; border-radius:10px; border:1px solid var(--line-2); background:var(--surface); box-shadow:none; font-size:14px; color:var(--muted)}
+body.e8-railsearch .rail > .searchbtn > span:not(.kbd){flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+body.e8-railsearch .rail > .searchbtn .kbd{flex:none; font-size:11px}
+body.e8-railsearch .rail > .searchbtn:hover{border-color:var(--accent)}
+body.e8-railsearch .topbar{justify-content:flex-end}
+body.e8-railsearch .topbar > *{margin-left:0 !important}
+body.e8-railsearch .rail > .searchbtn{margin:4px 14px 12px}
 
 /* ---- identification des risques majeurs ---- */
 .mj-opts{display:flex; flex-wrap:wrap; gap:12px 22px; padding:12px 22px; border-bottom:1px solid var(--line); background:var(--surface-2)}
@@ -12622,6 +12631,16 @@ document.addEventListener("click", e=>{
   else if(k==="late"){ E8AF.f="retard"; go("afaire"); }
 }, true);
 
+
+/* ---------- 8.3.1 : la recherche dans le menu, au-dessus d'Accueil (comme dans Égide) ---------- */
+(function(){
+  const sb=document.getElementById("openSearch"), nav=document.getElementById("nav"), top=document.getElementById("topbar"); if(!sb||!nav||!top) return;
+  const lab=sb.querySelector("span"), long=lab?lab.textContent:"";
+  const mq=matchMedia("(min-width:1001px)");
+  const place=()=>{ if(mq.matches){ if(sb.parentNode!==nav.parentNode){ nav.parentNode.insertBefore(sb, nav); if(lab) lab.textContent="Rechercher"; } document.body.classList.add("e8-railsearch"); }
+    else { if(sb.parentNode!==top){ top.insertBefore(sb, top.firstChild); if(lab) lab.textContent=long; } document.body.classList.remove("e8-railsearch"); } };
+  place(); try{ mq.addEventListener("change", place); }catch(_){ mq.addListener(place); }
+})();
 try{ renderNav(); }catch(_){}
 /* ---------- fin 8.0 ---------- */
 

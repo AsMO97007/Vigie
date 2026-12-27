@@ -126,6 +126,14 @@ Vigie suit le processus de contrôle en cinq étapes. Il est affiché en haut de
 
 **Grille de cotation des risques.** Sous chaque échelle de probabilité et d'impact s'affiche la définition du niveau choisi, par exemple « 4 · Plusieurs fois par an ». Une mini-matrice situe le risque. Les seuils financiers proposés pour l'impact sont indicatifs : adaptez-les à votre organisation.
 
+## Nouveautés de la version 8.3 : l'accueil sur le modèle d'Égide
+
+- Colonne centrée plus étroite que les autres pages, comme dans Égide.
+- Bandeau du score : anneau sur 100, « Bonjour … », titre qui dit l'évolution du mois (« Votre score de conformité a gagné N points ce mois-ci »), boutons « Commencer », « Voir le détail du score » (le détail des piliers s'ouvre juste en dessous) et « Ajouter… », ligne « Premiers pas : n sur 5 », courbe d'évolution relevée chaque jour.
+- « Vigie a fait N mises à jour pour vous cette semaine », avec son journal ; propositions d'Argos en attente.
+- « Aujourd'hui » : les trois actions les plus urgentes en cartes, et « Voir les N actions ».
+- Quatre chiffres clés avec barre de progression, puis « Ma semaine » en frise de sept jours.
+
 ## Nouveautés de la version 8.2 : Argos exécute vos demandes
 
 - **Demander à Argos** : cliquez sur le robot et écrivez ce que vous voulez, par exemple « planifie les contrôles clés non testés », « reporte les actions en retard », « crée une action relancer les fournisseurs pour Karim Benali avant le 31 janvier », « attribue C-003 à Julie Moreau », « reporte C-002 de 2 semaines », « marque C-004 réalisée », « enregistre l'état du trimestre », « va aux incidents ». Argos montre ce qu'il va faire ; rien n'est modifié avant « Exécuter », et tout s'annule en un clic. Dans la version en ligne, les demandes formulées librement sont comprises grâce à Claude.

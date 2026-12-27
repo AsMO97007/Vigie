@@ -126,6 +126,26 @@ Vigie suit le processus de contrôle en cinq étapes. Il est affiché en haut de
 
 **Grille de cotation des risques.** Sous chaque échelle de probabilité et d'impact s'affiche la définition du niveau choisi, par exemple « 4 · Plusieurs fois par an ». Une mini-matrice situe le risque. Les seuils financiers proposés pour l'impact sont indicatifs : adaptez-les à votre organisation.
 
+## Nouveautés de la version 8.1 : un menu épuré et un coin d'aide
+
+- **Menu épuré** : Accueil, À faire, puis « Mes modules » (6 par défaut) et un bouton « Tous les modules ». Dans ce dernier, épinglez ou retirez les modules du menu et changez leur ordre. La page ouverte apparaît dans le menu même si elle n'est pas épinglée ; une pastille rouge signale les alertes des modules non épinglés.
+- **Le coin en bas à droite** réunit l'assistant, la corbeille et Argos, sans jamais déborder de l'écran ; il passe à gauche quand une fiche est ouverte.
+- **Assistant** : posez une question (« que dois-je faire ? », « quels risques n'ont pas de contrôle ? », « comment créer une fiche ? »). Il répond à partir de vos données et de l'aide, avec des liens directs vers les fiches.
+- **Corbeille** : tout ce qui est supprimé depuis une fiche y reste 30 jours sur cet ordinateur, et se restaure en un clic.
+- **Argos redessiné** : il cligne des yeux, vous suit du regard, sourit quand une fiche est complète, et son antenne s'allume quand il a quelque chose à dire. Il vous accompagne sur chaque page avec un conseil court (une fois par jour et par page, 12 au plus par jour), et sur chaque nouvelle fiche. « Moins de conseils » arrête l'accompagnement page par page.
+- **Plan libre de l'équipe** (page Équipe) : placez chaque personne où vous voulez ; déposée sur une autre personne, elle lui est rattachée ; déposée dans un cadre, elle rejoint ce pôle. Regroupement par direction ou par position dans les trois lignes, création de pôles, disposition automatique, zoom, flèches du clavier. Tout est partagé avec l'équipe et annulable.
+
+## Nouveautés de la version 8.0 : la refonte « Égide » et Argos
+
+- **Nouvel habillage** sur le modèle d'Égide : bandeaux en dégradé bleu ciel vers rose, cartes blanches à filet de couleur, menu clair dont les groupes se replient (le groupe de la page ouverte reste déplié, et une pastille rouge signale les alertes d'un groupe replié).
+- **Accueil** : bloc « Aujourd'hui » (les trois choses les plus urgentes), rappel du moment avec « Plus tard » (3 jours), grille « Vos modules », progression du niveau de maîtrise sur la semaine.
+- **Nouvelle page « À faire »** : actions, contrôles à réaliser, tâches et points à revoir réunis, avec filtres (en retard, cette semaine, points à revoir, proposé par Argos), tris, et actions directes depuis la liste (corriger, marquer réalisé, terminer) avec « Annuler ».
+- **Points à revoir** : 16 règles lisibles détectent les écarts (plan de remédiation manquant, action résolue à clôturer, contrôle clé non testé, risque critique sans contrôle, résiduel supérieur au brut, incidents répétés, revue de procédure en retard, cumuls de tâches…). En tête de chaque fiche : anneau de complétude, liste des points, bouton « Corriger automatiquement ». Un point qui ne s'applique pas s'écarte avec un motif obligatoire, conservé dans la fiche comme preuve.
+- **Automatismes** : corrections sûres (plan de remédiation, clôture des actions résolues, codes processus, cohérence de cotation, échéance manquante) en mode « me proposer d'abord » (par défaut) ou « appliquer automatiquement », chaque automatisme pouvant être désactivé. Tout est annulable et tracé dans un journal.
+- **Argos**, l'assistant (robot en bas à droite) : il annonce ce qu'il a fait, conseille juste après un enregistrement, et explique ce sur quoi on le fait glisser (un champ, une fiche, un menu). Il reste silencieux pendant la saisie ou quand une fenêtre est ouverte, propose au plus une bulle toutes les 90 secondes et 8 par jour, et ses conseils restent dans son carnet. Réglages : niveau de conseils, mode discret, automatismes.
+- **Score** : une pastille « +N pts » apparaît quand le score bouge, avec une célébration aux paliers 70, 80 et 90.
+- **Palette de commandes** (Ctrl+K ou /) avec un groupe « Commandes » ; touche N pour créer une fiche dans la page ouverte.
+
 ## Nouveautés de la version 7.8 : le bouton Aide
 
 Chaque page a un bouton **Aide** dans son bandeau (ou la touche « ? » du clavier). Il ne s'ouvre que si vous cliquez, et explique la page : à quoi elle sert, comment faire, les mots à connaître, le conseil du contrôleur et la page suivante du dispositif. La touche Échap ou la croix le referment.

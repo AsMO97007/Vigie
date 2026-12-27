@@ -126,6 +126,22 @@ Vigie suit le processus de contrôle en cinq étapes. Il est affiché en haut de
 
 **Grille de cotation des risques.** Sous chaque échelle de probabilité et d'impact s'affiche la définition du niveau choisi, par exemple « 4 · Plusieurs fois par an ». Une mini-matrice situe le risque. Les seuils financiers proposés pour l'impact sont indicatifs : adaptez-les à votre organisation.
 
+## Itération 2 : risques élémentaires et processus remplis automatiquement
+
+- « Risques opérationnels » devient **« Risques élémentaires »** partout dans l'application ; le champ « Risques détaillés » devient **« Causes et scénarios »**.
+- Les niveaux de processus ne se répètent plus : **Type de processus › Processus › Sous-processus** (anciennement « # Processus » et « Processus »). L'import de votre cartographie Excel reconnaît toujours les colonnes « # Processus » et « Processus ».
+- **Remplissage automatique** : dans une fiche de risque, les valeurs déjà utilisées sont proposées en liste ; choisir un processus complète le type de processus, le processus de référence Vigie et le code. Le bouton « Compléter les champs vides avec Argos » propose les niveaux de processus, les acteurs et, dans la version en ligne, les activités, tâches, conséquences et causes. Rien n'est enregistré avant votre validation.
+- Une nouvelle règle « Compléter les niveaux de processus manquants » repère les fiches incomplètes et les propose dans « À faire ».
+
+## Itération 1 : pages épurées, suggestions de risques, robot d'Égide
+
+- Le haut de chaque page tient en un encadré : chiffres cliquables (les étapes du processus sur les pages de contrôle), alertes en pastilles et boutons d'action. Roue, panorama et explications passent sous « Vue d'ensemble », à la demande.
+- Le conseil d'Argos s'affiche sous le titre de chaque page, avec un bouton pour agir.
+- Tableaux plus calmes ; termes du métier expliqués au survol (pointillés).
+- Fiche de risque simplifiée : l'essentiel d'abord, les champs complémentaires en un clic.
+- **Suggestions de risques** : décrivez votre entreprise (secteur, effectif, activité, particularités) et Vigie propose des risques majeurs et leurs risques élémentaires ; vous cochez ce qui vous concerne. Bibliothèque intégrée de 18 risques majeurs ; dans la version en ligne, propositions rédigées par Claude.
+- Le robot Argos reprend le dessin de celui d'Égide.
+
 ## Nouveautés de la version 8.3 : l'accueil sur le modèle d'Égide
 
 - La barre de recherche est dans le menu de gauche, au-dessus d'Accueil, comme dans Égide (sur petit écran, elle reste en haut de page).

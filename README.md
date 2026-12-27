@@ -126,6 +126,13 @@ Vigie suit le processus de contrôle en cinq étapes. Il est affiché en haut de
 
 **Grille de cotation des risques.** Sous chaque échelle de probabilité et d'impact s'affiche la définition du niveau choisi, par exemple « 4 · Plusieurs fois par an ». Une mini-matrice situe le risque. Les seuils financiers proposés pour l'impact sont indicatifs : adaptez-les à votre organisation.
 
+## Nouveautés de la version 8.2 : Argos exécute vos demandes
+
+- **Demander à Argos** : cliquez sur le robot et écrivez ce que vous voulez, par exemple « planifie les contrôles clés non testés », « reporte les actions en retard », « crée une action relancer les fournisseurs pour Karim Benali avant le 31 janvier », « attribue C-003 à Julie Moreau », « reporte C-002 de 2 semaines », « marque C-004 réalisée », « enregistre l'état du trimestre », « va aux incidents ». Argos montre ce qu'il va faire ; rien n'est modifié avant « Exécuter », et tout s'annule en un clic. Dans la version en ligne, les demandes formulées librement sont comprises grâce à Claude.
+- L'assistant passe la main à Argos quand une question est en fait une demande d'action.
+- **Affichage centré**, avec de l'air à gauche et à droite, comme dans Égide RGPD.
+- **Le coin en bas à droite** : corbeille, Argos et assistant ont la même taille et restent toujours au même endroit, même quand une fiche est ouverte (ses boutons se décalent pour ne jamais passer dessous).
+
 ## Nouveautés de la version 8.1 : un menu épuré et un coin d'aide
 
 - **Menu épuré** : Accueil, À faire, puis « Mes modules » (6 par défaut) et un bouton « Tous les modules ». Dans ce dernier, épinglez ou retirez les modules du menu et changez leur ordre. La page ouverte apparaît dans le menu même si elle n'est pas épinglée ; une pastille rouge signale les alertes des modules non épinglés.

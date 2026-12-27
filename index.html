@@ -6,7 +6,7 @@
 <title>Vigie Contrôle Interne</title>
 <meta name="description" content="Pilotage du contrôle interne : risques, contrôles, tests, plans d'action, conformité, équipe, formations et veille.">
 <meta name="theme-color" content="#003865">
-<script>window.VIGIE_VERSION = "8.1 du 27 décembre 2026";</script>
+<script>window.VIGIE_VERSION = "8.2 du 27 décembre 2026";</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -2242,9 +2242,6 @@ html body .pano{background:var(--surface); border-color:var(--line)}
 .ask-sg{display:flex; gap:6px; flex-wrap:wrap; padding:8px 14px 0; flex:none} .ask-sg .e8chip{font-size:12px; padding:5px 10px}
 .ask-f{display:flex; gap:8px; padding:10px 14px 14px; flex:none} .ask-f input{flex:1; min-width:0; padding:9px 12px; border-radius:10px; border:1px solid var(--line-2); font:inherit; font-size:14px; background:var(--surface); color:var(--ink)}
 /* le coin passe à gauche quand une fiche est ouverte */
-body:has(#drawerHost .drawer) #argos{right:auto; left:16px; align-items:flex-start}
-body:has(#drawerHost .drawer) .ar-dock{flex-direction:row-reverse}
-body:has(#drawerHost .drawer) .ar-bub::after{right:auto; left:26px}
 #main{padding-bottom:96px}
 /* menu épuré */
 .nav .e8gl{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:12px 12px 6px; font-size:.67rem; letter-spacing:.1em; text-transform:uppercase; font-weight:700; color:var(--side-muted)}
@@ -2293,6 +2290,49 @@ html body #drawerHost .body > .e8fiche{grid-column:1/-1}
 
 .toast.e8toast{display:flex; align-items:center; gap:14px; max-width:min(620px, calc(100vw - 340px))}
 @media (max-width:760px){ .toast{bottom:96px !important} .toast.e8toast{max-width:calc(100vw - 32px)} }
+
+/* 8.1.1 : trois bulles flottantes, à la manière de la maquette */
+.ar-dock{gap:14px; padding:0; background:none; border:0; box-shadow:none; backdrop-filter:none}
+.ar-mini{width:46px; height:46px; border:0; background:var(--surface); color:var(--muted); box-shadow:0 6px 18px -8px rgba(0,56,101,.35), 0 0 0 1px rgba(0,56,101,.04)}
+.ar-mini:hover{background:var(--surface); color:var(--crit); transform:translateY(-2px)}
+.ar-mini[aria-pressed="true"]{background:var(--surface); color:var(--crit); box-shadow:0 0 0 3px var(--crit-soft), 0 6px 18px -8px rgba(0,56,101,.35)}
+.ar-bot{width:52px; height:52px; background:var(--surface); box-shadow:0 6px 18px -8px rgba(0,56,101,.35), 0 0 0 1px rgba(0,56,101,.04)}
+.ar-bot .ar-svg{width:44px; height:44px}
+.ar-svg .ar-arm{transform-box:fill-box} .ar-svg .ar-arm.l{transform-origin:100% 0} .ar-svg .ar-arm.r{transform-origin:0 0}
+.ar-bot.talk .ar-arm.r, .ar-bot.happy .ar-arm.r{animation:arWave .45s ease-in-out 3 alternate}
+.ar-bot.happy .ar-arm.l{animation:arWaveL .45s ease-in-out 3 alternate}
+@keyframes arWave{to{transform:rotate(-55deg)}} @keyframes arWaveL{to{transform:rotate(55deg)}}
+.ar-ask{position:relative; width:58px; height:58px; border-radius:50%; border:0; cursor:pointer; display:grid; place-items:center; background:radial-gradient(circle at 30% 25%,#5A7BEA 0%,#3D3FC4 45%,#6A1B9A 100%); box-shadow:0 10px 26px -8px rgba(106,27,154,.65), 0 0 0 6px color-mix(in srgb,#8E4FD8 14%,transparent); transition:transform .15s, box-shadow .2s}
+.ar-ask:hover{transform:translateY(-2px) scale(1.03); box-shadow:0 14px 30px -8px rgba(106,27,154,.75), 0 0 0 8px color-mix(in srgb,#8E4FD8 18%,transparent)}
+.ar-ask[aria-pressed="true"]{box-shadow:0 0 0 4px var(--surface), 0 0 0 7px #8E4FD8}
+.ar-ask svg path:first-child{transform-origin:11px 11px; animation:arSpark 3.2s ease-in-out infinite}
+@keyframes arSpark{0%,100%{transform:scale(1)} 50%{transform:scale(.86) rotate(8deg)}}
+:root[data-theme="dark"] .ar-mini, :root[data-theme="dark"] .ar-bot{background:var(--surface-2)}
+.ar-bub::after{right:84px} .ar-bub.mini::after{right:84px}
+@media (prefers-reduced-motion: reduce){ .ar-ask svg path, .ar-arm{animation:none !important} }
+.ask-ic{width:28px; height:28px; border-radius:50%; display:grid; place-items:center; background:radial-gradient(circle at 30% 25%,#5A7BEA,#3D3FC4 45%,#6A1B9A); flex:none}
+
+/* 8.2 : trois bulles de même taille, coin toujours à droite */
+#argos{transition:right .2s ease, bottom .2s ease}
+.ar-mini, .ar-bot, .ar-ask{width:52px; height:52px}
+.ar-bot .ar-svg{width:44px; height:44px}
+.ar-ask{box-shadow:0 10px 24px -8px rgba(106,27,154,.6)}
+.ar-ask:hover{box-shadow:0 14px 28px -8px rgba(106,27,154,.7)}
+.ar-bot[aria-pressed="true"]{box-shadow:0 0 0 3px var(--accent-soft), 0 6px 18px -8px rgba(0,56,101,.35)}
+.ar-bub::after, .ar-bub.mini::after{right:85px}
+.ar-pl{margin:6px 0 8px; padding-left:18px; font-size:13px; color:var(--ink)} .ar-pl li{margin:2px 0}
+.ar-it.ok{background:var(--ok-soft); border-color:transparent}
+.ar-ph .ar-svg{flex:none}
+
+/* 8.2 : contenu centré, avec de l'air à gauche et à droite, comme dans Égide RGPD */
+@media (min-width:1001px){
+  html body .content{max-width:1240px; margin-inline:auto; padding-left:28px; padding-right:28px}
+  html body .topbar{padding-left:max(28px, calc((100% - 1240px) / 2 + 28px)); padding-right:max(28px, calc((100% - 1240px) / 2 + 28px))}
+  .e8score{left:288px}
+}
+/* le coin reste en bas à droite : les boutons de la fiche ouverte se décalent pour ne jamais passer dessous */
+@media (min-width:761px){ #drawerHost .drawer footer{padding-right:220px} }
+#argos{transition:bottom .2s ease}
 
 /* ---- identification des risques majeurs ---- */
 .mj-opts{display:flex; flex-wrap:wrap; gap:12px 22px; padding:12px 22px; border-bottom:1px solid var(--line); background:var(--surface-2)}
@@ -11749,6 +11789,7 @@ paletteIndex = function(){
     cmd("Lancer les automatismes","Corrections sûres, selon le mode choisi","afaire",()=>e8pass("manuel"));
     if(typeof autoPanel==="function") cmd("Générer le plan de contrôle","Les 12 prochains mois","tests",()=>autoPanel()); }
   cmd("Parler à Argos","Ses conseils du moment","afaire",()=>argosNotebook(true));
+  cmd("Demander à Argos de faire quelque chose","Planifier, reporter, créer, attribuer…","afaire",()=>arAskPanel());
   cmd("Poser une question à l'assistant","Sur Vigie ou sur vos données","formations",()=>askPanel());
   cmd("Ouvrir la corbeille","Restaurer un élément supprimé","taches",()=>trashPanel());
   cmd("Tous les modules","Choisir les modules du menu","tableau",()=>e8launcher());
@@ -11796,7 +11837,7 @@ function argosNotebook(open){
   let tip=null; try{ tip=E8TIPS[view]?E8TIPS[view]():null; }catch(_){}
   const grp=(lv,lab)=>{ const X= lv==="here" ? here : L.filter(i=>i.lvl===lv && !here.includes(i)); return X.length?`<div class="ar-h3">${lab}</div>`+X.slice(0,12).map(it=>`<div class="ar-it"><b>${esc(it.t)}</b><small>${esc(it.d||"")}</small><div class="ar-a">${(it.fix||it.panel)&&canWrite?`<button class="btn sm primary" data-arfix="${L.indexOf(it)}">${esc(it.fixL||"Corriger")}</button>`:""}<button class="btn sm" data-aropen="${L.indexOf(it)}">Ouvrir</button><button class="linkbtn" data-arsn="${L.indexOf(it)}">Plus tard</button><button class="linkbtn" data-armu="${L.indexOf(it)}" style="color:var(--muted)">Ne plus proposer</button></div></div>`).join(""):""; };
   slot.innerHTML=`<section class="ar-nb" role="dialog" aria-label="Carnet d'Argos"><header>${arSvg(34)}<b>Argos</b><button class="btn sm" data-arset>Réglages</button><button class="ar-x" data-arnb aria-label="Fermer" style="position:static">✕</button></header>
-    <div class="bd2">${E8PROPS.length?`<div class="ar-it" style="background:var(--accent-soft)"><b>${E8PROPS.length} ${plural(E8PROPS.length,"proposition","propositions")} d'automatisme</b><small>Corrections sûres, à accepter ou refuser.</small><div class="ar-a"><button class="btn sm primary" data-arprops>Voir</button></div></div>`:""}
+    <div class="bd2"><form class="ask-f" data-arx-form style="padding:0 0 4px"><input id="arxIn" type="text" placeholder="Demandez-moi : « planifie les contrôles clés »" aria-label="Votre demande à Argos" autocomplete="off"><button class="btn primary sm" type="submit">Demander</button></form>${E8PROPS.length?`<div class="ar-it" style="background:var(--accent-soft)"><b>${E8PROPS.length} ${plural(E8PROPS.length,"proposition","propositions")} d'automatisme</b><small>Corrections sûres, à accepter ou refuser.</small><div class="ar-a"><button class="btn sm primary" data-arprops>Voir</button></div></div>`:""}
       ${tip?`<div class="ar-h3">Sur cette page · ${esc(VNAME[view]||"")}</div><div class="ar-it here"><b>${esc(tip.t)}</b><small>${esc(tip.d)}</small>${(tip.a||[]).length?`<div class="ar-a">${tip.a.map((a,i)=>`<button class="btn sm ${i?"":"primary"}" data-artip="${i}">${esc(a.l)}</button>`).join("")}</div>`:""}</div>`:""}
       ${L.length?grp("here",tip?"":"Sur cette page")+grp(1,"Urgent")+grp(2,"Utile")+grp(3,"Confort"):`<p class="sub" style="margin:8px 2px">Rien à signaler : tout est en ordre.</p>`}
       <p class="sub" style="margin:6px 2px 0;font-size:12.5px">Astuce : faites-moi glisser sur un champ, une fiche ou un menu, je vous explique. Une question ? L'assistant, à gauche de moi, y répond.</p></div></section>`;
@@ -11927,6 +11968,7 @@ function arSvg(sz){ const k="ar"+(++ARN);
     <g class="ar-eyes"><g class="ar-eye"><ellipse cx="25" cy="28.6" rx="3.7" ry="4.3" fill="#8FE3FF"/><circle cx="26.3" cy="27" r="1.25" fill="#fff"/></g><g class="ar-eye"><ellipse cx="39" cy="28.6" rx="3.7" ry="4.3" fill="#8FE3FF"/><circle cx="40.3" cy="27" r="1.25" fill="#fff"/></g></g>
     <path class="ar-mouth" d="M28.5 34.2q3.5 2.6 7 0" stroke="#8FE3FF" stroke-width="1.8" fill="none" stroke-linecap="round"/>
     <circle cx="18.6" cy="35" r="1.9" fill="#FF9AC9" opacity=".55"/><circle cx="45.4" cy="35" r="1.9" fill="#FF9AC9" opacity=".55"/>
+    <path class="ar-arm l" d="M20.5 48.5q-4.5 1-5.5 5" stroke="#0063A0" stroke-width="3.2" fill="none" stroke-linecap="round"/><path class="ar-arm r" d="M43.5 48.5q4.5 1 5.5 5" stroke="#0063A0" stroke-width="3.2" fill="none" stroke-linecap="round"/>
     <rect x="20" y="45" width="24" height="12" rx="6" fill="url(#${k}b)"/>
     <circle class="ar-core" cx="32" cy="51" r="2.7" fill="#5FCBBF"/>
   </g></svg>`; }
@@ -11992,13 +12034,13 @@ function trashPanel(){
 let DOCK=null;
 function dockHost(){ let h=document.getElementById("argos"); if(h) return h;
   h=document.createElement("div"); h.id="argos";
-  h.innerHTML=`<div id="arSlot"></div><div class="ar-dock" role="toolbar" aria-label="Assistant, corbeille et Argos">
-    <button class="ar-mini" id="dkAsk" data-dock="ask" aria-label="Assistant : poser une question" title="Assistant">${svg('<path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-6l-4 3v-3H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01" stroke-width="3"/>',20,2)}</button>
-    <button class="ar-mini" id="dkTrash" data-dock="trash" aria-label="Corbeille" title="Corbeille">${svg('<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',20,2)}</button>
-    <button class="ar-bot" id="arBot" aria-label="Argos : ouvrir ses conseils" title="Argos · glissez-le sur un élément pour une explication">${arSvg()}</button></div>`;
+  h.innerHTML=`<div id="arSlot"></div><div class="ar-dock" role="toolbar" aria-label="Corbeille, Argos et assistant">
+    <button class="ar-mini" id="dkTrash" data-dock="trash" aria-label="Corbeille" title="Corbeille">${svg('<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',19,2)}</button>
+    <button class="ar-bot" id="arBot" aria-label="Argos : ouvrir ses conseils" title="Argos · glissez-le sur un élément pour une explication">${arSvg()}</button>
+    <button class="ar-ask" id="dkAsk" data-dock="ask" aria-label="Assistant : poser une question" title="Assistant"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3.5c.7 4.6 2.9 6.8 7.5 7.5-4.6.7-6.8 2.9-7.5 7.5-.7-4.6-2.9-6.8-7.5-7.5 4.6-.7 6.8-2.9 7.5-7.5z" fill="#fff"/><path d="M18.5 15.5c.3 1.9 1.1 2.7 3 3-1.9.3-2.7 1.1-3 3-.3-1.9-1.1-2.7-3-3 1.9-.3 2.7-1.1 3-3z" fill="#fff" opacity=".75"/></svg></button></div>`;
   document.body.appendChild(h); argosDrag(h.querySelector("#arBot")); return h; }
 function dockPaint(){ const h=dockHost(); const n=trashGet().length, b=h.querySelector("#dkTrash"); let bd=b.querySelector(".bd"); if(n){ if(!bd){ bd=document.createElement("span"); bd.className="bd s"; b.appendChild(bd); } bd.textContent=n>99?"99+":n; } else if(bd) bd.remove();
-  h.querySelectorAll("[data-dock]").forEach(x=>x.setAttribute("aria-pressed", DOCK===x.dataset.dock)); }
+  h.querySelectorAll("[data-dock]").forEach(x=>x.setAttribute("aria-pressed", DOCK===x.dataset.dock)); h.querySelector("#arBot")?.setAttribute("aria-pressed", DOCK==="argos"); }
 function dockOpen(kind, html){ const h=dockHost(), s=h.querySelector("#arSlot"); clearTimeout(ARHIDE); ARCUR=null; DOCK=kind; ARNB=true; s.innerHTML=`<section class="ar-nb" role="dialog">${html}</section>`; dockPaint(); }
 function dockClose(){ DOCK=null; ARNB=false; const s=document.getElementById("arSlot"); if(s) s.innerHTML=""; dockPaint(); argosBadge(); }
 
@@ -12012,7 +12054,7 @@ function askSuggest(){ const v=view, S0=[];
   if(v==="equipe") S0.push("Comment organiser l'équipe ?");
   S0.push("Explique-moi cette page", "Comment est calculé le score ?"); return [...new Set(S0)].slice(0,4); }
 function askPanel(){
-  dockOpen("ask", `<header class="ar-ph">${svg('<path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-6l-4 3v-3H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/>',20,2)}<b>Assistant</b>${ASK.msgs.length?`<button class="btn sm" data-ask-clear>Effacer</button>`:""}<button class="ar-x" data-dock-close aria-label="Fermer">✕</button></header>
+  dockOpen("ask", `<header class="ar-ph"><span class="ask-ic"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3.5c.7 4.6 2.9 6.8 7.5 7.5-4.6.7-6.8 2.9-7.5 7.5-.7-4.6-2.9-6.8-7.5-7.5 4.6-.7 6.8-2.9 7.5-7.5z" fill="#fff"/></svg></span><b>Assistant</b>${ASK.msgs.length?`<button class="btn sm" data-ask-clear>Effacer</button>`:""}<button class="ar-x" data-dock-close aria-label="Fermer">✕</button></header>
     <div class="bd2 ask-l" id="askL">${ASK.msgs.length?ASK.msgs.map(askMsg).join(""):`<div class="ask-m a"><p>Bonjour. Posez-moi une question sur Vigie ou sur vos données : « que dois-je faire ? », « quels risques n'ont pas de contrôle ? », « comment créer une fiche ? ».</p></div>`}${ASK.busy?`<div class="ask-m a"><p class="ar-dots"><span></span><span></span><span></span></p></div>`:""}</div>
     <div class="ask-sg">${askSuggest().map(q=>`<button class="e8chip" data-ask-q="${esc(q)}">${esc(q)}</button>`).join("")}</div>
     <form class="ask-f" data-ask-form><input id="askIn" type="text" placeholder="Votre question…" aria-label="Votre question" autocomplete="off"><button class="btn primary sm" type="submit">Envoyer</button></form>`);
@@ -12219,6 +12261,159 @@ document.addEventListener("click", async e=>{
   if(c("[data-obpole]")){ e.stopPropagation(); obPolePanel(); return; }
   if(c("[data-obpole-ok]")){ e.stopPropagation(); const n=(document.getElementById("obPoleN")?.value||"").trim(); const ids=[...document.querySelectorAll(".ob-pick input:checked")].map(i=>i.value); if(!n){ document.getElementById("obPoleN")?.focus(); return; } if(!ids.length){ toast("Choisissez au moins une personne."); return; }
     const prev=ids.map(id=>({id, d:byId("equipe",id)?.direction||""})); for(const id of ids) await W.update("equipe", id, {direction:n, modifieLe:nowIso()}); closeOverlay(); render(); toastUndo(`Pôle « ${n} » créé`, async()=>{ for(const p of prev) await W.update("equipe", p.id, {direction:p.d}); render(); }); return; }
+}, true);
+
+/* =========================================================
+   8.2 : on demande, Argos exécute ; coin toujours à droite
+   ========================================================= */
+/* le coin reste à droite : quand une fiche est ouverte, il se place juste à gauche de la fiche */
+function dockPlace(){ const h=document.getElementById("argos"); if(!h) return; const d=document.querySelector("#drawerHost .drawer");
+  /* toujours au même endroit, en bas à droite ; sur petit écran avec une fiche ouverte, il remonte au-dessus des boutons de la fiche */
+  h.style.right="16px"; h.style.bottom = (d && window.innerWidth<=760) ? "88px" : "16px"; }
+window.addEventListener("resize", dockPlace);
+const _e8pd3 = paintDrawer; paintDrawer = function(){ _e8pd3(); try{ dockPlace(); requestAnimationFrame(dockPlace); }catch(_){} };
+
+/* ---------- comprendre une demande ---------- */
+const MOIS={janvier:1,fevrier:2,mars:3,avril:4,mai:5,juin:6,juillet:7,aout:8,septembre:9,octobre:10,novembre:11,decembre:12};
+function arDate(t){ const n=norm(t||""); let m;
+  if((m=n.match(/(\d{1,2})[\/.-](\d{1,2})(?:[\/.-](\d{2,4}))?/))){ let y=m[3]?+m[3]:YEAR; if(y<100) y+=2000; const d=new Date(y,+m[2]-1,+m[1]); if(!m[3] && d<TODAY) d.setFullYear(y+1); return iso(d); }
+  if((m=n.match(/(\d{1,2}) (janvier|fevrier|mars|avril|mai|juin|juillet|aout|septembre|octobre|novembre|decembre)(?: (\d{4}))?/))){ const y=m[3]?+m[3]:YEAR; const d=new Date(y,MOIS[m[2]]-1,+m[1]); if(!m[3] && d<TODAY) d.setFullYear(y+1); return iso(d); }
+  if((m=n.match(/dans (\d+) ?(jours?|j|semaines?|mois)/))) return addDays(+m[1]*(/sem/.test(m[2])?7:/mois/.test(m[2])?30:1));
+  if(/demain/.test(n)) return addDays(1); if(/semaine prochaine/.test(n)) return addDays(7);
+  if(/fin du mois/.test(n)){ const d=new Date(TODAY.getFullYear(),TODAY.getMonth()+1,0); return iso(d); }
+  if(/fin d.annee|fin de l.annee/.test(n)) return `${YEAR}-12-31`;
+  return ""; }
+function arPerson(t){ const n=norm(t||"").trim(); if(!n) return null; let best=null, bs=0;
+  S.equipe.forEach(m=>{ const nm=norm(m.nom), parts=nm.split(/\s+/); let s=0; if(nm===n) s=10; else if(n.includes(nm)) s=8; else parts.forEach(p=>{ if(p.length>2 && n.split(/\s+/).includes(p)) s+=3; }); if(s>bs){ bs=s; best=m; } });
+  return bs>=3?best:null; }
+function arFindRef(ref){ const R=String(ref||"").toUpperCase(); for(const c of Object.keys(SCHEMA)){ const o=(S[c]||[]).find(x=>String(x.ref||"").toUpperCase()===R); if(o) return {c,o}; } return null; }
+function arView(t){ const n=norm(t).replace(/^(la page des |la page |le module |les |la |le |l'|des |du )/,"").trim(); if(!n) return null;
+  const syn={accueil:"aujourdhui","a faire":"afaire","taches":"taches","equipe":"equipe","organigramme":"equipe","score":"conformite","journal":"evolution","veille":"actualites","kri":"kri","indicateurs":"kri","controles":"controles","fiches de controle":"controles","tests":"tests","actions":"actions","plans d'action":"actions","incidents":"incidents","risques majeurs":"majeurs","majeurs":"majeurs","risques":"risques","procedures":"documents","sod":"sod","separation":"sod","formations":"formations","tableau de bord":"tableau","auto-evaluation":"autoeval","pcif":"pcif"};
+  for(const [k,v] of Object.entries(syn)) if(n.startsWith(k) && VIEW_IDS.includes(v)) return v;
+  return VIEW_IDS.find(v=>norm(VNAME[v]||"").includes(n)) || null; }
+function arParse(q){
+  const raw=String(q||"").trim(), n=norm(raw); let m;
+  const refM=raw.match(/\b([A-Z]{1,4}-\d{3,})\b/i);
+  if(/corrige tout|lance(r)? les automatismes|tous les automatismes|applique les corrections/.test(n)) return {cmd:"auto"};
+  if(/planifi.*(cle|non teste)/.test(n)) return {cmd:"rule", args:{rule:"planif"}};
+  if(/(replanifi|reprogramm).*(controle|test)/.test(n)) return {cmd:"rule", args:{rule:"testretard"}};
+  if(/(report|decal|relance).*(actions? en retard|retards?)/.test(n) && !refM) return {cmd:"rule", args:{rule:"retard"}};
+  if(/plans? de remediation|plans? d.action manquant/.test(n)) return {cmd:"rule", args:{rule:"plan"}};
+  if(/(clotur|ferm).*(actions? (resolues|realisees|terminees)|resolu)/.test(n)) return {cmd:"rule", args:{rule:"cloture"}};
+  if(/(redige|cree|genere).*(fiches?).*(sans controle|critiques?)/.test(n)) return {cmd:"rule", args:{rule:"sansctl"}};
+  if(/codes? processus/.test(n)) return {cmd:"rule", args:{rule:"codes"}};
+  if(/(echeance|date).*(manquant|sans)|sans echeance/.test(n)) return {cmd:"rule", args:{rule:"echeance"}};
+  if(/residuel|coherence/.test(n)) return {cmd:"rule", args:{rule:"coherence"}};
+  if(/probabilit.*incident|incidents? repete/.test(n)) return {cmd:"rule", args:{rule:"incidents"}};
+  if(/(enregistr|sauvegard).*(trimestre|etat)/.test(n)) return {cmd:"rule", args:{rule:"trimestre"}};
+  if(/plan de controle|plan annuel|programme de controle/.test(n)) return {cmd:"plan_controle"};
+  if(/proprietaires?.*majeur|majeurs?.*proprietaire/.test(n)) return {cmd:"proprietaires"};
+  if(/mode (nuit|sombre)|theme sombre/.test(n)) return {cmd:"theme", args:{mode:"dark"}};
+  if(/mode (jour|clair)|theme clair/.test(n)) return {cmd:"theme", args:{mode:"light"}};
+  if((m=raw.match(/(?:cr[ée]+r?|ajoute[rz]?|nouvelle)\s+(?:une\s+)?(action|t[âa]che)\s*:?\s*(.+)$/i))){
+    let rest=m[2], who="", due="";
+    const dm=rest.match(/\s+(?:avant (?:le )?|pour le |d'ici (?:le )?|le |dans )(.+)$/i); if(dm && arDate(dm[0])){ due=arDate(dm[0]); rest=rest.slice(0,dm.index); }
+    const pm=rest.match(/\s+(?:pour|à|a|par)\s+([A-ZÉÈÀ][\wéèëêàâîïôöûüç'-]+(?:\s+[A-ZÉÈÀ][\wéèëêàâîïôöûüç'-]+)?)\s*$/); if(pm){ who=pm[1]; rest=rest.slice(0,pm.index); }
+    return {cmd: /act/i.test(m[1])?"action":"tache", args:{titre:rest.replace(/^["«\s]+|["»\s]+$/g,""), personne:who, echeance:due}}; }
+  if(refM && (m=raw.match(/(?:attribue|assigne|confie|donne)[rz]?\s+\S+\s+(?:à|a)\s+(.+)$/i))) return {cmd:"assign", args:{ref:refM[1], personne:m[1]}};
+  if(refM && /(marque|termine|clotur|realise|fini)/.test(n)) return {cmd:"done", args:{ref:refM[1]}};
+  if(refM && (m=n.match(/(report|decal|repouss)\w*.*?(\d+)\s*(j|jours?|semaines?|mois)/))) return {cmd:"reporter", args:{ref:refM[1], jours:+m[2]*(/sem/.test(m[3])?7:/mois/.test(m[3])?30:1)}};
+  if(refM && /(ouvr|affich|montr|voir)/.test(n)) return {cmd:"open", args:{ref:refM[1]}};
+  if((m=n.match(/^(?:ouvre|va|vas|aller|affiche|montre|emmene)[sz]?(?:-moi)?\s+(?:aux |au |a la |a l'|a |sur |vers |dans )?(.+)$/))){ if(/retard/.test(m[1])) return {cmd:"filtre", args:{f:"retard"}}; const v=arView(m[1]); if(v) return {cmd:"go", args:{page:v}}; }
+  if(/(montre|affiche|liste).*(retard)/.test(n)) return {cmd:"filtre", args:{f:"retard"}};
+  return null;
+}
+/* ---------- préparer le plan, puis l'exécuter ---------- */
+const AR_RLIB={planif:"Planifier un test dans 30 jours pour chaque contrôle clé non testé", testretard:"Replanifier dans 7 jours les contrôles non réalisés", retard:"Reporter de 30 jours les actions en retard", plan:"Créer les plans de remédiation manquants", cloture:"Clôturer les actions résolues par un test efficace", sansctl:"Rédiger une fiche de contrôle pour chaque risque critique sans contrôle", codes:"Attribuer les codes processus manquants", echeance:"Fixer une échéance à 60 jours aux actions qui n'en ont pas", coherence:"Ramener le résiduel au niveau du brut quand il le dépasse", incidents:"Passer à 3 la probabilité des risques à incidents répétés", trimestre:"Enregistrer l'état du trimestre"};
+function arBuild(c){
+  if(!c) return null; const a=c.args||{};
+  const bulk=(L,lib)=>({lib, items:L.map(i=>i.t), write:true, run:async()=>{ const done=[]; E8APPLY=true; for(const it of L){ try{ const r=await it.fix(); if(r) done.push(r); }catch(_){} } setTimeout(()=>E8APPLY=false,500); E8CACHE=null; return done; }});
+  switch(c.cmd){
+    case "rule": { const L=e8scan(true).filter(i=>i.rule===a.rule && i.fix); return L.length?bulk(L, AR_RLIB[a.rule]||"Corriger"):{lib:AR_RLIB[a.rule]||"Corriger", empty:"Rien à faire : tout est déjà en ordre de ce côté."}; }
+    case "auto": { const L=e8scan(true).filter(i=>i.auto && i.fix && !E8.off[i.rule]); return L.length?bulk(L,"Appliquer toutes les corrections sûres"):{lib:"Appliquer les corrections sûres", empty:"Aucune correction sûre en attente."}; }
+    case "action": case "tache": { if(!a.titre) return {lib:"Créer", empty:"Dites-moi l'intitulé, par exemple : « crée une action relancer les fournisseurs pour Karim Benali avant le 31 janvier »."};
+      const p=arPerson(a.personne); const isA=c.cmd==="action"; const due=a.echeance || (isA?addDays(60):"");
+      const det=[`Intitulé : ${a.titre}`, `${isA?"Responsable":"Assignée à"} : ${p?p.nom:(a.personne||"à désigner")}`, `Échéance : ${due?fmtD(due):"aucune"}`];
+      return {lib:isA?"Créer une action":"Créer une tâche", items:det, write:true, run:async()=>{ const next=refSeq(isA?"actions":"taches");
+        const data= isA ? {ref:next(), titre:a.titre, description:"Créée par Argos à votre demande.", gravite:"Modérée", source:"Autre", responsable:p?p.nom:(a.personne||""), echeance:due, statut:"À lancer", avancement:0}
+                        : {ref:next(), titre:a.titre, priorite:"Normale", statut:"À faire", echeance:due, assigneId:p?p.id:""};
+        E8APPLY=true; const r=await e8add(isA?"actions":"taches", data, `${data.ref} créée`); setTimeout(()=>E8APPLY=false,400); r.openC=isA?"actions":"taches"; return [r]; }}; }
+    case "assign": { const f=arFindRef(a.ref), p=arPerson(a.personne); if(!f) return {lib:"Attribuer", empty:`Je ne trouve pas la fiche ${a.ref}.`}; if(!p) return {lib:"Attribuer", empty:`Je ne trouve personne qui s'appelle « ${a.personne} » dans l'équipe.`};
+      const k = f.c==="taches"?"assigneId":f.c==="actions"?"responsable":"proprietaire"; const v = k==="assigneId"?p.id:p.nom;
+      return {lib:`Attribuer ${f.o.ref} à ${p.nom}`, items:[`${f.o.ref} ${f.o.titre||""}`], write:true, run:async()=>[await e8upd(f.c, f.o.id, {[k]:v})]}; }
+    case "done": { const f=arFindRef(a.ref); if(!f || !["actions","taches"].includes(f.c)) return {lib:"Marquer réalisé", empty:`${a.ref} n'est ni une action ni une tâche que je connais.`};
+      const patch=f.c==="actions"?{statut:"Réalisé", avancement:100}:{statut:"Terminée"}; return {lib:`Marquer ${f.o.ref} ${f.c==="actions"?"réalisée":"terminée"}`, items:[f.o.titre||""], write:true, run:async()=>[await e8upd(f.c, f.o.id, patch)]}; }
+    case "reporter": { const f=arFindRef(a.ref); const k=f&&(f.c==="tests"?"date":"echeance"); if(!f || !["actions","taches","tests"].includes(f.c)) return {lib:"Reporter", empty:`Je ne peux pas reporter ${a.ref}.`};
+      const base=f.o[k]&&f.o[k]>TODAY_ISO?f.o[k]:TODAY_ISO; const d=new Date(base+"T00:00:00"); d.setDate(d.getDate()+(+a.jours||30)); const nd=iso(d);
+      return {lib:`Reporter ${f.o.ref} au ${fmtD(nd)}`, items:[f.o.titre||""], write:true, run:async()=>[await e8upd(f.c, f.o.id, {[k]:nd})]}; }
+    case "open": { const f=arFindRef(a.ref); return f?{lib:`Ouvrir ${f.o.ref}`, now:()=>openDrawer(f.c,f.o.id)}:{lib:"Ouvrir", empty:`Je ne trouve pas ${a.ref}.`}; }
+    case "go": return VIEW_IDS.includes(a.page)?{lib:`Aller à ${VNAME[a.page]}`, now:()=>go(a.page)}:null;
+    case "filtre": return {lib:"Afficher les retards", now:()=>{ E8AF.f=a.f||"retard"; go("afaire"); }};
+    case "theme": return {lib:a.mode==="dark"?"Passer en mode nuit":"Passer en mode jour", now:()=>{ document.documentElement.setAttribute("data-theme", a.mode); try{ localStorage.setItem("vigie.theme", a.mode); }catch(_){} }};
+    case "plan_controle": return typeof autoPanel==="function"?{lib:"Générer le plan de contrôle", now:()=>autoPanel()}:null;
+    case "proprietaires": return typeof mjProprios==="function"?{lib:"Attribuer les propriétaires des risques majeurs", now:()=>mjProprios()}:null;
+  }
+  return null;
+}
+async function arInterpret(q){
+  const loc=arParse(q); if(loc) return loc;
+  try{ const sample = typeof samplerP!=="undefined" ? await samplerP : null; if(!sample || !sample.json) return null;
+    const r=await sample.json(`Tu traduis une demande en français en UNE commande pour l'outil de contrôle interne Vigie. Commandes possibles (JSON) :
+{"cmd":"rule","args":{"rule":"planif|testretard|retard|plan|cloture|sansctl|codes|echeance|coherence|incidents|trimestre"}}
+{"cmd":"auto"} {"cmd":"action","args":{"titre":"…","personne":"…","echeance":"AAAA-MM-JJ ou vide"}} {"cmd":"tache","args":{"titre":"…","personne":"…","echeance":"…"}}
+{"cmd":"assign","args":{"ref":"…","personne":"…"}} {"cmd":"done","args":{"ref":"…"}} {"cmd":"reporter","args":{"ref":"…","jours":30}} {"cmd":"open","args":{"ref":"…"}}
+{"cmd":"go","args":{"page":"${VIEW_IDS.join("|")}"}} {"cmd":"filtre","args":{"f":"retard"}} {"cmd":"theme","args":{"mode":"dark|light"}} {"cmd":"plan_controle"} {"cmd":"proprietaires"}
+Si aucune commande ne convient, réponds {"cmd":null}. Aujourd'hui : ${TODAY_ISO}. Équipe : ${S.equipe.map(m=>m.nom).slice(0,60).join(", ")}.
+Demande : ${q}`, {modelTier:"quick"});
+    return r && r.cmd ? r : null; }catch(_){ return null; } }
+/* ---------- l'interface : on demande, Argos montre, on valide ---------- */
+const ARQ2={q:"", plan:null, state:"", res:null};
+const AR_SUG=["Planifie les contrôles clés non testés","Reporte les actions en retard","Crée une action relancer les fournisseurs avant le 31 janvier","Enregistre l'état du trimestre","Ouvre les risques majeurs"];
+function arAskPanel(){
+  const P=ARQ2.plan, st=ARQ2.state;
+  let body="";
+  if(st==="think") body=`<div class="ar-it"><b>Je regarde comment faire…</b><p class="ar-dots" style="margin:6px 0 0"><span></span><span></span><span></span></p></div>`;
+  else if(st==="none") body=`<div class="ar-it"><b>Je n'ai pas compris</b><small>Je sais planifier, reporter, clôturer, créer une action ou une tâche, attribuer une fiche, enregistrer le trimestre, ouvrir une page… Essayez une des demandes ci-dessous.</small></div>`;
+  else if(st==="empty") body=`<div class="ar-it"><b>${esc(P.lib)}</b><small>${esc(P.empty)}</small></div>`;
+  else if(st==="plan") body=`<div class="ar-it here"><b>Voici ce que je vais faire</b><small>${esc(P.lib)}${P.items&&P.items.length>1?` : ${P.items.length} ${plural(P.items.length,"élément")}`:""}</small>
+      ${P.items&&P.items.length?`<ul class="ar-pl">${P.items.slice(0,8).map(x=>`<li>${esc(x)}</li>`).join("")}${P.items.length>8?`<li>… et ${P.items.length-8} de plus</li>`:""}</ul>`:""}
+      <div class="ar-a">${canWrite?`<button class="btn sm primary" data-arx-go>Exécuter</button>`:`<span class="sub">Lecture seule : je ne peux rien modifier.</span>`}<button class="btn sm" data-arx-no>Annuler</button></div><small style="margin-top:6px">Rien n'est fait avant votre accord, et tout pourra être annulé.</small></div>`;
+  else if(st==="run") body=`<div class="ar-it"><b>J'exécute…</b><p class="ar-dots" style="margin:6px 0 0"><span></span><span></span><span></span></p></div>`;
+  else if(st==="done") body=`<div class="ar-it ok"><b>C'est fait</b><small>${ARQ2.res.length} ${plural(ARQ2.res.length,"opération")} : ${esc(ARQ2.res.slice(0,3).map(r=>r.t).join(" · "))}${ARQ2.res.length>3?"…":""}</small><div class="ar-a"><button class="btn sm" data-arx-undo>Annuler</button>${ARQ2.res[0]&&ARQ2.res[0].openC?`<button class="btn sm primary" data-arx-open>Ouvrir la fiche</button>`:""}</div></div>`;
+  dockOpen("argos", `<header class="ar-ph">${arSvg(30)}<b>Demander à Argos</b><button class="btn sm" data-arnb-tips>Mes conseils</button><button class="ar-x" data-dock-close aria-label="Fermer">✕</button></header>
+    <div class="bd2">
+      <form class="ask-f" data-arx-form style="padding:0"><input id="arxIn" type="text" value="${esc(ARQ2.q)}" placeholder="Ex. planifie les contrôles clés non testés" aria-label="Votre demande à Argos" autocomplete="off"><button class="btn primary sm" type="submit">Demander</button></form>
+      ${body}
+      ${!st||st==="none"||st==="done"||st==="empty"?`<div class="ar-h3">Exemples</div><div class="ask-sg" style="padding:0">${AR_SUG.map(s=>`<button class="e8chip" data-arx-s="${esc(s)}">${esc(s)}</button>`).join("")}</div>`:""}
+    </div>`);
+  if(!st || st==="none" || st==="done" || st==="empty") setTimeout(()=>{ const i=document.getElementById("arxIn"); if(i){ i.focus(); if(st==="done"){ i.select(); } } },20);
+}
+async function arAsk(q){
+  ARQ2.q=q=String(q||"").trim(); if(!q) return; ARQ2.state="think"; ARQ2.plan=null; arAskPanel(); argosMood("think");
+  const cmd=await arInterpret(q); argosMood(null); const P=arBuild(cmd);
+  if(!P){ ARQ2.state="none"; arAskPanel(); return; }
+  if(P.empty){ ARQ2.plan=P; ARQ2.state="empty"; arAskPanel(); return; }
+  if(P.now){ dockClose(); P.now(); argosMood("happy",1500); return; }
+  ARQ2.plan=P; ARQ2.state="plan"; arAskPanel();
+}
+async function arExec(){ const P=ARQ2.plan; if(!P||!P.run) return; ARQ2.state="run"; arAskPanel();
+  let res=[]; try{ res=await P.run(); }catch(_){}
+  ARQ2.res=res; ARQ2.state="done"; if(res.length){ E8JOURNAL.unshift({le:new Date(), items:res}); logHist("taches","",{titre:`Argos : ${P.lib} (${res.length})`},"modification"); }
+  argosMood("happy",2200); render(); arAskPanel(); }
+/* l'assistant propose de passer la main à Argos quand la question est une demande d'action */
+const _askLocal = askLocal;
+askLocal = function(q){ const c=arParse(q); const P=c && arBuild(c);
+  if(P && !P.empty && (P.run||P.now)) return {text:`C'est une action que je peux confier à Argos : « ${P.lib} ».`, acts:[{l:"Demander à Argos de le faire", run:()=>{ dockClose(); arAsk(q); }}]};
+  return _askLocal(q); };
+document.addEventListener("submit", e=>{ if(e.target instanceof Element && e.target.matches("[data-arx-form]")){ e.preventDefault(); arAsk(document.getElementById("arxIn")?.value); } }, true);
+document.addEventListener("click", async e=>{
+  const t=e.target; if(!(t instanceof Element)) return; const c=s=>t.closest(s); let x;
+  if((x=c("[data-arx-s]"))){ e.stopPropagation(); arAsk(x.dataset.arxS); return; }
+  if(c("[data-arx-go]")){ e.stopPropagation(); arExec(); return; }
+  if(c("[data-arx-no]")){ e.stopPropagation(); ARQ2.state=""; ARQ2.plan=null; arAskPanel(); return; }
+  if(c("[data-arx-undo]")){ e.stopPropagation(); const j=E8JOURNAL.find(y=>y.items===ARQ2.res); if(j) await e8undoPass(j); else for(const r of ARQ2.res.slice().reverse()) try{ await r.undo(); }catch(_){} ARQ2.state=""; ARQ2.res=null; arAskPanel(); return; }
+  if(c("[data-arx-open]")){ e.stopPropagation(); const r=ARQ2.res&&ARQ2.res[0]; dockClose(); if(r&&r.id) openDrawer(r.openC, r.id); return; }
+  if(c("[data-arnb-tips]")){ e.stopPropagation(); argosNotebook(true); return; }
 }, true);
 
 try{ renderNav(); }catch(_){}

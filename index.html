@@ -6,7 +6,7 @@
 <title>Vigie Contrôle Interne</title>
 <meta name="description" content="Pilotage du contrôle interne : risques, contrôles, tests, plans d'action, conformité, équipe, formations et veille.">
 <meta name="theme-color" content="#003865">
-<script>window.VIGIE_VERSION = "8.12 · itération 10";</script>
+<script>window.VIGIE_VERSION = "8.13 · itération 11";</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -2805,6 +2805,67 @@ table.dmx thead th:first-child{left:0; z-index:3}
 .rb-main.with .rb-r{grid-template-columns:48px minmax(0,1fr) auto} .rb-main.with .rb-r > .pill, .rb-main.with .rb-br{display:none}
 @media (max-width:900px){ .rb-hd{flex-wrap:wrap} .rb-r{grid-template-columns:48px minmax(0,1fr) auto} .rb-r > .pill,.rb-br{display:none} .rb-sr{margin-left:0} .rb-sl{flex-wrap:wrap} }
 .rb-main.with .rb-cov{display:none}
+
+/* Itération 11 (essai en ligne) : pages sur le modèle d'Égide */
+#main.eg > .backbar{background:transparent; border:0; padding:0; margin:0 0 18px; display:flex; align-items:center; gap:12px}
+#main.eg > .backbar .backbtn{width:34px; height:34px; padding:0; border-radius:50%; justify-content:center; background:var(--surface); border:1px solid var(--line)}
+#main.eg > .backbar .backbtn span{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0)}
+.eg-bc{display:flex; align-items:center; gap:8px; font-size:.9rem; color:var(--muted)}
+.eg-bc b{color:var(--title,#0f2d4f); font-weight:600}
+.eg-home{all:unset; cursor:pointer; color:var(--accent); font-weight:600} .eg-home:hover{text-decoration:underline} .eg-home:focus-visible{outline:2px solid var(--accent); border-radius:4px}
+.eg-sep{color:var(--line-2, #B8C2CE)}
+#main.eg > .head{background:transparent !important; padding:0 !important; border-radius:0; box-shadow:none; margin:0 0 20px; align-items:center; overflow:visible; position:relative; z-index:15}
+#main.eg > .head .tile.lg{width:60px; height:60px; border-radius:18px}
+#main.eg > .head .eyebrow, #main.eg > .head .lede, #main.eg > .head .cx-tip.eg-tipkeep ~ .x{display:none}
+#main.eg > .head h1{font-size:2rem; line-height:1.15; display:flex; align-items:center; gap:10px; margin:0}
+.eg-q{all:unset; cursor:pointer; display:inline-grid; place-items:center; width:24px; height:24px; border-radius:50%; background:var(--accent-soft); color:var(--accent); font-size:.8rem; font-weight:700}
+.eg-q:focus-visible{outline:2px solid var(--accent)}
+.eg-sub{margin:4px 0 0; color:var(--muted); font-size:1rem}
+.eg-hid{display:none !important}
+#main.eg > .head .actions-row{gap:10px; flex-wrap:nowrap}
+#main.eg > .head .actions-row .btn{height:42px}
+.eg-more{position:relative; display:inline-flex}
+.eg-menu{position:absolute; right:0; top:calc(100% + 6px); z-index:60; min-width:250px; background:var(--surface); border:1px solid var(--line); border-radius:12px; box-shadow:0 12px 32px rgba(15,35,60,.16); padding:6px; display:flex; flex-direction:column; gap:2px}
+.eg-menu[hidden]{display:none}
+.eg-menu .btn{justify-content:flex-start; width:100%; height:auto !important; border:0; background:transparent; box-shadow:none; padding:9px 10px; border-radius:8px; font-weight:500; text-align:left}
+.eg-menu .btn:hover{background:var(--accent-soft)}
+/* carte de synthèse */
+#main.eg > section.cx{display:grid; grid-template-columns:minmax(0,1fr) auto; grid-template-areas:"k now" "b now"; gap:12px 24px; align-items:center; padding:18px 20px; border-radius:18px; background:var(--surface); border:1px solid var(--line); margin-bottom:22px}
+#main.eg > section.cx > .cx-k{grid-area:k} #main.eg > section.cx > .cx-b{grid-area:b} #main.eg > section.cx > .eg-now{grid-area:now}
+#main.eg > section.cx:not(:has(.eg-now)){grid-template-columns:minmax(0,1fr); grid-template-areas:"k" "b"}
+#main.eg .cx-k:not(.proc){display:flex; flex-wrap:wrap; align-items:baseline; gap:0}
+#main.eg .cx-k:not(.proc) .cx-t{background:transparent; border:0; border-radius:0; padding:0 22px 0 0; margin-right:22px; border-right:1px solid var(--line)}
+#main.eg .cx-k:not(.proc) .cx-t:last-child{border-right:0; margin-right:0}
+#main.eg .cx-k:not(.proc) .cx-t:first-child b{font-size:2rem}
+#main.eg .cx-t b{font-size:1.5rem; letter-spacing:-.01em}
+#main.eg .cx-k.proc .cx-t{background:var(--surface-2); border-radius:12px}
+.eg-now{min-width:260px; max-width:340px; border-left:1px solid var(--line); padding-left:22px; align-self:stretch; display:flex; flex-direction:column; justify-content:center; gap:6px}
+.eg-now-l{font-size:.72rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
+.eg-now-b{font-size:.92rem; line-height:1.45; color:var(--text)} .eg-now-b b{display:block; color:var(--title,#0f2d4f); font-size:1rem; margin-bottom:2px}
+.eg-now-b .linkbtn{display:inline-flex; margin-top:6px; padding:7px 14px; border-radius:10px; border:1px solid var(--line); background:var(--surface); font-weight:600; text-decoration:none}
+/* bloc de filtres */
+#main.eg > .toolbar.eg-f{background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:16px; gap:10px; margin-bottom:22px; flex-wrap:wrap}
+#main.eg > .toolbar.eg-f .search{flex:1 1 100%; height:48px; border:0; border-radius:12px; background:var(--surface-3, #F1F4F8)}
+#main.eg > .toolbar.eg-f .search:focus-within{outline:2px solid var(--accent)}
+#main.eg > .toolbar.eg-f .search input{font-size:1rem}
+#main.eg > .toolbar.eg-f select{height:38px; border-radius:99px; padding:0 34px 0 16px; font-weight:600; font-size:.9rem; width:auto; min-width:200px}
+.eg-chips{display:flex; flex-wrap:wrap; gap:8px; align-items:center; flex:0 1 auto}
+.eg-chips::after{content:""; width:1px; height:26px; background:var(--line); margin-left:6px}
+.eg-chip{all:unset; cursor:pointer; display:inline-flex; align-items:center; gap:8px; height:38px; padding:0 14px; border-radius:99px; border:1px solid var(--line); background:var(--surface); font-size:.9rem; font-weight:600; color:var(--text)}
+.eg-chip s{text-decoration:none; font-size:.76rem; background:var(--surface-3, #EEF1F5); color:var(--muted); border-radius:99px; padding:1px 8px}
+.eg-chip.on{background:var(--accent); border-color:var(--accent); color:#fff} .eg-chip.on s{background:rgba(255,255,255,.25); color:#fff}
+.eg-chip:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.eg-d{width:8px; height:8px; border-radius:50%} .eg-d.crit{background:#C62828} .eg-d.warn{background:#E3B23C} .eg-d.ok{background:#3A9A6A} .eg-d.info{background:#0B72C4}
+.eg-chip.on .eg-d{box-shadow:0 0 0 2px #fff}
+.eg-res{flex:1 1 100%; font-size:.82rem; color:#8A6D3B}
+/* tableau en carte */
+#main.eg .tablewrap{border-radius:16px; border:1px solid var(--line); overflow:hidden; background:var(--surface)}
+#main.eg table.data th{font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; padding:14px 18px; background:var(--surface)}
+#main.eg table.data td{padding:14px 18px}
+#main.eg table.data tbody tr{transition:background .12s} #main.eg table.data tbody tr:hover{background:var(--surface-2)}
+@media (max-width:900px){ #main.eg > section.cx{grid-template-columns:1fr; grid-template-areas:"k" "b" "now"} .eg-now{border-left:0; padding-left:0; border-top:1px solid var(--line); padding-top:12px; max-width:none} #main.eg > .head{flex-wrap:wrap} }
+.eg-now-b .linkbtn{display:flex; width:max-content}
+#main.eg > .head .head-l{min-width:0; flex:1 1 420px}
 
 /* ---- identification des risques majeurs ---- */
 .mj-opts{display:flex; flex-wrap:wrap; gap:12px 22px; padding:12px 22px; border-bottom:1px solid var(--line); background:var(--surface-2)}
@@ -13818,6 +13879,75 @@ document.addEventListener("keydown", e=>{ const t=e.target instanceof Element?e.
 });
 (function(){ const m=document.getElementById("main"); if(!m || !window.MutationObserver) return; let q=0;
   new MutationObserver(()=>{ if(q) return; q=requestAnimationFrame(()=>{ q=0; try{ RBV++; rbPass(); }catch(err){ console.error(err); } }); }).observe(m, {childList:true}); })();
+
+/* =========================================================
+   Itération 11 (essai en ligne) : les pages sur le modèle d'Égide
+   fil d'Ariane, en-tête avec « ? », « Plus d'actions », carte de synthèse,
+   bloc de filtres avec pastilles comptées, tableau en carte
+   ========================================================= */
+const EG_GROUP = {majeurs:"Cartographie", risques:"Cartographie", controles:"Dispositif de contrôle", tests:"Dispositif de contrôle", actions:"Dispositif de contrôle", incidents:"Suivi", kri:"Suivi", documents:"Référentiel", conformite:"Référentiel", tableau:"Pilotage", evolution:"Pilotage", pcif:"Pilotage", autoeval:"Pilotage", sod:"Dispositif de contrôle", taches:"Organisation", equipe:"Organisation", formations:"Organisation", actualites:"Veille", afaire:""};
+const EG_SKIP = new Set(["aujourdhui","risques"]);
+function egHome(){ const v=document.createElement("button"); v.dataset.go="aujourdhui"; v.style.display="none"; document.getElementById("main").appendChild(v); v.click(); v.remove(); }
+function egPass(){
+  const m=document.getElementById("main"); if(!m) return;
+  const on=!EG_SKIP.has(view) && !!m.querySelector(":scope > .head");
+  m.classList.toggle("eg", on); if(!on) return;
+  const head=m.querySelector(":scope > .head"), h1=head.querySelector("h1"), title=h1?h1.textContent.trim():"";
+  /* 1. fil d'Ariane */
+  const bb=m.querySelector(":scope > .backbar");
+  if(bb && !bb.dataset.eg){ bb.dataset.eg="1"; const to=bb.querySelector(".backto"); const g=EG_GROUP[view];
+    const bc=document.createElement("nav"); bc.className="eg-bc"; bc.setAttribute("aria-label","Fil d'Ariane");
+    bc.innerHTML=`<button type="button" class="eg-home" data-eg-home>Accueil</button>${g?`<span class="eg-sep">›</span><span class="eg-g">${esc(g)}</span>`:""}<span class="eg-sep">›</span><b>${esc(title)}</b>`;
+    if(to) to.replaceWith(bc); else bb.appendChild(bc); }
+  /* 2. en-tête : « ? » à côté du titre, nombre de fiches en sous-titre, actions secondaires dans « Plus d'actions » */
+  if(!head.dataset.eg){ head.dataset.eg="1";
+    const ey=head.querySelector(".eyebrow"), lede=head.querySelector(".lede");
+    const aide=head.querySelector(".actions-row .aide-btn");
+    if(aide && h1){ const q=document.createElement("button"); q.type="button"; q.className="eg-q"; q.textContent="?"; q.title="Aide sur cette page"; q.setAttribute("aria-label","Aide sur cette page"); q.addEventListener("click",ev=>{ ev.stopPropagation(); aide.click(); }); h1.appendChild(q); aide.classList.add("eg-hid"); }
+    if(ey && h1){ const sub=document.createElement("p"); sub.className="eg-sub"; sub.textContent=ey.textContent.trim().replace(/^./,c=>c.toUpperCase()); if(lede) sub.title=lede.textContent.trim(); h1.after(sub); }
+    const row=head.querySelector(".actions-row");
+    if(row){ const cta=m.querySelector(".cp-cta"), primT=norm(row.querySelector(".primary")?.textContent||"").replace(/[^a-z]/g,"");
+      if(cta){ [...cta.querySelectorAll("button")].forEach(b=>{ const k=norm(b.textContent).replace(/[^a-z]/g,""); if(k===primT){ b.remove(); return; } b.classList.remove("primary","sm"); b.textContent=b.textContent.replace(/^[+⚡]\s*/,""); row.insertBefore(b, row.querySelector(".primary")); }); cta.remove(); }
+      const extra=[...row.children].filter(b=>b.matches("button,a") && !b.classList.contains("primary") && !b.classList.contains("eg-hid"));
+      if(extra.length>=2){ const keep=extra.find(b=>/export/i.test(b.textContent)); const into=extra.filter(b=>b!==keep);
+        const w=document.createElement("span"); w.className="eg-more"; w.innerHTML=`<button type="button" class="btn eg-more-b" aria-haspopup="menu" aria-expanded="false">Plus d'actions ${svg('<path d="M7 10l5 5 5-5"/>',14,2)}</button><div class="eg-menu" role="menu" hidden></div>`;
+        const menu=w.querySelector(".eg-menu"); into.forEach(b=>{ b.setAttribute("role","menuitem"); b.classList.add("eg-mi"); menu.appendChild(b); });
+        const prim=row.querySelector(".primary"); if(prim) row.insertBefore(w,prim); else row.appendChild(w); } } }
+  /* 3. carte de synthèse : chiffres, points d'attention et conseil de l'assistant (« À faire maintenant ») */
+  const cx=m.querySelector(":scope > section.cx"), tip=head.querySelector(".cx-tip");
+  if(cx && !cx.dataset.eg){ cx.dataset.eg="1";
+    if(tip && tip.textContent.trim()){ const n=document.createElement("div"); n.className="eg-now"; n.innerHTML=`<span class="eg-now-l">À faire maintenant</span>`; const body=document.createElement("div"); body.className="eg-now-b"; [...tip.childNodes].forEach(c=>{ if(!(c.classList&&c.classList.contains("cx-tip-r"))) body.appendChild(c); }); n.appendChild(body); cx.appendChild(n); tip.remove(); }
+    else if(tip) tip.remove(); }
+  else if(tip && !cx) tip.classList.add("eg-tipkeep");
+  /* 4. bloc de filtres : grande recherche, pastilles comptées, listes en pilules, nombre de résultats */
+  const tb=m.querySelector(":scope > .toolbar");
+  if(tb){ tb.classList.add("eg-f");
+    const fx=tb.querySelector("#fextra");
+    if(fx && typeof filtered==="function" && Array.isArray(S[view])){
+      let ch=tb.querySelector(".eg-chips"); if(!ch){ ch=document.createElement("div"); ch.className="eg-chips"; ch.setAttribute("role","group"); ch.setAttribute("aria-label","Filtrer par statut"); const s=tb.querySelector(".search"); (s||tb.firstChild).after(ch); }
+      const save=F.extra, opts=[...fx.options].map(o=>{ F.extra=o.value; let n=0; try{ n=filtered(view).length; }catch(_){} return {v:o.value, l:o.value?o.textContent:"Tous", n}; }); F.extra=save;
+      const html=opts.filter(o=>!o.v || o.n || o.v===F.extra).map(o=>`<button type="button" class="eg-chip ${F.extra===o.v?"on":""}" data-eg-x="${esc(o.v)}" aria-pressed="${F.extra===o.v}">${o.v?`<i class="eg-d ${egTone(o.l)}"></i>`:""}${esc(o.l)} <s>${o.n}</s></button>`).join("");
+      if(ch.dataset.h!==html){ ch.innerHTML=html; ch.dataset.h=html; }
+      fx.classList.add("eg-hid"); }
+    let rs=m.querySelector(":scope > .eg-res"); if(!rs){ rs=document.createElement("div"); rs.className="eg-res"; tb.appendChild(rs); }
+    const tot=Array.isArray(S[view])?S[view].length:null; let n=null; try{ n=typeof filtered==="function"&&Array.isArray(S[view])?filtered(view).length:null; }catch(_){}
+    if(n!=null){ const t=`${n} ${plural(n,"résultat")} sur ${tot}`; if(rs.textContent!==t) rs.textContent=t; } else rs.remove(); }
+}
+function egTone(l){ const n=norm(l); if(/retard|ineffica|critique|crit|ouvert|inefficace/.test(n)) return "crit"; if(/partiel|cours|planif|lancer|non test|eleve/.test(n)) return "warn"; if(/efficace|realise|clotur|clos|faible/.test(n)) return "ok"; return "info"; }
+document.addEventListener("click", e=>{
+  const t=e.target instanceof Element ? e.target : null; if(!t) return;
+  const mb=t.closest(".eg-more-b");
+  document.querySelectorAll(".eg-menu:not([hidden])").forEach(mn=>{ if(!mb || mn.parentElement!==mb.parentElement){ mn.hidden=true; mn.parentElement.querySelector(".eg-more-b")?.setAttribute("aria-expanded","false"); } });
+  if(mb){ e.stopPropagation(); const mn=mb.parentElement.querySelector(".eg-menu"); mn.hidden=!mn.hidden; mb.setAttribute("aria-expanded",String(!mn.hidden)); return; }
+  if(t.closest(".eg-menu .eg-mi")){ const mn=t.closest(".eg-menu"); setTimeout(()=>{ mn.hidden=true; },0); }
+  if(t.closest("[data-eg-home]")){ e.preventDefault(); e.stopPropagation(); egHome(); return; }
+  const c=t.closest("[data-eg-x]"); if(c){ e.stopPropagation(); F.extra=c.dataset.egX; const fx=document.getElementById("fextra"); if(fx) fx.value=F.extra; renderListBody(); egPass(); }
+}, true);
+document.addEventListener("keydown", e=>{ if(e.key==="Escape") document.querySelectorAll(".eg-menu:not([hidden])").forEach(mn=>mn.hidden=true); });
+document.addEventListener("input", e=>{ if(e.target && e.target.id==="q") setTimeout(()=>{ try{ egPass(); }catch(_){} },0); });
+document.addEventListener("change", e=>{ if(e.target && (e.target.id==="fproc"||e.target.id==="fextra")) setTimeout(()=>{ try{ egPass(); }catch(_){} },0); });
+(function(){ const m=document.getElementById("main"); if(!m || !window.MutationObserver) return; let q=0;
+  new MutationObserver(()=>{ if(q) return; q=requestAnimationFrame(()=>{ q=0; try{ egPass(); }catch(err){ console.error(err); } }); }).observe(m, {childList:true}); })();
 
 let rq=0; function scheduleRender(){ cancelAnimationFrame(rq); rq=requestAnimationFrame(()=>{
   const ae=document.activeElement, qFocus = ae && ae.id==="q", pos = qFocus ? ae.selectionStart : null, y=window.scrollY;

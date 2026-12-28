@@ -126,6 +126,14 @@ Vigie suit le processus de contrôle en cinq étapes. Il est affiché en haut de
 
 **Grille de cotation des risques.** Sous chaque échelle de probabilité et d'impact s'affiche la définition du niveau choisi, par exemple « 4 · Plusieurs fois par an ». Une mini-matrice situe le risque. Les seuils financiers proposés pour l'impact sont indicatifs : adaptez-les à votre organisation.
 
+## Itération 11 : toutes les pages sur le modèle d'Égide
+
+- **Fil d'Ariane** « Accueil › rubrique › page » avec un bouton retour rond.
+- **En-tête** : grande icône, titre avec « ? » d'aide, nombre de fiches en sous-titre ; « Exporter », « Plus d'actions » (qui regroupe aussi les raccourcis Réaliser un contrôle, Réaliser un test, Automatiser…) et le bouton principal.
+- **Carte de synthèse** : les chiffres clés et les points d'attention à gauche, **« À faire maintenant »** à droite avec le conseil de l'assistant et son bouton.
+- **Bloc de filtres** : grande recherche, **pastilles comptées** par statut (Tous, En retard, En cours, Efficace…), liste des processus en pilule et nombre de résultats.
+- **Tableaux en carte**, en-têtes discrets, lignes plus aérées.
+
 ## Itération 10 : risques élémentaires sur le modèle du registre des traitements
 
 - **En-tête** : grande icône, titre avec « ? » d'aide, nombre de risques et lien « sans propriétaire » ; « Exporter », « Plus d'actions » et « Nouveau risque ».

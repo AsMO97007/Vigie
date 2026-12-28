@@ -126,6 +126,10 @@ Vigie suit le processus de contrôle en cinq étapes. Il est affiché en haut de
 
 **Grille de cotation des risques.** Sous chaque échelle de probabilité et d'impact s'affiche la définition du niveau choisi, par exemple « 4 · Plusieurs fois par an ». Une mini-matrice situe le risque. Les seuils financiers proposés pour l'impact sont indicatifs : adaptez-les à votre organisation.
 
+## Itération 5 : import d'un registre consolidé
+
+- **L'import choisit le bon onglet.** Dans un classeur qui contient aussi un onglet « Regroupements », « Lisez-moi » ou « Risques majeurs », Vigie lit l'onglet des risques et non le plus long. Les regroupements sont appliqués : les risques regroupés sont retirés après le report de leurs contrôles, plans d'action et incidents sur le risque conservé.
+
 ## Itération 4 : registre affiné, directions à part, écriture uniforme
 
 - **Référentiel de 26 domaines**, dont RGPD et protection des données, cybersécurité, lutte contre la corruption, fiscalité, contrôle de gestion, continuité d'activité. Ils sont proposés dans la fiche de risque, en plus de vos domaines.

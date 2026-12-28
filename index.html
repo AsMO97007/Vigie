@@ -6,7 +6,7 @@
 <title>Vigie Contrôle Interne</title>
 <meta name="description" content="Pilotage du contrôle interne : risques, contrôles, tests, plans d'action, conformité, équipe, formations et veille.">
 <meta name="theme-color" content="#003865">
-<script>window.VIGIE_VERSION = "8.7 · itération 4";</script>
+<script>window.VIGIE_VERSION = "8.8 · itération 5";</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -10492,7 +10492,7 @@ async function readImport(file){
   try{ await ensureLibs(); const wb=XLSX.read(await file.arrayBuffer(), {type:"array", cellDates:true});
     const sheets=wb.SheetNames.map(n=>({n, rows:XLSX.utils.sheet_to_json(wb.Sheets[n], {header:1, defval:"", blankrows:false})})).filter(s=>s.rows.length);
     if(!sheets.length) throw new Error("vide");
-    const best=sheets.slice().sort((a,b)=>b.rows.length-a.rows.length)[0];
+    const fus0=lireFusions(sheets); const cand=sheets.filter(s=>!(fus0&&s.n===fus0.sheet) && !/lisez|readme|risques majeurs|synthese/.test(norm(s.n))); const best=(cand.length?cand:sheets).slice().sort((a,b)=>b.rows.length-a.rows.length)[0];
     const fs=ficheSheet(sheets); if(fs){ autoImportFiches(file.name, sheets, fs); return; }
     IMP={file:file.name, sheets, sheet:best.n}; IMP.fusions=lireFusions(sheets); prepImport(); showImport();
   }catch(e){ panel(`<div class="xp-head"><div><div class="eyebrow">Import Excel</div><h2>Fichier illisible</h2></div><button class="btn ghost" data-close-ov aria-label="Fermer">✕</button></div><p style="padding:0 22px 22px">Vigie n'a pas pu lire ce fichier. Enregistrez-le au format Excel (.xlsx) puis réessayez.</p>`, "narrow"); }

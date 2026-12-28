@@ -126,6 +126,10 @@ Vigie suit le processus de contrôle en cinq étapes. Il est affiché en haut de
 
 **Grille de cotation des risques.** Sous chaque échelle de probabilité et d'impact s'affiche la définition du niveau choisi, par exemple « 4 · Plusieurs fois par an ». Une mini-matrice situe le risque. Les seuils financiers proposés pour l'impact sont indicatifs : adaptez-les à votre organisation.
 
+## Itération 6 : dispositif de maîtrise modifiable dans le registre
+
+- **Bouton « Modifier » dans le bloc « Dispositif de maîtrise »** d'un risque déplié : contrôles de niveau 1 et 2 (un par ligne), niveau de maîtrise, stratégie de traitement, procédures citées, objectifs, risque majeur de rattachement et référence du plan de contrôle se modifient sur place, sans ouvrir toute la fiche. « Enregistrer » ne modifie que les champs changés et les inscrit dans l'historique.
+
 ## Itération 5 : import d'un registre consolidé
 
 - **L'import choisit le bon onglet.** Dans un classeur qui contient aussi un onglet « Regroupements », « Lisez-moi » ou « Risques majeurs », Vigie lit l'onglet des risques et non le plus long. Les regroupements sont appliqués : les risques regroupés sont retirés après le report de leurs contrôles, plans d'action et incidents sur le risque conservé.

@@ -126,6 +126,16 @@ Vigie suit le processus de contrôle en cinq étapes. Il est affiché en haut de
 
 **Grille de cotation des risques.** Sous chaque échelle de probabilité et d'impact s'affiche la définition du niveau choisi, par exemple « 4 · Plusieurs fois par an ». Une mini-matrice situe le risque. Les seuils financiers proposés pour l'impact sont indicatifs : adaptez-les à votre organisation.
 
+## Itération 4 : registre affiné, directions à part, écriture uniforme
+
+- **Référentiel de 26 domaines**, dont RGPD et protection des données, cybersécurité, lutte contre la corruption, fiscalité, contrôle de gestion, continuité d'activité. Ils sont proposés dans la fiche de risque, en plus de vos domaines.
+- **Les directions ne sont plus des domaines.** « Affiner le registre » repère les directions utilisées comme domaines, les place dans « Directions concernées » et donne à chaque risque le domaine qui correspond à son contenu (Claude en ligne pour les cas ambigus). Les domaines fourre-tout (« Opérationnel », « Sécurité »…) peuvent être répartis dans le référentiel, risque par risque.
+- **Écriture uniforme** : une majuscule au début, les sigles en capitales (RH, RGPD, SI), partout dans le registre ; l'affinage réécrit aussi les processus et sous-processus saisis en capitales.
+- **Domaines associés** et **directions concernées** dans chaque fiche de risque ; la direction porteuse est celle du propriétaire, les autres sont contributrices. Le filtre par domaine inclut les domaines associés ; nouveau filtre par direction.
+- **Doublons** : un même risque saisi dans plusieurs domaines est signalé dans « À faire » ; la fusion garde un seul risque avec des domaines associés et relie contrôles, actions et incidents au risque conservé (annulable).
+- **Directions citées** : si un risque mentionne une direction, Vigie propose de l'ajouter aux directions concernées.
+- **Vue par direction** : matrice risques × directions (porteur, contributeur, criticité), avec un résumé par direction.
+
 ## Itération 3 : domaines, filtres, cartographie complétée, cotation expliquée
 
 - « Type de processus » devient **« Domaine »** : Domaine › Processus › Sous-processus. L'import reconnaît les colonnes « Type de processus » comme « Domaine ».

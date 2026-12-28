@@ -6,7 +6,7 @@
 <title>Vigie Contrôle Interne</title>
 <meta name="description" content="Pilotage du contrôle interne : risques, contrôles, tests, plans d'action, conformité, équipe, formations et veille.">
 <meta name="theme-color" content="#003865">
-<script>window.VIGIE_VERSION = "8.6 · itération 3";</script>
+<script>window.VIGIE_VERSION = "8.7 · itération 4";</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -2558,6 +2558,34 @@ html body .tablewrap{border:1px solid var(--line); border-radius:14px; backgroun
 .cot-q select{padding:7px 9px; border:1px solid var(--line-2); border-radius:9px; font:inherit; background:var(--surface); color:var(--ink)}
 .cot-q label.cot-rd{display:flex; gap:8px; padding:7px 10px; border:1px solid var(--line); border-radius:10px; cursor:pointer} .cot-q label.cot-rd:has(input:checked){border-color:var(--accent); background:var(--accent-soft)}
 .cot-res{padding:12px 14px; border-radius:12px; background:var(--accent-soft); color:var(--ink); font-size:.9rem} .cot-res p{margin:6px 0 0; line-height:1.6}
+
+/* ==== Itération 4 ==== */
+.hz-h{display:flex; align-items:center; gap:8px; margin:18px 0 6px; font-size:1rem; color:var(--heading)} .hz-h span{background:var(--surface-2); border-radius:99px; padding:0 8px; font-size:.8rem; color:var(--muted)}
+.hz-s{margin:0 0 8px; font-size:.84rem} .hz-p{font-size:.82rem; color:var(--ink)} .hz-p em{color:var(--warn); font-style:normal; font-weight:600}
+.hz-case{display:flex; gap:10px; align-items:flex-start; padding:10px 12px; border:1px solid var(--line); border-radius:12px; font-size:.86rem; cursor:pointer}
+.dm8{grid-column:1/-1; display:flex; flex-direction:column; gap:12px; margin:2px 0 8px; padding:12px 14px; border-radius:12px; background:var(--surface-2); border:1px solid var(--line)}
+.dm8-r{display:flex; flex-direction:column; gap:6px} .dm8-l{font-weight:700; font-size:.86rem; color:var(--heading)} .dm8-l em{font-style:normal; font-weight:400; color:var(--muted); margin-left:6px}
+.dm8-w{display:flex; flex-wrap:wrap; gap:6px; align-items:center}
+.dm8-c{all:unset; cursor:pointer; padding:4px 10px; border-radius:99px; border:1px solid var(--line-2); background:var(--surface); font-size:.8rem; color:var(--ink)} .dm8-c:hover{border-color:var(--accent)} .dm8-c.on{background:var(--accent); color:#fff; border-color:var(--accent)}
+.dm8-more summary{cursor:pointer; font-size:.8rem; font-weight:600; color:var(--accent); list-style:none; padding:4px 2px} .dm8-more summary::-webkit-details-marker{display:none} .dm8-more[open] summary{margin-bottom:6px}
+.dm8-add input{padding:4px 10px; border-radius:99px; border:1px dashed var(--line-2); font:inherit; font-size:.8rem; width:150px; background:var(--surface); color:var(--ink)}
+.rk-tg{display:flex; flex-wrap:wrap; gap:4px; margin-top:4px} .rk-tg i{font-style:normal; font-size:.7rem; font-weight:600; padding:1px 7px; border-radius:99px} .rk-tg i.a{background:var(--accent-soft); color:var(--accent)} .rk-tg i.d{background:color-mix(in srgb,#8E4FD8 10%,var(--surface)); color:#6A1B9A}
+.rkd-vx{all:unset; cursor:pointer; display:inline-flex; align-items:center; gap:6px; padding:7px 12px; border-radius:10px; border:1px solid var(--line-2); font-size:.84rem; font-weight:600; color:var(--heading); background:var(--surface)} .rkd-vx:hover{border-color:var(--accent)}
+.rkd-hz + .rkd-vx, .rkd .rkd-vx:last-child{margin-left:0}
+.dmx-s{display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:8px; margin-bottom:12px}
+.dmx-k{all:unset; box-sizing:border-box; cursor:pointer; display:flex; flex-direction:column; gap:2px; padding:10px 12px; border-radius:12px; border:1px solid var(--line); background:var(--surface)} .dmx-k:hover, .dmx-k.on{border-color:var(--accent)} .dmx-k.on{background:var(--accent-soft)}
+.dmx-k b{color:var(--heading); font-size:.88rem} .dmx-k span{font-size:.78rem; color:var(--muted)} .dmx-k em{font-style:normal; font-size:.74rem; font-weight:700; color:var(--crit)}
+.dmx-f{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:10px} .dmx-f input{flex:1 1 240px; padding:8px 10px; border:1px solid var(--line-2); border-radius:9px; font:inherit; background:var(--surface); color:var(--ink)} .dmx-f .sub{font-size:.8rem}
+.dmx-w{overflow:auto; max-height:60vh; border:1px solid var(--line); border-radius:12px}
+table.dmx{border-collapse:separate; border-spacing:0; width:100%; font-size:.84rem}
+table.dmx thead th{position:sticky; top:0; z-index:2; vertical-align:bottom; padding:8px 6px !important; text-transform:none !important; letter-spacing:0 !important}
+table.dmx thead th span{display:block; max-width:110px; white-space:normal; line-height:1.2}
+table.dmx td{padding:7px 8px; border-bottom:1px solid var(--line)} table.dmx td:first-child{min-width:280px; position:sticky; left:0; background:var(--surface); z-index:1}
+table.dmx thead th:first-child{left:0; z-index:3}
+.dmx-c{text-align:center} .dmx-c i{display:inline-block; width:14px; height:14px; border-radius:50%}
+.dmx-c i.p{background:var(--accent)} .dmx-c i.p.l4{background:var(--crit)} .dmx-c i.p.l3{background:#E07B39} .dmx-c i.p.l2{background:var(--warn)} .dmx-c i.p.l1{background:var(--ok)}
+.dmx-c i.c{border:2px solid var(--muted); box-sizing:border-box}
+.hz-sp{display:flex; flex-direction:column; gap:4px} .hz-sp select{padding:7px 9px; border:1px solid var(--line-2); border-radius:9px; font:inherit; font-weight:600; background:var(--surface); color:var(--heading)} .hz-sp small{font-size:.76rem; color:var(--muted)}
 
 /* ---- identification des risques majeurs ---- */
 .mj-opts{display:flex; flex-wrap:wrap; gap:12px 22px; padding:12px 22px; border-bottom:1px solid var(--line); background:var(--surface-2)}
@@ -10778,9 +10806,9 @@ document.addEventListener("submit", e=>{ const f=e.target; if(!f || !f.dataset |
    ========================================================= */
 const RG_FIELDS = ["typeProcessus","macroProcessus","processusDetail","codeProcessus","activites","taches","acteurs","consequences","impactNiveau","controleN1","controleN2","maitrise","procedures","objectifsProc","refPC2"];
 const RG_COLS = [
-  {k:"typeProcessus", l:"Domaine", w:150, v:o=>o.typeProcessus||o.processus||"", first:1},
-  {k:"macroProcessus", l:"Processus", w:160},
-  {k:"processusDetail", l:"Sous-processus", w:160},
+  {k:"typeProcessus", l:"Domaine", w:150, v:o=>rkPretty(o.typeProcessus||o.processus||""), first:1},
+  {k:"macroProcessus", l:"Processus", w:160, v:o=>rkPretty(o.macroProcessus||"")},
+  {k:"processusDetail", l:"Sous-processus", w:160, v:o=>rkPretty(o.processusDetail||"")},
   {k:"codeProcessus", l:"Code processus", w:110, mono:1},
   {k:"activites", l:"Activités", w:230, long:1},
   {k:"taches", l:"Tâches / sous-tâches", w:230, long:1},
@@ -10842,7 +10870,7 @@ function rkItems(s){ const t=String(s||"").replace(/\r/g,"").trim(); if(!t) retu
   return t.split(/\s*;\s*\n+|\n+|\s+;\s+/).map(x=>x.replace(/\s*;\s*$/,"").trim()).filter(Boolean); }
 function rkVal(s){ const L=rkItems(s); if(!L.length) return '<span class="rk-none">Non renseigné</span>'; return L.length===1 ? `<p>${esc(L[0])}</p>` : `<ul>${L.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`; }
 function rkFiltered(rows){
-  return rows.filter(o=>(!RK.type||rkType(o)===RK.type) && (!RK.imp||norm(rkImp(o))===norm(RK.imp)) && (!RK.mait||(RK.mait==="vide"?!o.maitrise:norm(o.maitrise)===norm(RK.mait))) && (!RK.doc||(RK.doc==="avec"?docsOf(o).length>0:!docsOf(o).length)));
+  return rows.filter(o=>(!RK.type||rkType(o)===RK.type||(Array.isArray(o.domainesAssocies)&&o.domainesAssocies.map(rkPretty).includes(rkPretty(RK.type)))) && (!RK.dir||(Array.isArray(o.directions)&&o.directions.includes(RK.dir))||ownerDir(o)===RK.dir) && (!RK.imp||norm(rkImp(o))===norm(RK.imp)) && (!RK.mait||(RK.mait==="vide"?!o.maitrise:norm(o.maitrise)===norm(RK.mait))) && (!RK.doc||(RK.doc==="avec"?docsOf(o).length>0:!docsOf(o).length)));
 }
 function registreTop(){
   if(!S.risques.length) return "";
@@ -10854,7 +10882,7 @@ function rkChips(label, key, opts){
 }
 function rkCard(o){
   const open = RK_ALL || RK_OPEN.has(o.id), L=level(cur(o)), imp=rkImp(o), m=byId("majeurs",o.majeurId), K=S.controles.filter(k=>k.risqueId===o.id);
-  const proc=[o.macroProcessus, o.processusDetail].filter(Boolean).join(" › ");
+  const proc=[o.macroProcessus, o.processusDetail].filter(Boolean).map(rkPretty).join(" › ");
   const cat=o.categorieDetail||o.categorie||"";
   const impCls = c => { const n=norm(c); return /tres fort|critique|majeur/.test(n)?"p-crit":/fort|eleve/.test(n)?"p-high":/moyen|modere|signif/.test(n)?"p-warn":"p-ok"; };
   const kv=(k,v)=>`<dt>${k}</dt><dd>${v}</dd>`;
@@ -10868,7 +10896,7 @@ function rkCard(o){
     </button>
     ${open?`<div class="rk-b">
       <section class="rk-col sx-proc"><h3><span class="rk-ic">${svg('<rect x="4" y="4" width="16" height="16" rx="3" fill="currentColor" fill-opacity=".28" stroke="none"/><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 12.5h8M8 16h5"/>',15)}</span>Processus</h3>
-        <dl class="kv">${kv("Domaine", esc(o.typeProcessus||o.processus||"—"))}${kv("Processus", esc(o.macroProcessus||"—"))}${kv("Sous-processus", esc(o.processusDetail||"—"))}${kv("Code processus", o.codeProcessus?`<span class="mono">${esc(o.codeProcessus)}</span>`:"—")}${kv("Activités", rkVal(o.activites))}${kv("Tâches / sous-tâches", rkVal(o.taches))}${kv("Acteurs en charge", rkVal(o.acteurs))}</dl></section>
+        <dl class="kv">${kv("Domaine", esc(rkPretty(o.typeProcessus||o.processus||"")||"—"))}${(o.domainesAssocies||[]).length?kv("Domaines associés", esc(o.domainesAssocies.join(", "))):""}${kv("Processus", esc(rkPretty(o.macroProcessus||"")||"—"))}${kv("Sous-processus", esc(rkPretty(o.processusDetail||"")||"—"))}${kv("Directions concernées", esc([ownerDir(o)?ownerDir(o)+" (porteuse)":"", ...(o.directions||[]).filter(d=>d!==ownerDir(o))].filter(Boolean).join(", ")||"—"))}${kv("Code processus", o.codeProcessus?`<span class="mono">${esc(o.codeProcessus)}</span>`:"—")}${kv("Activités", rkVal(o.activites))}${kv("Tâches / sous-tâches", rkVal(o.taches))}${kv("Acteurs en charge", rkVal(o.acteurs))}</dl></section>
       <section class="rk-col sx-risk"><h3><span class="rk-ic">${svg('<path d="M12 3l9 16H3z" fill="currentColor" fill-opacity=".28" stroke="none"/><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 16.5v.01"/>',15)}</span>Risque</h3>
         <dl class="kv">${kv("Causes et scénarios", rkVal(o.description))}${kv("Catégorie de risque", esc(cat||"—"))}${kv("Conséquences directes", rkVal(o.consequences))}${kv("Impact", imp?`<span class="pill ${impCls(imp)}">${esc(imp)}</span>`:"—")}${kv("Criticité", `<span class="rk-crit">${scoreChip(inh(o))}${res(o)?`<span class="rg-arrow">→</span>${scoreChip(res(o))}`:""}</span> <span class="rk-sm">${L?L.n.toLowerCase():"non coté"}</span>`)}</dl></section>
       <section class="rk-col sx-ctl"><h3><span class="rk-ic">${svg('<path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z" fill="currentColor" fill-opacity=".28" stroke="none"/><path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',15)}</span>Dispositif de maîtrise</h3>
@@ -13208,6 +13236,152 @@ const _e8r7 = render; render = function(){ _e8r7(); try{ cplBtnPass(); }catch(_)
 /* la mise en page épurée se réapplique à chaque redessin de la page, quel qu'en soit le chemin */
 (function(){ const m=document.getElementById("main"); if(!m || !window.MutationObserver) return; let q=0;
   new MutationObserver(()=>{ if(q) return; q=requestAnimationFrame(()=>{ q=0; try{ cxPass(); sugBtnPass(); cplBtnPass(); rkdPass(); lexPass(); }catch(_){} }); }).observe(m, {childList:true}); })();
+/* =========================================================
+   Itération 4 : référentiel de domaines, directions concernées, écriture uniforme, doublons, vue par direction
+   ========================================================= */
+const DOMAINES=["Gouvernance et pilotage","Stratégie","Achats","Ventes et relation client","Marketing et communication","Comptabilité","Trésorerie et financement","Fiscalité","Contrôle de gestion","Paie","Ressources humaines","Santé et sécurité au travail","Juridique","Conformité","RGPD et protection des données","Lutte contre la corruption","Systèmes d'information","Cybersécurité","Production et exploitation","Maintenance","Logistique et stocks","Qualité","Immobilier et services généraux","Projets et investissements","RSE et environnement","Continuité d'activité"];
+const DOM_SYN={"rh":"Ressources humaines","paie & rh":"Ressources humaines","paie et rh":"Ressources humaines","ressources humaines":"Ressources humaines","gestion du personnel":"Ressources humaines","paie":"Paie","juridique":"Juridique","conformite & juridique":"Juridique","conformite et juridique":"Juridique","conformite":"Conformité","rgpd":"RGPD et protection des données","protection des donnees":"RGPD et protection des données","comptabilite":"Comptabilité","cloture comptable":"Comptabilité","comptabilite generale":"Comptabilité","immobilisations":"Comptabilité","tresorerie":"Trésorerie et financement","finance":"Trésorerie et financement","achats":"Achats","achat":"Achats","ventes":"Ventes et relation client","vente":"Ventes et relation client","commercial":"Ventes et relation client","systemes d'information":"Systèmes d'information","systeme d'information":"Systèmes d'information","informatique":"Systèmes d'information","si":"Systèmes d'information","dsi":"Systèmes d'information","cybersecurite":"Cybersécurité","stocks":"Logistique et stocks","logistique":"Logistique et stocks","production":"Production et exploitation","exploitation":"Production et exploitation","gouvernance":"Gouvernance et pilotage","rse":"RSE et environnement","environnement":"RSE et environnement","qualite":"Qualité","maintenance":"Maintenance","fiscalite":"Fiscalité","controle de gestion":"Contrôle de gestion","strategie":"Stratégie","projets":"Projets et investissements"};
+const DOM_KW=[[/rgpd|donnees personnelles|cnil|vie privee/,"RGPD et protection des données"],[/corruption|sapin|cadeau|conflit d.interets|trafic d.influence/,"Lutte contre la corruption"],[/cyber|rancon|ransom|phishing|hameconn|piratage|intrusion|malveillan/,"Cybersécurité"],[/fiscal|\btva\b|impot|douane/,"Fiscalité"],[/controle de gestion|budget|reporting de gestion|prevision/,"Contrôle de gestion"],[/paie|salaire|bulletin/,"Paie"],[/accident|chantier|securite des personnes|\bepi\b|habilitation electrique|sante au travail|penibilite/,"Santé et sécurité au travail"],[/recrut|competence|formation|turnover|absenteisme|social|salarie|personnel/,"Ressources humaines"],[/qualite|non.?conformite produit|reclamation/,"Qualité"],[/maintenance|entretien|infrastructure|voie|ouvrage|equipement/,"Maintenance"],[/locaux|batiment|immobilier|services generaux|vehicule|flotte/,"Immobilier et services généraux"],[/environnement|carbone|dechet|\brse\b|csrd|pollution/,"RSE et environnement"],[/projet|investissement|capex/,"Projets et investissements"],[/communication|marketing|image|reputation|marque|presse/,"Marketing et communication"],[/continuite|\bpca\b|sinistre|crise|incendie|inondation|pandemie/,"Continuité d'activité"],[/strateg|concurren|marche/,"Stratégie"],[/achat|fournisseur|sous.?trait|commande|appel d.offres/,"Achats"],[/client|vente|chiffre d.affaires|devis|contrat commercial|recouvrement/,"Ventes et relation client"],[/tresorerie|paiement|virement|\brib\b|banque|liquidit|caisse|especes/,"Trésorerie et financement"],[/comptab|cloture|ecriture|immobilisation|etats financiers|provision/,"Comptabilité"],[/stock|inventaire|logistique|transport|livraison|entrepot/,"Logistique et stocks"],[/production|exploitation|fabrication|circulation|operation/,"Production et exploitation"],[/informati|logiciel|application|\berp\b|acces|sauvegarde|serveur|reseau/,"Systèmes d'information"],[/reglement|conformit|juridique|contentieux|litige|\bloi\b|sanction/,"Juridique"],[/gouvernance|delegation|pilotage|direction generale/,"Gouvernance et pilotage"]];
+const isDirection = v => /^(direction|dir\.?|departement|dpt|pole)\b/i.test(norm(v||"").trim());
+function domGuess(o){ for(const txt of [o.titre, [o.titre,o.processusDetail,o.macroProcessus].join(" "), [o.titre,o.description,o.macroProcessus,o.processusDetail,o.categorie].join(" ")]){ const n=norm(txt||""); const h=DOM_KW.find(([re])=>re.test(n)); if(h) return h[1]; } return ""; }
+function domTarget(v){ const k=hzKey(v); return DOM_SYN[k] || DOMAINES.find(d=>hzKey(d)===k) || rkPretty(v); }
+function dirsOf(o){ return Array.isArray(o.directions)?o.directions:[]; }
+function assocOf(o){ return Array.isArray(o.domainesAssocies)?o.domainesAssocies:[]; }
+function ownerDir(o){ const m=o.proprietaire && S.equipe.find(x=>norm(x.nom)===norm(o.proprietaire)); return m&&m.direction?rkPretty(m.direction):""; }
+function allDirections(){ const D=new Set(); S.equipe.forEach(m=>{ if(m.direction) D.add(rkPretty(m.direction)); }); S.risques.forEach(o=>{ dirsOf(o).forEach(d=>D.add(d)); const t=o.typeProcessus; if(t && isDirection(t)) D.add(rkPretty(t)); }); return [...D].sort((a,b)=>a.localeCompare(b,"fr")); }
+function allDomains(){ const D=new Set(DOMAINES); S.risques.forEach(o=>{ const t=o.typeProcessus; if(t && !isDirection(t)) D.add(rkPretty(t)); assocOf(o).forEach(d=>D.add(d)); }); return [...D].sort((a,b)=>a.localeCompare(b,"fr")); }
+
+/* ---------- harmonisation, deuxième version : domaines, directions, écriture ---------- */
+hzScan = function(){
+  const R=S.risques; const C={};
+  R.forEach(o=>{ const v=(o.typeProcessus||"").trim(), ref=!v&&o.processus?o.processus.trim():""; const val=v||ref; if(!val || isDirection(val)) return; const k=val+"|"+(v?"t":"r"); C[k]=C[k]||{v:val, n:0, src:v?"type":"ref"}; C[k].n++; });
+  const by={}; Object.values(C).forEach(it=>{ const g=domTarget(it.v); (by[g]=by[g]||[]).push(it); });
+  return Object.entries(by).map(([target,M])=>{ const keys=new Set(M.map(m=>m.v+"|"+(m.src==="type"?"t":"r"))); const L=S.risques.filter(o=>{ const v=(o.typeProcessus||"").trim(), ref=!v&&o.processus?o.processus.trim():""; return keys.has(v?v+"|t":ref?ref+"|r":""); });
+    const inRef=DOMAINES.includes(target); const prev={}; L.forEach(o=>{ const g=domGuess(o)||target; prev[g]=(prev[g]||0)+1; }); const canSplit=!inRef && L.some(o=>domGuess(o));
+    const need = M.length>1 || canSplit || M.some(m=>m.src==="ref" || m.v!==target); return need?{target, members:M.sort((a,b)=>b.n-a.n), on:true, n:M.reduce((s,m)=>s+m.n,0), canSplit, split:canSplit, prev, L}:null; }).filter(Boolean).sort((a,b)=>b.members.length-a.members.length||b.n-a.n);
+};
+function hzDirScan(){ const G={}; S.risques.forEach(o=>{ const v=(o.typeProcessus||"").trim(); if(!v || !isDirection(v)) return; const d=rkPretty(v); (G[d]=G[d]||[]).push(o); });
+  return Object.entries(G).map(([dir,L])=>{ const prev={}; L.forEach(o=>{ const g=domGuess(o)||""; prev[g]=(prev[g]||0)+1; }); return {dir, L, prev, on:true}; }).sort((a,b)=>b.L.length-a.L.length); }
+function hzCaseScan(){ const V=new Set(); S.risques.concat(S.controles).forEach(o=>["macroProcessus","processusDetail"].forEach(k=>{ const v=o[k]; if(v && rkPretty(v)!==v) V.add(v); })); return [...V]; }
+hzPanel = function(){
+  if(!HZ) HZ={G:hzScan(), D:hzDirScan(), C:hzCaseScan(), caseOn:true};
+  const {G,D,C}=HZ; const nG=G.filter(g=>g.on).reduce((s,g)=>s+g.n,0), nD=D.filter(d=>d.on).reduce((s,d)=>s+d.L.length,0);
+  const prevTxt=p=>Object.entries(p).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`${k?esc(k):"<em>à classer</em>"} ${n}`).join(" · ");
+  panel(`<div class="xp-head"><div><div class="eyebrow">Registre des risques</div><h2>Affiner le registre</h2></div><button class="btn ghost" data-close-ov aria-label="Fermer">✕</button></div>
+    <div class="xp-body">
+      <p class="sub" style="margin:0 0 16px">Vigie s'appuie sur un référentiel de ${DOMAINES.length} domaines (dont RGPD, cybersécurité, lutte contre la corruption…), garde les directions à part et écrit tout de la même façon : une majuscule au début, les sigles en capitales (RH, RGPD, SI).</p>
+      ${D.length?`<h3 class="hz-h">Directions utilisées comme domaines <span>${D.length}</span></h3><p class="sub hz-s">Une direction n'est pas un domaine. Elle passe dans « Directions concernées », et chaque risque reçoit le domaine qui correspond à son contenu.</p>
+      <div class="hz-l">${D.map((d,i)=>`<div class="hz-g ${d.on?"on":""}"><label class="hz-ck"><input type="checkbox" data-hzd-on="${i}" ${d.on?"checked":""} aria-label="Traiter cette direction"></label><div class="hz-m"><span class="hz-v">${esc(d.dir)}<small>${d.L.length} risques</small></span></div><span class="hz-ar" aria-hidden="true">→</span><span class="hz-p">${prevTxt(d.prev)}</span></div>`).join("")}</div>`:""}
+      ${G.length?`<h3 class="hz-h">Domaines à regrouper ou renommer <span>${G.length}</span></h3><div class="hz-l">${G.map((g,i)=>`<div class="hz-g ${g.on?"on":""}"><label class="hz-ck"><input type="checkbox" data-hz-on="${i}" ${g.on?"checked":""} aria-label="Appliquer ce regroupement"></label>
+        <div class="hz-m">${g.members.map(m=>`<span class="hz-v">${esc(m.v)}<small>${m.n}${m.src==="ref"?" · sans domaine":""}</small></span>`).join("")}</div>
+        <span class="hz-ar" aria-hidden="true">→</span>${g.canSplit?`<span class="hz-sp"><select data-hz-mode="${i}" aria-label="Que faire de ce domaine ?"><option value="split" ${g.split?"selected":""}>Répartir dans le référentiel</option><option value="keep" ${g.split?"":"selected"}>Garder un seul domaine</option></select>${g.split?`<small>${Object.entries(g.prev).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`${esc(k)} ${n}`).join(" · ")}</small>`:`<input class="hz-t" type="text" value="${esc(g.target)}" data-hz-t="${i}" aria-label="Domaine à garder" list="hzDL">`}</span>`:`<input class="hz-t" type="text" value="${esc(g.target)}" data-hz-t="${i}" aria-label="Domaine à garder" list="hzDL">`}</div>`).join("")}</div>`:""}
+      <datalist id="hzDL">${allDomains().map(v=>`<option value="${esc(v)}">`).join("")}</datalist>
+      ${C.length?`<h3 class="hz-h">Écriture des processus et sous-processus <span>${C.length}</span></h3><label class="hz-case"><input type="checkbox" data-hz-case ${HZ.caseOn?"checked":""}><span>Écrire avec une majuscule au début seulement : ${C.slice(0,3).map(v=>`« ${esc(v)} » → « ${esc(rkPretty(v))} »`).join(", ")}${C.length>3?"…":""}</span></label>`:""}
+      ${!D.length&&!G.length&&!C.length?`<p><b>Le registre est déjà propre.</b> Domaines, directions et écriture sont harmonisés.</p>`:""}
+    </div>
+    <div class="xp-foot"><span class="sub">Tout s'annule en un clic.${typeof samplerP!=="undefined"?" Les risques « à classer » sont confiés à Claude.":""}</span><span class="actions-row"><button class="btn" data-close-ov>Annuler</button>${D.length||G.length||C.length?`<button class="btn primary" data-hz-go>Affiner ${nG+nD} risque${nG+nD>1?"s":""}${C.length&&HZ.caseOn?` et ${C.length} libellé${C.length>1?"s":""}`:""}</button>`:""}</span></div>`, "wide");
+};
+hzApply = async function(){
+  const done=[]; const up=async(col,o,patch)=>{ const prev={}; Object.keys(patch).forEach(k=>prev[k]=o[k]??""); await W.update(col,o.id,{...patch, modifieLe:nowIso()}); done.push({t:`${o.ref||""} mis à jour`, undo:()=>W.update(col,o.id,prev)}); };
+  E8APPLY=true;
+  try{
+    /* 1. directions → directions concernées + domaine déduit */
+    const D=(HZ.D||[]).filter(d=>d.on); let todo=[];
+    for(const d of D) for(const o of d.L){ const g=domGuess(o); if(g) await up("risques", o, {typeProcessus:g, directions:[...new Set([...dirsOf(o), d.dir])]}); else todo.push({o, dir:d.dir}); }
+    if(todo.length){ let map={}; try{ const sample = typeof samplerP!=="undefined" ? await samplerP : null; if(sample && sample.json){ for(let i=0;i<todo.length;i+=60){ const B=todo.slice(i,i+60); const r=await sample.json(`Classe chaque risque dans UN domaine de cette liste : ${DOMAINES.join(" | ")}. Réponds en JSON {"id":"domaine"}.\n${JSON.stringify(B.map(x=>({id:x.o.id, titre:x.o.titre, description:String(x.o.description||"").slice(0,160)})))}`, {modelTier:"quick"}); if(r && typeof r==="object") Object.assign(map, r); } } }catch(_){}
+      for(const x of todo){ const g=DOMAINES.includes(map[x.o.id])?map[x.o.id]:""; await up("risques", x.o, {typeProcessus:g, directions:[...new Set([...dirsOf(x.o), x.dir])]}); } }
+    /* 2. regroupements de domaines */
+    for(const g of (HZ.G||[]).filter(g=>g.on && g.split)){ for(const o of g.L){ const d=domGuess(o)||rkPretty(g.target); if(o.typeProcessus!==d) await up("risques", o, {typeProcessus:d}); } }
+    for(const g of (HZ.G||[]).filter(g=>g.on && !g.split && String(g.target).trim())){ const tgt=String(g.target).trim(); const keys=new Set(g.members.map(m=>m.v+"|"+(m.src==="type"?"t":"r")));
+      for(const o of S.risques){ const v=(o.typeProcessus||"").trim(), ref=!v&&o.processus?o.processus.trim():""; const k=v?v+"|t":ref?ref+"|r":""; if(k && keys.has(k) && v!==tgt) await up("risques", o, {typeProcessus:tgt}); } }
+    /* 3. écriture */
+    if(HZ.caseOn && (HZ.C||[]).length){ for(const col of ["risques","controles"]) for(const o of S[col]){ const p={}; ["macroProcessus","processusDetail"].forEach(k=>{ if(o[k] && rkPretty(o[k])!==o[k]) p[k]=rkPretty(o[k]); }); if(Object.keys(p).length) await up(col, o, p); } }
+  } finally{ setTimeout(()=>E8APPLY=false,500); }
+  HZ=null; closeOverlay(); E8CACHE=null;
+  if(done.length){ const j={le:new Date(), items:done}; e8jrPush(j); logHist("risques","",{titre:`Affinage du registre (${done.length} mises à jour)`},"modification"); toastUndo(`Registre affiné : ${done.length} mises à jour`, ()=>e8undoPass(j)); argosMood("happy",2000); }
+  RK.type=""; render();
+};
+document.addEventListener("change", e=>{ const t=e.target; if(!(t instanceof Element) || !HZ) return;
+  if(t.matches("[data-hzd-on]")){ HZ.D[+t.dataset.hzdOn].on=t.checked; hzPanel(); }
+  if(t.matches("[data-hz-case]")){ HZ.caseOn=t.checked; hzPanel(); }
+  if(t.matches("[data-hz-mode]")){ HZ.G[+t.dataset.hzMode].split=t.value==="split"; hzPanel(); } }, true);
+E8RULES.forEach(r=>{ if(r.id==="hztypes"){ r.lib="Affiner le registre"; r.scan=function(){ const G=hzScan(), D=hzDirScan(), C=hzCaseScan(); const n=G.length+D.length+(C.length?1:0); return n?[{col:"", oid:"hz", ref:"Registre", t:`Registre à affiner : ${[D.length?`${D.length} direction${D.length>1?"s":""} utilisée${D.length>1?"s":""} comme domaine`:"",G.length?`${G.length} domaine${G.length>1?"s":""} à regrouper`:"",C.length?`${C.length} libellé${C.length>1?"s":""} à réécrire`:""].filter(Boolean).join(", ")}`, d:"Domaines du référentiel, directions à part, écriture uniforme.", fixL:"Affiner", panel:()=>{ HZ=null; hzPanel(); }, go:()=>{ HZ=null; hzPanel(); }}]:[]; }; } });
+
+/* ---------- fiche : domaine du référentiel, domaines associés, directions concernées ---------- */
+function domDrawer(){
+  if(!drawer || drawer.col!=="risques") return; const body=document.querySelector("#drawerHost .drawer .body"); if(!body) return;
+  const sel=document.getElementById("f_typeProcessus");
+  if(sel && sel.tagName==="SELECT" && !sel.dataset.dom){ sel.dataset.dom="1"; const have=new Set([...sel.options].map(o=>o.value)); const g=document.createElement("optgroup"); g.label="Référentiel Vigie"; DOMAINES.filter(d=>!have.has(d)).forEach(d=>{ const o=document.createElement("option"); o.value=d; o.textContent=d; g.appendChild(o); }); if(g.children.length){ const plus=[...sel.options].find(o=>/nouveau|autre/i.test(o.textContent) && o.value!==""); if(plus) sel.insertBefore(g, plus); else sel.appendChild(g); } [...sel.options].forEach(o=>{ if(o.value && !DOMAINES.includes(o.value) && isDirection(o.value)) o.textContent=rkPretty(o.value)+" (direction : à reclasser)"; }); }
+  if(body.querySelector(".dm8")) { dmPaint(); return; }
+  const anchor=(sel&&sel.closest(".field")) || body.querySelector("#f_macroProcessus")?.closest(".field"); if(!anchor) return;
+  const box=document.createElement("div"); box.className="dm8"; anchor.after(box); dmPaint();
+}
+function dmPaint(){ const box=document.querySelector("#drawerHost .dm8"); if(!box || !drawer) return; const d=drawer.draft; const A=assocOf(d), Dr=dirsOf(d); const main=document.getElementById("f_typeProcessus")?.value||d.typeProcessus||""; const od=ownerDir({proprietaire:document.getElementById("f_proprietaire")?.value||d.proprietaire});
+  const chips=(L,on,key)=>L.map(v=>`<button type="button" class="dm8-c ${on.includes(v)?"on":""}" data-dm8="${key}" data-v="${esc(v)}" aria-pressed="${on.includes(v)}">${esc(v)}</button>`).join("");
+  const domL=[...new Set([...A, ...allDomains()])].filter(x=>x!==main); const dirL=[...new Set([...Dr, ...allDirections()])];
+  box.innerHTML=`<div class="dm8-r"><span class="dm8-l">Domaines associés <em>si le risque touche aussi d'autres domaines</em></span><div class="dm8-w">${A.length?chips(A,A,"a"):""}<details class="dm8-more"><summary>${A.length?"Modifier":"Ajouter un domaine associé"}</summary><div class="dm8-w">${chips(domL.filter(x=>!A.includes(x)),A,"a")}</div></details></div></div>
+    <div class="dm8-r"><span class="dm8-l">Directions concernées <em>${od?`porteuse : ${esc(od)} (direction du propriétaire)`:"la direction porteuse est celle du propriétaire"}</em></span><div class="dm8-w">${chips(dirL,Dr,"d")}<span class="dm8-add"><input type="text" placeholder="Autre direction…" data-dm8-new aria-label="Ajouter une direction"></span></div></div>`; }
+document.addEventListener("click", e=>{ const b=e.target instanceof Element && e.target.closest("[data-dm8]"); if(!b || !drawer) return; e.stopPropagation(); const k=b.dataset.dm8==="a"?"domainesAssocies":"directions"; const v=b.dataset.v; const L=new Set(drawer.draft[k]||[]); L.has(v)?L.delete(v):L.add(v); drawer.draft[k]=[...L]; const open=b.closest("details")?.open; dmPaint(); if(open){ const dd=document.querySelector("#drawerHost .dm8-more"); if(dd) dd.open=true; } }, true);
+document.addEventListener("keydown", e=>{ const t=e.target; if(!(t instanceof Element) || !t.matches("[data-dm8-new]") || e.key!=="Enter") return; e.preventDefault(); const v=rkPretty(t.value.trim()); if(!v) return; const L=new Set(drawer.draft.directions||[]); L.add(v); drawer.draft.directions=[...L]; dmPaint(); });
+document.addEventListener("change", e=>{ const t=e.target; if(t instanceof Element && drawer && drawer.col==="risques" && ["f_typeProcessus","f_proprietaire"].includes(t.id)) setTimeout(dmPaint,40); });
+const _e8pd7 = paintDrawer; paintDrawer = function(){ _e8pd7(); try{ domDrawer(); }catch(err){ console.warn(err); } };
+
+/* ---------- registre : filtre par direction, étiquettes sur les cartes ---------- */
+RK.dir = RK.dir || "";
+const _rkdPass1 = rkdPass;
+rkdPass = function(){ _rkdPass1(); const bar=document.querySelector("#main .rkd"); if(!bar || bar.querySelector("[data-rkdir]")) return;
+  const D=allDirections();
+  const cnt=d=>S.risques.filter(o=>dirsOf(o).includes(d) || ownerDir(o)===d).length;
+  const w=document.createElement("span"); w.className="rkd-w"; const open=RKD.open==="dir";
+  w.innerHTML=`<button type="button" class="rkd-b ${RK.dir?"on":""}" data-rkdir aria-expanded="${open}"><span class="rkd-l">Direction</span><b>${esc(RK.dir||"Toutes")}</b>${RK.dir?`<span class="rkd-x" data-rkdir-x role="button" aria-label="Retirer ce filtre">✕</span>`:svg('<path d="M6 9l6 6 6-6"/>',14,2.4)}</button>${open?`<div class="rkd-p"><div class="rkd-o">${["",...D].map(d=>`<button type="button" class="rkd-i ${RK.dir===d?"on":""}" data-rkdir-o="${esc(d)}"><span class="rkd-c">${RK.dir===d?svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>',14,2.6):""}</span><span class="rkd-t">${d?esc(d):"Toutes"}</span><span></span><small>${d?cnt(d):""}</small></button>`).join("")||""}${D.length?"":`<p class="sub" style="padding:8px 10px;margin:0">Aucune direction renseignée pour l'instant.</p>`}</div></div>`:""}`;
+  const first=bar.querySelector(".rkd-w"); if(first) first.after(w); else bar.prepend(w);
+  const vx=document.createElement("button"); vx.type="button"; vx.className="rkd-vx"; vx.dataset.dmx="1"; vx.innerHTML=`${svg('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/>',15,2)}Vue par direction`; bar.appendChild(vx);
+  const n=hzScan().length+hzDirScan().length+(hzCaseScan().length?1:0); bar.querySelector(".rkd-hz")?.remove(); if(n && canWrite){ const b=document.createElement("button"); b.type="button"; b.className="rkd-hz"; b.dataset.hzOpen="1"; b.innerHTML=`${svg('<path d="M12 3c.6 4.2 2.8 6.4 7 7-4.2.6-6.4 2.8-7 7-.6-4.2-2.8-6.4-7-7 4.2-.6 6.4-2.8 7-7z"/>',15,2)}Affiner le registre <span>${n}</span>`; bar.insertBefore(b, vx); }
+  rkTags(); };
+document.addEventListener("click", e=>{ const t=e.target; if(!(t instanceof Element)) return; let x;
+  if((x=t.closest("[data-rkdir-x]"))){ e.stopPropagation(); RK.dir=""; RKD.open=null; render(); return; }
+  if((x=t.closest("[data-rkdir]"))){ e.stopPropagation(); RKD.open = RKD.open==="dir"?null:"dir"; rkdRefresh(); return; }
+  if((x=t.closest("[data-rkdir-o]"))){ e.stopPropagation(); RK.dir=x.dataset.rkdirO; RKD.open=null; render(); return; }
+  if(t.closest("[data-dmx]")){ e.stopPropagation(); dmxPanel(); return; } }, true);
+function rkTags(){ document.querySelectorAll("#main .rk-h[data-rk-toggle]").forEach(h=>{ if(h.dataset.tg) return; h.dataset.tg="1"; const o=byId("risques",h.dataset.rkToggle); if(!o) return; const A=assocOf(o), D=dirsOf(o); if(!A.length && !D.length) return; const sm=h.querySelector(".rk-t small"); if(sm) sm.insertAdjacentHTML("afterend", `<span class="rk-tg">${A.map(a=>`<i class="a">${esc(a)}</i>`).join("")}${D.map(d=>`<i class="d">${esc(d)}</i>`).join("")}</span>`); }); }
+
+/* ---------- vue croisée Risques × Directions ---------- */
+const DMX={dir:"", q:""};
+function dmxPanel(){
+  const D=allDirections(); const R=S.risques.slice().sort((a,b)=>cur(b)-cur(a));
+  const role=(o,d)=> ownerDir(o)===d ? "p" : dirsOf(o).includes(d) ? "c" : "";
+  const rows=R.filter(o=>(!DMX.dir || role(o,DMX.dir)) && (!DMX.q || norm(o.ref+" "+o.titre).includes(norm(DMX.q))));
+  const sum=D.map(d=>{ const P=R.filter(o=>role(o,d)==="p"), C=R.filter(o=>role(o,d)==="c"); return {d, p:P.length, c:C.length, crit:P.concat(C).filter(o=>cur(o)>=15).length}; });
+  const lv=o=>{ const L=level(cur(o)); return L?L.c:0; };
+  panel(`<div class="xp-head"><div><div class="eyebrow">Registre des risques</div><h2>Risques par direction</h2></div><button class="btn ghost" data-close-ov aria-label="Fermer">✕</button></div>
+    <div class="xp-body">${D.length?`<div class="dmx-s">${sum.map(s=>`<button type="button" class="dmx-k ${DMX.dir===s.d?"on":""}" data-dmx-d="${esc(s.d)}"><b>${esc(s.d)}</b><span>${s.p} porté${s.p>1?"s":""} · ${s.c} en contribution</span>${s.crit?`<em>${s.crit} critique${s.crit>1?"s":""}</em>`:""}</button>`).join("")}</div>
+      <div class="dmx-f"><input type="search" placeholder="Filtrer les risques…" value="${esc(DMX.q)}" data-dmx-q aria-label="Filtrer les risques">${DMX.dir?`<button class="linkbtn" data-dmx-d="">Toutes les directions</button>`:""}<span class="sub">● porteur (direction du propriétaire) · ○ contributeur</span></div>
+      <div class="dmx-w"><table class="dmx"><thead><tr><th>Risque</th><th>Criticité</th>${D.map(d=>`<th title="${esc(d)}"><span>${esc(d)}</span></th>`).join("")}</tr></thead><tbody>${rows.slice(0,200).map(o=>`<tr><td><button class="linkbtn" data-dmx-o="${o.id}">${esc(o.ref||"")} ${esc(o.titre)}</button></td><td>${cur(o)?scoreChip(cur(o)):"—"}</td>${D.map(d=>{ const r=role(o,d); return `<td class="dmx-c">${r==="p"?`<i class="p l${lv(o)}" title="Porteur"></i>`:r==="c"?`<i class="c" title="Contributeur"></i>`:""}</td>`; }).join("")}</tr>`).join("")}</tbody></table></div>`
+      :`<div class="sug-run">${arSvg(56)}<p><b>Aucune direction renseignée pour l'instant.</b></p><p class="sub">Renseignez la direction des membres de l'équipe et les « Directions concernées » des risques, ou utilisez « Affiner le registre » pour reclasser les directions utilisées comme domaines.</p></div>`}</div>
+    <div class="xp-foot"><span class="sub">${rows.length} risque${rows.length>1?"s":""}${rows.length>200?" (200 premiers affichés)":""}</span><button class="btn primary" data-close-ov>Fermer</button></div>`, "wide");
+}
+document.addEventListener("click", e=>{ const t=e.target; if(!(t instanceof Element)) return; let x;
+  if((x=t.closest("[data-dmx-d]"))){ e.stopPropagation(); DMX.dir = DMX.dir===x.dataset.dmxD?"":x.dataset.dmxD; dmxPanel(); return; }
+  if((x=t.closest("[data-dmx-o]"))){ e.stopPropagation(); closeOverlay(); openDrawer("risques", x.dataset.dmxO); return; } }, true);
+document.addEventListener("input", e=>{ const t=e.target; if(t instanceof Element && t.matches("[data-dmx-q]")){ DMX.q=t.value; const pos=t.selectionStart; dmxPanel(); const i=document.querySelector("[data-dmx-q]"); if(i){ i.focus(); i.setSelectionRange(pos,pos); } } });
+
+/* ---------- détection : doublons entre domaines, directions citées ---------- */
+function dupScan(){ const G={}; S.risques.forEach(o=>{ const k=norm(o.titre||"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim(); if(k.length<8) return; (G[k]=G[k]||[]).push(o); }); return Object.values(G).filter(L=>L.length>1); }
+async function dupMerge(L){ const keep=L.slice().sort((a,b)=>S.controles.filter(k=>k.risqueId===b.id).length-S.controles.filter(k=>k.risqueId===a.id).length)[0]; const others=L.filter(o=>o!==keep); const done=[]; E8APPLY=true;
+  try{ const assoc=new Set(assocOf(keep)), dirs=new Set(dirsOf(keep)); others.forEach(o=>{ const t=o.typeProcessus; if(t && t!==keep.typeProcessus){ if(isDirection(t)) dirs.add(rkPretty(t)); else assoc.add(rkPretty(t)); } assocOf(o).forEach(a=>assoc.add(a)); dirsOf(o).forEach(d=>dirs.add(d)); });
+    done.push(await e8upd("risques", keep.id, {domainesAssocies:[...assoc].filter(a=>a!==keep.typeProcessus), directions:[...dirs]}));
+    for(const o of others){ for(const col of ["controles","actions","incidents","kri"]) for(const x of (S[col]||[]).filter(x=>x.risqueId===o.id)){ await W.update(col, x.id, {risqueId:keep.id}); done.push({t:"relié", undo:()=>W.update(col,x.id,{risqueId:o.id})}); }
+      const {id:_i, ...data}=o; await W.del("risques", o.id); done.push({t:`${o.ref} fusionné dans ${keep.ref}`, undo:()=>W.set("risques", o.id, data)}); } }
+  finally{ setTimeout(()=>E8APPLY=false,500); }
+  const j={le:new Date(), items:done}; e8jrPush(j); toastUndo(`${others.length+1} risques fusionnés en ${keep.ref}`, ()=>e8undoPass(j)); E8CACHE=null; render(); }
+E8RULES.push({id:"doublons", lvl:2, auto:false, lib:"Fusionner les risques en double", scan(){ return dupScan().map(L=>({col:"risques", oid:L[0].id, ref:L.map(o=>o.ref).join(", "), t:`Même risque dans ${L.length} domaines : ${L[0].titre}`, d:`${L.map(o=>`${o.ref} (${rkPretty(o.typeProcessus||o.processus||"sans domaine")})`).join(", ")}. Vigie peut en faire un seul risque, avec des domaines associés ; contrôles et actions sont reliés au risque conservé.`, fixL:"Fusionner", fix:async()=>{ await dupMerge(L); return null; }})); }});
+E8RULES.push({id:"dircite", lvl:3, auto:false, lib:"Ajouter les directions citées dans le risque", scan(){ const D=allDirections(); if(!D.length) return []; return S.risques.map(o=>{ const n=norm([o.titre,o.description,o.acteurs].join(" ")); const add=D.filter(d=>{ const k=norm(d).replace(/^direction (de la |du |des |de l.|de )?/,""); return k.length>3 && n.includes(k) && !dirsOf(o).includes(d) && ownerDir(o)!==d; }); return add.length?{col:"risques", oid:o.id, ref:o.ref, t:`Directions citées : ${o.titre}`, d:`Le risque mentionne ${add.join(", ")} : les ajouter aux directions concernées ?`, fixL:"Ajouter", fix:()=>e8upd("risques", o.id, {directions:[...dirsOf(o), ...add]})}:null; }).filter(Boolean); }});
+LEX["domaine"]="Le grand domaine d'activité où se situe le risque (Achats, Paie, RGPD…). Ce n'est pas une direction.";
+LEX["direction"]="Une entité de l'organisation. La direction porteuse est celle du propriétaire du risque ; les autres sont contributrices.";
+const _e8pi4 = paletteIndex; paletteIndex = function(){ const o=_e8pi4(); o.unshift({g:"Commandes", t:"Risques par direction", s:"Vue croisée risques × directions", ic:"risques", run:()=>dmxPanel()}); return o; };
+const _arParse4 = arParse; arParse = function(q){ const n=norm(q); if(/par direction|risques? de la direction|vue croisee/.test(n)) return {cmd:"dmx"}; if(/affin|referentiel|majuscule|capitale/.test(n)) return {cmd:"hz"}; if(/doublon|fusionn/.test(n)) return {cmd:"dup"}; return _arParse4(q); };
+const _arBuild4 = arBuild; arBuild = function(c){ if(c&&c.cmd==="dmx") return {lib:"Risques par direction", now:()=>dmxPanel()}; if(c&&c.cmd==="hz") return {lib:"Affiner le registre", now:()=>{ HZ=null; hzPanel(); }}; if(c&&c.cmd==="dup") return {lib:"Fusionner les doublons", now:()=>{ E8AF.f="revoir"; go("afaire"); }}; return _arBuild4(c); };
+
 try{ renderNav(); }catch(_){}
 /* ---------- fin 8.0 ---------- */
 

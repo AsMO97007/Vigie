@@ -126,6 +126,18 @@ Vigie suit le processus de contrôle en cinq étapes. Il est affiché en haut de
 
 **Grille de cotation des risques.** Sous chaque échelle de probabilité et d'impact s'affiche la définition du niveau choisi, par exemple « 4 · Plusieurs fois par an ». Une mini-matrice situe le risque. Les seuils financiers proposés pour l'impact sont indicatifs : adaptez-les à votre organisation.
 
+## Itération 9 : risques élémentaires en liste aérée, fiche à droite
+
+- **Bandeau compact** : titre, chiffres clés sur une ligne et points d'attention ; à droite « Outils » (suggérer, compléter la cartographie, importer, exporter, vue par direction), « Aide » et « Nouveau risque ».
+- **Domaines en onglets** (les 8 principaux, les autres dans « + autres »), recherche, tri et bouton « Filtres » (niveau, maîtrise, propriétaire, direction).
+- **Une ligne par risque**, espacée : intitulé, puis référence, domaine et propriétaire ; à droite la criticité brute → résiduelle et le niveau de maîtrise.
+- **Un clic ouvre la fiche à droite** (risque, dispositif de maîtrise, processus, risque majeur) avec « Ajouter un contrôle », « Modifier » et « Tout voir », qui affiche la fiche complète. Échap ou la croix la referme.
+
+## Itération 8 : risques majeurs épurés, cartes qui se retournent
+
+- **Cartes réduites** : référence, catégorie, score, titre et niveau. **Un clic retourne la carte** : cotation P × I, tendance, description, risques rattachés, couverture, actions, incidents, propriétaire, « Voir les risques » et « Ouvrir la fiche ».
+- **Haut de page allégé** : chiffres clés sur une ligne (un zéro s'affiche en gris), barre d'outils et filtres par niveau plus discrets.
+
 ## Itération 6 : dispositif de maîtrise modifiable dans le registre
 
 - **Bouton « Modifier » dans le bloc « Dispositif de maîtrise »** d'un risque déplié : contrôles de niveau 1 et 2 (un par ligne), niveau de maîtrise, stratégie de traitement, procédures citées, objectifs, risque majeur de rattachement et référence du plan de contrôle se modifient sur place, sans ouvrir toute la fiche. « Enregistrer » ne modifie que les champs changés et les inscrit dans l'historique.

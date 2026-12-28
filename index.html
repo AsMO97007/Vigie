@@ -6,7 +6,7 @@
 <title>Vigie Contrôle Interne</title>
 <meta name="description" content="Pilotage du contrôle interne : risques, contrôles, tests, plans d'action, conformité, équipe, formations et veille.">
 <meta name="theme-color" content="#003865">
-<script>window.VIGIE_VERSION = "8.11 · itération 9";</script>
+<script>window.VIGIE_VERSION = "8.12 · itération 10";</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -2755,6 +2755,56 @@ table.dmx thead th:first-child{left:0; z-index:3}
 .rb-count{padding:10px 4px}
 .rb-empty{background:var(--surface); border:1px solid var(--line); border-radius:12px}
 @media (max-width:760px){ .rb-r{grid-template-columns:minmax(0,1fr) auto} .rb-r > .pill{display:none} .rb-bar{flex-wrap:wrap} }
+/* Itération 10 : présentation inspirée du registre des traitements */
+#rb{gap:0}
+.rb-hd{display:flex; align-items:center; gap:18px; margin:4px 0 20px}
+.rb-hd .tile.lg{width:60px; height:60px; border-radius:18px; flex:none}
+.rb-hd .rb-ht{flex:1; min-width:0}
+.rb-hd h1{margin:0; font-size:2rem; line-height:1.15; color:var(--title,#0f2d4f); display:flex; align-items:center; gap:10px}
+.rb-hd p{margin:4px 0 0; color:var(--muted); font-size:1rem}
+.rb-q-help{all:unset; cursor:pointer; display:inline-grid; place-items:center; width:24px; height:24px; border-radius:50%; background:var(--accent-soft); color:var(--accent); font-size:.8rem; font-weight:700}
+.rb-q-help:focus-visible{outline:2px solid var(--accent)}
+.rb-lnk{all:unset; cursor:pointer; color:var(--accent); font-weight:600} .rb-lnk:hover{text-decoration:underline}
+.rb-act{display:flex; align-items:center; gap:10px; flex:none}
+.rb-act .btn{height:42px}
+.rb-lv{display:flex; align-items:center; gap:18px; margin-bottom:10px}
+.rb-lvl{font-size:.78rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--text)}
+.rb-lvb{flex:1; display:flex; gap:3px; height:7px; border-radius:4px; overflow:hidden}
+.rb-lg{display:flex; flex-wrap:wrap; gap:6px 22px; margin-bottom:22px}
+.rb-lgi{all:unset; cursor:pointer; font-size:.88rem; color:var(--text); display:inline-flex; align-items:center; gap:6px; padding:2px 6px; margin-left:-6px; border-radius:6px}
+.rb-lgi i{width:10px; height:10px; border-radius:3px} .rb-lgi b{font-weight:700}
+.rb-lgi:hover{background:var(--surface-3)} .rb-lgi.on{background:var(--accent-soft); color:var(--accent)}
+.rb-fc{background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:16px; display:flex; flex-direction:column; gap:12px; margin-bottom:22px}
+.rb-fc .rb-q{flex:none; height:48px; border:0; border-radius:12px; background:var(--surface-3, #F1F4F8); padding:0 16px; gap:10px; color:var(--accent)}
+.rb-fc .rb-q input{font-size:1rem}
+.rb-fc .rb-q:focus-within{outline:2px solid var(--accent)}
+.rb-fr{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+.rb-pc{all:unset; cursor:pointer; display:inline-flex; align-items:center; gap:8px; height:38px; padding:0 14px; border-radius:99px; border:1px solid var(--line); background:var(--surface); font-size:.92rem; font-weight:600; color:var(--text)}
+.rb-pc s{text-decoration:none; font-size:.76rem; background:var(--surface-3); color:var(--muted); border-radius:99px; padding:1px 8px}
+.rb-pc i{width:8px; height:8px; border-radius:50%} .m-eval{background:#9AA4B1} .m-insuf{background:#C62828} .m-moyen{background:#E3B23C} .m-ok{background:#3A9A6A}
+.rb-pc.on{background:var(--accent); border-color:var(--accent); color:#fff} .rb-pc.on s{background:rgba(255,255,255,.25); color:#fff} .rb-pc.on i{box-shadow:0 0 0 2px #fff}
+.rb-pc:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.rb-sep{width:1px; height:26px; background:var(--line); margin:0 4px}
+.rb-dd{height:38px; width:auto; min-width:210px; border-radius:99px; border:1px solid var(--line); background:var(--surface); padding:0 34px 0 16px; font-size:.9rem; font-weight:600; color:var(--text)}
+.rb-dd.on{border-color:var(--accent); color:var(--accent)}
+.rb-res{font-size:.82rem; color:#8A6D3B}
+.rb-sl{display:flex; align-items:center; gap:8px; margin-bottom:10px; font-size:.92rem; color:var(--muted)}
+.rb-sl b{color:var(--title,#0f2d4f)}
+.rb-sr{margin-left:auto; display:flex; align-items:center; gap:8px}
+.rb-sl .rb-sortsel{height:36px; min-width:240px; font-weight:700; color:var(--title,#0f2d4f); border-radius:8px}
+.rb-rev{height:36px; width:36px; padding:0; justify-content:center}
+.rb-r{grid-template-columns:48px minmax(0,1fr) 62px 128px 118px; padding:12px 18px; border-radius:14px}
+.rb-ring{width:46px; height:46px; border-radius:50%; display:grid; place-items:center; flex:none}
+.rb-ring b{width:36px; height:36px; border-radius:50%; background:var(--surface); display:grid; place-items:center; font-size:.9rem; color:var(--title,#0f2d4f)}
+.rb-r.on .rb-ring b{background:var(--accent-soft)}
+.rb-rt b{font-size:1rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.rb-br{font-size:.8rem; color:var(--muted)}
+.rb-cov{display:inline-flex; align-items:center; gap:5px; font-size:.88rem; font-weight:700}
+.rb-cov.ok{color:#21683F} .rb-cov.txt{color:var(--muted); font-weight:600} .rb-cov.ko{color:#C62828}
+.rb-r > .pill{justify-self:end}
+.rb-main.with .rb-r{grid-template-columns:48px minmax(0,1fr) auto} .rb-main.with .rb-r > .pill, .rb-main.with .rb-br{display:none}
+@media (max-width:900px){ .rb-hd{flex-wrap:wrap} .rb-r{grid-template-columns:48px minmax(0,1fr) auto} .rb-r > .pill,.rb-br{display:none} .rb-sr{margin-left:0} .rb-sl{flex-wrap:wrap} }
+.rb-main.with .rb-cov{display:none}
 
 /* ---- identification des risques majeurs ---- */
 .mj-opts{display:flex; flex-wrap:wrap; gap:12px 22px; padding:12px 22px; border-bottom:1px solid var(--line); background:var(--surface-2)}
@@ -13650,13 +13700,13 @@ document.addEventListener("keydown", e=>{
    Itération 9 (essai en ligne) : Risques élémentaires en tableau,
    fiche à droite au clic, « Tout voir » pour la fiche complète
    ========================================================= */
-const RB = {dom:"", q:"", sel:null, full:false, sort:"dom", dir:1, flt:false, niv:"", mait:"", own:"", dirn:"", outils:false};
+const RB = {mg:"", dom:"", q:"", sel:null, full:false, sort:"dom", dir:1, flt:false, niv:"", mait:"", own:"", dirn:"", outils:false};
 const RB_SORT = {ref:o=>String(o.ref||""), titre:o=>norm(o.titre), dom:o=>norm(rkPretty(rkType(o)))+"|"+String(1000-(inh(o)||0)).padStart(4,"0"), inh:o=>inh(o)||0, res:o=>cur(o)||0, own:o=>norm(o.proprietaire||"~")};
 function rbDom(o){ return rkPretty(rkType(o))||"Sans domaine"; }
 function rbRows(){
   const q=norm(RB.q);
   let L=S.risques.filter(o=>(!RB.dom || rbDom(o)===RB.dom) && (!q || norm([o.ref,o.titre,o.proprietaire,rbDom(o),o.processusDetail,o.macroProcessus].join(" ")).includes(q))
-    && (!RB.niv || (level(cur(o))?.n||"Non coté")===RB.niv) && (!RB.mait || (o.maitrise||"À évaluer")===RB.mait)
+    && (!RB.niv || (level(cur(o))?.n||"Non coté")===RB.niv) && (!RB.mg || rbMg(o)===RB.mg)
     && (!RB.own || (RB.own==="sans" ? !o.proprietaire : !!o.proprietaire)) && (!RB.dirn || ((typeof dirsOf==="function"?dirsOf(o):[]).includes(RB.dirn) || (typeof ownerDir==="function" && ownerDir(o)===RB.dirn))));
   const f=RB_SORT[RB.sort]||RB_SORT.dom;
   return L.sort((a,b)=>{ const x=f(a), y=f(b); return (x>y?1:x<y?-1:0)*(["inh","res"].includes(RB.sort)?-RB.dir:RB.dir); });
@@ -13691,18 +13741,34 @@ function rbHtml(m){
   const th=(k,l,cls)=>`<th class="${cls||""}"><button class="rb-sort ${RB.sort===k?"on":""}" data-rb-sort="${k}">${l}${RB.sort===k?(RB.dir>0?" ↑":" ↓"):""}</button></th>`;
   if(RB.full && sel){ RK_OPEN.add(sel.id);
     return `<div class="rb-full"><button class="backbtn" data-rb-back>${svg('<path d="M15 6l-6 6 6 6"/>',16,2)}<span>Retour au tableau</span></button><div class="rk-list">${rkCard(sel)}</div></div>`; }
-  return `<div class="rb-hero"><span class="tile g-risques lg">${typeof ICON!=="undefined"&&ICON.risques?svg(ICON.risques,22):""}</span>
-      <div class="rb-ht"><h1>Risques élémentaires</h1><div class="rb-k">${kpi.map(k=>`<span class="${k.c}"><b>${esc(k.n)}</b>${esc(k.l)}</span>`).join("")}</div><div class="rb-al"></div></div>
-      <div class="rb-act"><span class="rb-om"><button class="btn" data-rb-outils aria-expanded="${RB.outils}">Outils ${svg('<path d="M7 10l5 5 5-5"/>',14,2)}</button><div class="rb-menu" ${RB.outils?"":"hidden"}></div></span><span class="rb-aide"></span><span class="rb-new"></span></div></div>
-    <div class="rb-tabs"><button class="rb-tab ${RB.dom?"":"on"}" data-rb-dom="">Tous <b>${all.length}</b></button>${first.map(d=>`<button class="rb-tab ${RB.dom===d?"on":""}" data-rb-dom="${esc(d)}">${esc(d)} <b>${cnt[d]}</b></button>`).join("")}${rest.length?`<select class="rb-more ${rest.includes(RB.dom)?"on":""}" data-rb-domsel aria-label="Autres domaines"><option value="">+ ${rest.length} autres</option>${rest.map(d=>opt(d,`${d} (${cnt[d]})`,RB.dom)).join("")}</select>`:""}</div>
-    <div class="rb-bar"><label class="rb-q">${svg('<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',16,2)}<input type="search" data-rb-q placeholder="Rechercher par référence, intitulé, responsable…" value="${esc(RB.q)}"></label><select class="rb-sortsel" data-rb-sortsel aria-label="Trier">${[["dom","Tri : domaine"],["res","Tri : criticité résiduelle"],["inh","Tri : criticité brute"],["ref","Tri : référence"],["titre","Tri : intitulé"],["own","Tri : propriétaire"]].map(([v,l])=>opt(v,l,RB.sort)).join("")}</select><button class="btn ${RB.flt||nF?"on":""}" data-rb-flt aria-expanded="${RB.flt}">Filtres${nF?` · ${nF}`:""}</button></div>
-    ${RB.flt?`<div class="rb-f"><label>Niveau<select data-rb-f="niv">${opt("","Tous",RB.niv)}${["Critique","Élevé","Modéré","Faible","Non coté"].map(v=>opt(v,v,RB.niv)).join("")}</select></label><label>Maîtrise<select data-rb-f="mait">${opt("","Tous",RB.mait)}${maits.map(v=>opt(v,v,RB.mait)).join("")}</select></label><label>Propriétaire<select data-rb-f="own">${opt("","Tous",RB.own)}${opt("sans","Sans propriétaire",RB.own)}${opt("avec","Avec propriétaire",RB.own)}</select></label>${dirsAll.length?`<label>Direction<select data-rb-f="dirn">${opt("","Toutes",RB.dirn)}${dirsAll.map(v=>opt(v,v,RB.dirn)).join("")}</select></label>`:""}${nF?`<button class="linkbtn" data-rb-reset>Réinitialiser</button>`:""}</div>`:""}
+  const lvN=["Critique","Élevé","Modéré","Faible","Non coté"], lvC={Critique:"#C62828","Élevé":"#E0762F","Modéré":"#E3B23C",Faible:"#3A9A6A","Non coté":"#AAB4C0"};
+  const lvCnt={}; all.forEach(o=>{ const n=level(cur(o))?.n||"Non coté"; lvCnt[n]=(lvCnt[n]||0)+1; });
+  const MG=[["","Tous"],["eval","À évaluer"],["insuf","Insuffisant"],["moyen","Moyen"],["ok","Maîtrisé"]], mCnt={}; all.forEach(o=>{ const g=rbMg(o); mCnt[g]=(mCnt[g]||0)+1; });
+  const nOwn=all.filter(o=>!o.proprietaire).length, sortL={dom:"domaine",res:"criticité résiduelle",inh:"criticité brute",ref:"référence",titre:"intitulé",own:"propriétaire"};
+  const ring=v=>{ const l=level(v), c=l?lvC[l.n]:"#AAB4C0", p=Math.round((v||0)/25*100); return `<span class="rb-ring" style="background:conic-gradient(${c} ${p}%, var(--line) 0)" title="Criticité résiduelle${l?" : "+l.n.toLowerCase():""}"><b>${v||"—"}</b></span>`; };
+  const cov=o=>S.controles.some(k=>k.risqueId===o.id)?`<span class="rb-cov ok">${svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>',15,2.4)}Couvert</span>`:(o.controleN1||o.controleN2)?`<span class="rb-cov txt">Contrôle décrit</span>`:`<span class="rb-cov ko">Sans contrôle</span>`;
+  return `<div class="rb-hd"><span class="tile g-risques lg">${typeof ICON!=="undefined"&&ICON.risques?svg(ICON.risques,24):""}</span>
+      <div class="rb-ht"><h1>Risques élémentaires <span class="rb-aide"></span></h1><p>${all.length} ${plural(all.length,"risque")}${nOwn?` · <button class="rb-lnk" data-rb-ownsans>${nOwn} sans propriétaire</button>`:""}</p></div>
+      <div class="rb-act"><span class="rb-exp"></span><span class="rb-om"><button class="btn" data-rb-outils aria-expanded="${RB.outils}">Plus d'actions ${svg('<path d="M7 10l5 5 5-5"/>',14,2)}</button><div class="rb-menu" ${RB.outils?"":"hidden"}></div></span><span class="rb-new"></span></div></div>
+    <div class="rb-lv"><span class="rb-lvl">Niveaux résiduels</span><div class="rb-lvb">${lvN.filter(n=>lvCnt[n]).map(n=>`<span style="flex:${lvCnt[n]};background:${lvC[n]}" title="${n} : ${lvCnt[n]}"></span>`).join("")}</div></div>
+    <div class="rb-lg">${lvN.filter(n=>n!=="Non coté"||lvCnt[n]).map(n=>`<button class="rb-lgi ${RB.niv===n?"on":""}" data-rb-niv="${n}"><i style="background:${lvC[n]}"></i>${n} · <b>${lvCnt[n]||0}</b></button>`).join("")}</div>
+    <div class="rb-fc">
+      <label class="rb-q">${svg('<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',18,2)}<input type="search" data-rb-q placeholder="Rechercher un risque, un processus, un propriétaire…" value="${esc(RB.q)}"></label>
+      <div class="rb-fr">${MG.filter(([k])=>!k||mCnt[k]).map(([k,l])=>`<button class="rb-pc ${RB.mg===k?"on":""}" data-rb-mg="${k}">${k?`<i class="m-${k}"></i>`:""}${l} <s>${k?mCnt[k]:all.length}</s></button>`).join("")}
+        <span class="rb-sep"></span>
+        <select class="rb-dd ${RB.dom?"on":""}" data-rb-domsel aria-label="Domaine">${opt("","Tous les domaines",RB.dom)}${doms.map(d=>opt(d,`${d} (${cnt[d]})`,RB.dom)).join("")}</select>
+        ${dirsAll.length?`<select class="rb-dd ${RB.dirn?"on":""}" data-rb-f="dirn" aria-label="Direction">${opt("","Toutes les directions",RB.dirn)}${dirsAll.map(v=>opt(v,v,RB.dirn)).join("")}</select>`:""}
+        <select class="rb-dd ${RB.niv?"on":""}" data-rb-f="niv" aria-label="Niveau">${opt("","Tous les niveaux",RB.niv)}${lvN.map(v=>opt(v,v,RB.niv)).join("")}</select>
+        <select class="rb-dd ${RB.own?"on":""}" data-rb-f="own" aria-label="Propriétaire">${opt("","Tous les propriétaires",RB.own)}${opt("sans","Sans propriétaire",RB.own)}${opt("avec","Avec propriétaire",RB.own)}</select></div>
+      <div class="rb-res">${L.length} ${plural(L.length,"résultat")} sur ${all.length}${(RB.q||RB.dom||RB.niv||RB.mg||RB.own||RB.dirn)?` · <button class="rb-lnk" data-rb-reset>Tout effacer</button>`:""}</div>
+    </div>
+    <div class="rb-sl"><b>${L.length} ${plural(L.length,"risque")}</b><span>· triés par ${sortL[RB.sort]||"domaine"}</span><span class="rb-sr">Trier par <select class="rb-sortsel" data-rb-sortsel aria-label="Trier par">${Object.entries(sortL).map(([v,l])=>opt(v,l.charAt(0).toUpperCase()+l.slice(1),RB.sort)).join("")}</select><button class="btn rb-rev" data-rb-rev aria-label="Inverser l'ordre" title="Inverser l'ordre">${svg('<path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4"/>',16,2)}</button></span></div>
     <div class="rb-main ${sel?"with":""}">
-      <div class="rb-tw"><div class="rb-list" role="list">${L.length?L.map(o=>`<div class="rb-r ${sel&&sel.id===o.id?"on":""}" data-rb-row="${o.id}" role="listitem button" tabindex="0" aria-current="${sel&&sel.id===o.id}"><div class="rb-rt"><b>${esc(o.titre)}</b>${exTag(o)}<small><span class="mono">${esc(o.ref||"")}</span> · ${esc(rbDom(o))} · ${o.proprietaire?esc(o.proprietaire):'<span class="rb-miss">Propriétaire à désigner</span>'}</small></div><span class="rk-crit" title="Criticité brute → résiduelle">${scoreChip(inh(o))}${res(o)?`<span class="rg-arrow">→</span>${scoreChip(res(o))}`:""}</span>${rbMaitPill(o.maitrise)}</div>`).join(""):`<div class="rb-empty">Aucun risque ne correspond.</div>`}</div>
-        <div class="rb-count">${L.length} sur ${all.length} risques</div></div>
+      <div class="rb-tw"><div class="rb-list" role="list">${L.length?L.map(o=>`<div class="rb-r ${sel&&sel.id===o.id?"on":""}" data-rb-row="${o.id}" role="listitem" tabindex="0" aria-current="${!!(sel&&sel.id===o.id)}">${ring(cur(o))}<div class="rb-rt"><b>${esc(o.titre)}</b>${exTag(o)}<small><span class="mono">${esc(o.ref||"")}</span> · ${esc(rbDom(o))} · ${o.proprietaire?esc(o.proprietaire):'<span class="rb-miss">Propriétaire à désigner</span>'}</small></div><span class="rb-br">brut ${inh(o)||"—"}</span>${cov(o)}${rbMaitPill(o.maitrise)}</div>`).join(""):`<div class="rb-empty">Aucun risque ne correspond.</div>`}</div></div>
       ${sel?rbPanel(sel):""}
     </div>`;
 }
+function rbMg(o){ const m=norm(o.maitrise||""); if(!m||/evaluer/.test(m)) return "eval"; if(/insuff|faible/.test(m)) return "insuf"; if(/moyen/.test(m)) return "moyen"; return "ok"; }
 function rbPass(){
   const m=document.getElementById("main"); if(!m) return;
   if(view!=="risques"){ m.classList.remove("rbv"); return; }
@@ -13719,10 +13785,9 @@ function rbPass(){
     const btns=[...head.querySelectorAll(".actions-row > button, .actions-row > a")];
     const menu=box.querySelector(".rb-menu");
     const proxy=(b,cls)=>{ const c=b.cloneNode(true); [...c.attributes].forEach(a=>{ if(a.name.startsWith("data-")||a.name==="id") c.removeAttribute(a.name); }); if(cls!=null) c.className=cls; c.addEventListener("click",ev=>{ ev.preventDefault(); ev.stopPropagation(); if(RB.outils){ RB.outils=false; rbPaint(); } b.click(); }); return c; };
-    btns.forEach(b=>{ if(b.classList.contains("primary")) box.querySelector(".rb-new").appendChild(proxy(b)); else if(b.classList.contains("aide-btn")) box.querySelector(".rb-aide").appendChild(proxy(b)); else { const c=proxy(b,"rb-mi"); c.setAttribute("role","menuitem"); menu.appendChild(c); } });
+    btns.forEach(b=>{ if(b.classList.contains("primary")) box.querySelector(".rb-new").appendChild(proxy(b)); else if(b.classList.contains("aide-btn")){ const c=proxy(b,"rb-q-help"); c.innerHTML="?"; c.setAttribute("aria-label","Aide sur cette page"); c.title="Aide"; box.querySelector(".rb-aide").appendChild(c); } else if(/export/i.test(b.textContent)) box.querySelector(".rb-exp").appendChild(proxy(b)); else { const c=proxy(b,"rb-mi"); c.setAttribute("role","menuitem"); menu.appendChild(c); } });
     menu.insertAdjacentHTML("beforeend", `<button class="rb-mi" role="menuitem" data-rb-dmx>Vue par direction</button>`);
-    const al=box.querySelector(".rb-al"); m.querySelectorAll(".cx-b .cx-a").forEach(a=>al.appendChild(proxy(a)));
-    const seen=new Set(); al.querySelectorAll(".cx-a").forEach(a=>{ const k=norm(a.textContent).replace(/\brisques?\b|\s+/g,""); if(seen.has(k)) a.remove(); else seen.add(k); });
+    
   }
   if(keepFocus){ const i=box.querySelector("[data-rb-q]"); if(i){ i.focus(); try{ i.setSelectionRange(pos,pos); }catch(_){} } }
 }
@@ -13734,7 +13799,11 @@ document.addEventListener("click", e=>{
   if((x=t.closest("[data-rb-dmx]"))){ e.stopPropagation(); RB.outils=false; rbPaint(); const v=document.createElement("button"); v.dataset.dmx="1"; v.style.display="none"; document.body.appendChild(v); v.click(); v.remove(); return; }
   if((x=t.closest("[data-rb-dom]"))){ RB.dom=x.dataset.rbDom; rbPaint(); return; }
   if((x=t.closest("[data-rb-flt]"))){ RB.flt=!RB.flt; rbPaint(); return; }
-  if((x=t.closest("[data-rb-reset]"))){ RB.niv=RB.mait=RB.own=RB.dirn=""; rbPaint(); return; }
+  if((x=t.closest("[data-rb-reset]"))){ RB.niv=RB.mg=RB.own=RB.dirn=RB.dom=RB.q=""; rbPaint(); return; }
+  if((x=t.closest("[data-rb-mg]"))){ RB.mg=x.dataset.rbMg; rbPaint(); return; }
+  if((x=t.closest("[data-rb-niv]"))){ RB.niv=RB.niv===x.dataset.rbNiv?"":x.dataset.rbNiv; rbPaint(); return; }
+  if((x=t.closest("[data-rb-ownsans]"))){ RB.own=RB.own==="sans"?"":"sans"; rbPaint(); return; }
+  if((x=t.closest("[data-rb-rev]"))){ RB.dir=-RB.dir; rbPaint(); return; }
   if((x=t.closest("[data-rb-sort]"))){ const k=x.dataset.rbSort; if(RB.sort===k) RB.dir=-RB.dir; else { RB.sort=k; RB.dir=1; } rbPaint(); return; }
   if((x=t.closest("[data-rb-close]"))){ RB.sel=null; rbPaint(); return; }
   if((x=t.closest("[data-rb-full]"))){ RB.full=true; rbPaint(); window.scrollTo({top:0}); return; }

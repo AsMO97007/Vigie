@@ -126,6 +126,14 @@ Vigie suit le processus de contrôle en cinq étapes. Il est affiché en haut de
 
 **Grille de cotation des risques.** Sous chaque échelle de probabilité et d'impact s'affiche la définition du niveau choisi, par exemple « 4 · Plusieurs fois par an ». Une mini-matrice situe le risque. Les seuils financiers proposés pour l'impact sont indicatifs : adaptez-les à votre organisation.
 
+## Itération 10 : risques élémentaires sur le modèle du registre des traitements
+
+- **En-tête** : grande icône, titre avec « ? » d'aide, nombre de risques et lien « sans propriétaire » ; « Exporter », « Plus d'actions » et « Nouveau risque ».
+- **Barre « Niveaux résiduels »** colorée, avec une légende cliquable qui filtre par niveau.
+- **Bloc de filtres** : grande recherche, pastilles par maîtrise (À évaluer, Insuffisant, Moyen, Maîtrisé), listes domaines, directions, niveaux et propriétaires, nombre de résultats et « Tout effacer ».
+- **Tri** : « Trier par » et bouton pour inverser l'ordre.
+- **Une ligne par risque** : anneau de criticité résiduelle, intitulé, référence, domaine et propriétaire, criticité brute, couverture (« Couvert », « Contrôle décrit » ou « Sans contrôle ») et niveau de maîtrise. Le clic ouvre toujours la fiche à droite, « Tout voir » la fiche complète.
+
 ## Itération 9 : risques élémentaires en liste aérée, fiche à droite
 
 - **Bandeau compact** : titre, chiffres clés sur une ligne et points d'attention ; à droite « Outils » (suggérer, compléter la cartographie, importer, exporter, vue par direction), « Aide » et « Nouveau risque ».

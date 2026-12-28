@@ -6,7 +6,7 @@
 <title>Vigie Contrôle Interne</title>
 <meta name="description" content="Pilotage du contrôle interne : risques, contrôles, tests, plans d'action, conformité, équipe, formations et veille.">
 <meta name="theme-color" content="#003865">
-<script>window.VIGIE_VERSION = "9.0 · itération 7";</script>
+<script>window.VIGIE_VERSION = "8.9 · itération 6";</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -2596,47 +2596,6 @@ table.dmx thead th:first-child{left:0; z-index:3}
 .rkc-f textarea:focus,.rkc-f input:focus,.rkc-f select:focus{outline:2px solid var(--accent); outline-offset:0; border-color:transparent}
 .rkc-hint{margin:0; font-size:12px; color:var(--muted)}
 .rkc-a{display:flex; justify-content:flex-end; gap:8px}
-/* ===== Itération 7 : interface allégée ===== */
-/* en-tête sobre : plus de grand bandeau coloré */
-html body #main.sp-on .head{background:transparent; padding:4px 2px 6px; border-radius:0; gap:16px; align-items:flex-end; flex-wrap:wrap}
-html body #main.sp-on .head .tile.lg{width:40px; height:40px; border-radius:12px}
-html body #main.sp-on .head .tile.lg svg{width:20px; height:20px}
-html body #main.sp-on .head h1{font-size:1.6rem; margin:2px 0 2px}
-html body #main.sp-on .head .eyebrow{font-size:11px}
-html body #main.sp-on .head .lede{font-size:.92rem; color:var(--muted); max-width:640px; margin:0; display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; overflow:hidden}
-html body #main.sp-on .head .cx-tip{display:none}
-html body #main.sp-on .head .actions-row{gap:8px; flex-wrap:nowrap}
-.sp-more{position:relative; display:inline-flex}
-.sp-more-b svg{margin-left:2px}
-.sp-menu{position:absolute; right:0; top:calc(100% + 6px); z-index:60; min-width:250px; background:var(--surface); border:1px solid var(--line); border-radius:12px; box-shadow:0 12px 32px rgba(15,35,60,.16); padding:6px; display:flex; flex-direction:column; gap:2px}
-.sp-menu[hidden]{display:none}
-.sp-menu .btn{justify-content:flex-start; width:100%; border:0; background:transparent; box-shadow:none; padding:9px 10px; border-radius:8px; font-weight:500; text-align:left}
-.sp-menu .btn:hover{background:var(--accent-soft)}
-/* chiffres clés plus légers */
-html body #main.sp-on .cx{border:0; background:transparent; padding:0; gap:8px; margin:0 0 14px}
-html body #main.sp-on .cx-k{gap:8px}
-html body #main.sp-on .cx-t{padding:8px 12px; background:var(--surface); border:1px solid var(--line)}
-html body #main.sp-on .cx-t b{font-size:1.35rem}
-html body #main.sp-on .cx-t .cx-l{font-size:.8rem}
-/* filtres repliés */
-.sp-flt{display:inline-flex; align-items:center; gap:6px; white-space:nowrap}
-.sp-flt.on{border-color:var(--accent); color:var(--accent)}
-.sp-flt .sp-n{display:inline-grid; place-items:center; min-width:18px; height:18px; padding:0 5px; border-radius:9px; background:var(--accent); color:#fff; font-size:11px}
-.sp-flt .sp-n[hidden]{display:none}
-html body #main.sp-flt-off .toolbar select, html body #main.sp-flt-off .rkd{display:none}
-/* registre : cartes épurées */
-html body #main.sp-on .rk-badges .pill[title="Impact"], html body #main.sp-on .rk-badges .pill[title="Aucune procédure rattachée"], html body #main.sp-on .rk-badges .rk-dcount, html body #main.sp-on .rk-h .rk-tg{display:none}
-html body #main.sp-on article.rk .rk-h{padding-top:12px; padding-bottom:12px}
-html body #main.sp-on article.rk .rk-t b{font-size:.98rem; font-weight:600}
-html body #main.sp-on article.rk .rk-t small{white-space:nowrap; overflow:hidden; text-overflow:ellipsis; display:block}
-html body #main.sp-on .rk-toc{background:transparent; border:0; box-shadow:none}
-html body #main.sp-on .head{overflow:visible; position:relative; z-index:20}
-html body #main.sp-on .cx-al{flex:1 1 auto; width:auto}
-html body #main.sp-on .cx-b{flex-wrap:nowrap; align-items:center}
-html body #main.sp-on .cx-ov-b{margin-left:auto; white-space:nowrap}
-@media (min-width:761px){ html body #main.sp-on .rk-h{grid-template-columns:62px minmax(0,1fr) auto 24px} }
-html body #main.sp-on .toolbar .seg{margin-left:auto}
-html body #main.sp-on .toolbar > *{flex:0 0 auto} html body #main.sp-on .toolbar > .search{flex:1 1 260px}
 
 /* ---- identification des risques majeurs ---- */
 .mj-opts{display:flex; flex-wrap:wrap; gap:12px 22px; padding:12px 22px; border-bottom:1px solid var(--line); background:var(--surface-2)}
@@ -13473,72 +13432,6 @@ document.addEventListener("click", async e=>{
   }catch(_){ toast("L'enregistrement a échoué. Réessayez."); sv.disabled=false; sv.textContent="Enregistrer"; return; }
   RKEDIT=null; RKDRAFT={}; render();
 }, true);
-
-/* =========================================================
-   Itération 7 : interface allégée sur toutes les pages
-   en-tête sobre, actions secondaires dans « Plus », filtres repliés, cartes épurées
-   ========================================================= */
-const SIMPLE_FLT = new Set();
-function simplePass(){
-  const m=document.getElementById("main"); if(!m) return;
-  /* 0. les raccourcis placés sous les chiffres clés rejoignent les actions de l'en-tête */
-  const cta=m.querySelector(".cp-cta"), hrow=m.querySelector(".head .actions-row");
-  if(cta && hrow && !hrow.dataset.sp && !cta.dataset.sp){ cta.dataset.sp="1";
-    const have=new Set([...hrow.querySelectorAll("button")].map(b=>norm(b.textContent).replace(/[^a-z]/g,"")));
-    [...cta.querySelectorAll("button")].forEach(b=>{ const k=norm(b.textContent).replace(/[^a-z]/g,""); if(have.has(k)){ b.remove(); return; } b.classList.remove("primary","sm"); b.textContent=b.textContent.replace(/^\+\s*|^⚡\s*/,""); hrow.insertBefore(b, hrow.querySelector(".primary")); });
-    if(!cta.querySelector("button")) cta.style.display="none"; }
-  /* 1. en-tête : le bouton principal et l'aide restent visibles, le reste passe dans « Plus » */
-  m.querySelectorAll(".head .actions-row").forEach(row=>{
-    if(row.dataset.sp) return; row.dataset.sp="1";
-    const all=[...row.children].filter(x=>x.matches("button, a.btn"));
-    const keep=x=>x.classList.contains("primary") || x.classList.contains("aide-btn");
-    const extra=all.filter(x=>!keep(x));
-    if(extra.length<2) return;
-    const w=document.createElement("span"); w.className="sp-more";
-    w.innerHTML=`<button type="button" class="btn sp-more-b" aria-haspopup="menu" aria-expanded="false">Plus ${svg('<path d="M7 10l5 5 5-5"/>',14,2)}</button><div class="sp-menu" role="menu" hidden></div>`;
-    const menu=w.querySelector(".sp-menu"); extra.forEach(x=>{ x.setAttribute("role","menuitem"); menu.appendChild(x); });
-    const prim=row.querySelector(".primary"); if(prim) row.insertBefore(w, prim); else row.appendChild(w);
-  });
-  /* 2. points d'attention : un même constat n'apparaît qu'une fois */
-  m.querySelectorAll(".cx-al").forEach(al=>{ const seen=new Set(); al.querySelectorAll(".cx-a").forEach(a=>{ const k=norm(a.textContent).replace(/\brisques?\b|\s+/g,""); if(seen.has(k)) a.remove(); else seen.add(k); }); });
-  /* 3. filtres repliés derrière un bouton « Filtres » */
-  const tb=m.querySelector(".toolbar");
-  if(tb && !tb.querySelector(".sp-flt")){
-    const sels=[...tb.querySelectorAll("select")], rkd=m.querySelector(".rkd");
-    if(sels.length || rkd){
-      const b=document.createElement("button"); b.type="button"; b.className="btn sp-flt"; b.setAttribute("aria-expanded","false");
-      b.innerHTML=`${svg('<path d="M4 6h16M7 12h10M10 18h4"/>',15,2)}<span>Filtres</span><b class="sp-n" hidden></b>`;
-      const s=tb.querySelector(".search"); if(s) s.after(b); else tb.prepend(b);
-    }
-  }
-  spFltSync();
-  /* 4. le choix d'affichage (par processus, par catégorie, tout déplier) rejoint la barre de recherche */
-  const rt=m.querySelector(".rg-top"), tb2=m.querySelector(".toolbar");
-  if(rt && tb2 && !rt.dataset.sp){ rt.dataset.sp="1"; [...rt.querySelectorAll(":scope > *")].forEach(x=>{ if(x.classList.contains("rg-tools")) [...x.children].forEach(c=>tb2.appendChild(c)); else tb2.appendChild(x); }); rt.style.display="none"; }
-  /* 4. sommaire et cartes du registre : l'essentiel d'abord */
-  m.classList.add("sp-on");
-}
-function spFltSync(){
-  const m=document.getElementById("main"), b=m&&m.querySelector(".sp-flt"); if(!b) { if(m) m.classList.remove("sp-flt-off"); return; }
-  const sels=[...m.querySelectorAll(".toolbar select")];
-  let n=sels.filter(s=>s.selectedIndex>0).length + m.querySelectorAll(".rkd .rkd-b.on").length;
-  const open=SIMPLE_FLT.has(view) || n>0;
-  m.classList.toggle("sp-flt-off", !open); b.setAttribute("aria-expanded", String(open)); b.classList.toggle("on", open);
-  const nb=b.querySelector(".sp-n"); nb.hidden=!n; nb.textContent=n;
-}
-document.addEventListener("click", e=>{
-  const t=e.target instanceof Element ? e.target : null; if(!t) return;
-  const mb=t.closest(".sp-more-b");
-  document.querySelectorAll(".sp-menu:not([hidden])").forEach(mn=>{ if(!mb || mn.parentElement!==mb.parentElement){ mn.hidden=true; mn.parentElement.querySelector(".sp-more-b")?.setAttribute("aria-expanded","false"); } });
-  if(mb){ const mn=mb.parentElement.querySelector(".sp-menu"); mn.hidden=!mn.hidden; mb.setAttribute("aria-expanded", String(!mn.hidden)); e.stopPropagation(); return; }
-  if(t.closest(".sp-menu [role=menuitem]")){ const mn=t.closest(".sp-menu"); setTimeout(()=>{ mn.hidden=true; },0); }
-  const fb=t.closest(".sp-flt");
-  if(fb){ e.stopPropagation(); const m=document.getElementById("main"); const off=m.classList.contains("sp-flt-off"); if(off) SIMPLE_FLT.add(view); else { SIMPLE_FLT.delete(view); } if(!off && fb.querySelector(".sp-n:not([hidden])")){ SIMPLE_FLT.add(view); } spFltSync(); if(off) setTimeout(()=>m.querySelector(".toolbar select, .rkd-b")?.focus(),0); }
-}, true);
-document.addEventListener("change", e=>{ if(e.target instanceof Element && e.target.closest(".toolbar")) setTimeout(spFltSync,0); });
-document.addEventListener("keydown", e=>{ if(e.key==="Escape") document.querySelectorAll(".sp-menu:not([hidden])").forEach(mn=>mn.hidden=true); });
-(function(){ const m=document.getElementById("main"); if(!m || !window.MutationObserver) return; let q=0;
-  new MutationObserver(()=>{ if(q) return; q=requestAnimationFrame(()=>{ q=0; try{ simplePass(); }catch(_){} }); }).observe(m, {childList:true, subtree:true}); })();
 
 let rq=0; function scheduleRender(){ cancelAnimationFrame(rq); rq=requestAnimationFrame(()=>{
   const ae=document.activeElement, qFocus = ae && ae.id==="q", pos = qFocus ? ae.selectionStart : null, y=window.scrollY;

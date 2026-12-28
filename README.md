@@ -126,14 +126,6 @@ Vigie suit le processus de contrôle en cinq étapes. Il est affiché en haut de
 
 **Grille de cotation des risques.** Sous chaque échelle de probabilité et d'impact s'affiche la définition du niveau choisi, par exemple « 4 · Plusieurs fois par an ». Une mini-matrice situe le risque. Les seuils financiers proposés pour l'impact sont indicatifs : adaptez-les à votre organisation.
 
-## Itération 7 : une interface plus simple, sur toutes les pages
-
-- **En-tête sobre** : plus de grand bandeau coloré ; le titre, une description sur une ligne et les boutons. Le conseil de l'assistant n'est plus répété dans l'en-tête.
-- **Moins de boutons** : seuls le bouton principal (« Nouveau risque », « Nouveau constat »…) et « Aide » restent visibles ; les autres actions (importer, exporter, suggérer…) sont regroupées dans « Plus ».
-- **Filtres repliés** : un bouton « Filtres » ouvre les listes de filtres ; il affiche le nombre de filtres actifs et reste ouvert tant qu'un filtre est appliqué.
-- **Chiffres clés allégés** et points d'attention sans doublon.
-- **Registre épuré** : chaque risque n'affiche plus que sa criticité (brute → résiduelle) et son niveau de maîtrise ; l'impact, les procédures et les directions restent visibles en dépliant le risque.
-
 ## Itération 6 : dispositif de maîtrise modifiable dans le registre
 
 - **Bouton « Modifier » dans le bloc « Dispositif de maîtrise »** d'un risque déplié : contrôles de niveau 1 et 2 (un par ligne), niveau de maîtrise, stratégie de traitement, procédures citées, objectifs, risque majeur de rattachement et référence du plan de contrôle se modifient sur place, sans ouvrir toute la fiche. « Enregistrer » ne modifie que les champs changés et les inscrit dans l'historique.

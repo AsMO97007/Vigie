@@ -126,6 +126,14 @@ Vigie suit le processus de contrôle en cinq étapes. Il est affiché en haut de
 
 **Grille de cotation des risques.** Sous chaque échelle de probabilité et d'impact s'affiche la définition du niveau choisi, par exemple « 4 · Plusieurs fois par an ». Une mini-matrice situe le risque. Les seuils financiers proposés pour l'impact sont indicatifs : adaptez-les à votre organisation.
 
+## Itération 3 : domaines, filtres, cartographie complétée, cotation expliquée
+
+- « Type de processus » devient **« Domaine »** : Domaine › Processus › Sous-processus. L'import reconnaît les colonnes « Type de processus » comme « Domaine ».
+- **Filtres du registre** : quatre listes déroulantes compactes (domaine, impact, niveau de maîtrise, procédure) avec recherche, compteurs et barres, au lieu de quatre rangées de pastilles. Les libellés en capitales s'affichent proprement (« OPERATIONNEL » → « Opérationnel », « RH » reste « RH ») ; l'impact est trié du plus fort au plus faible ; « Non renseigné » remplace le second « À évaluer ».
+- **Harmoniser les domaines** : Vigie regroupe les doublons (RH et Paie & RH, Juridique et Conformité & juridique…), corrige capitales et accents et donne un domaine aux risques qui n'en ont pas ; vous choisissez le nom à garder ; tout s'annule.
+- **Compléter la cartographie** : activités, tâches, causes et scénarios, conséquences et niveaux de processus proposés pour tous les risques incomplets, à relire avant application (Claude dans la version en ligne, bibliothèque de 20 sous-processus dans la version locale).
+- **Cotation expliquée** dans chaque fiche de risque (calcul, seuils, brute et résiduelle en direct) et **aide à la cotation** : trois questions, une proposition d'impact et de probabilité justifiée. L'assistant sait aussi l'expliquer.
+
 ## Itération 2 : risques élémentaires et processus remplis automatiquement
 
 - « Risques opérationnels » devient **« Risques élémentaires »** partout dans l'application ; le champ « Risques détaillés » devient **« Causes et scénarios »**.

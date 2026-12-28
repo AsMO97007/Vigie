@@ -6,7 +6,7 @@
 <title>Vigie Contrôle Interne</title>
 <meta name="description" content="Pilotage du contrôle interne : risques, contrôles, tests, plans d'action, conformité, équipe, formations et veille.">
 <meta name="theme-color" content="#003865">
-<script>window.VIGIE_VERSION = "8.5 · itération 2";</script>
+<script>window.VIGIE_VERSION = "8.6 · itération 3";</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -1141,7 +1141,7 @@ details.recap summary{cursor:pointer; font-weight:650; font-size:14px}
 .rg-full .app{grid-template-columns:minmax(0,1fr)} .rg-full .rail{display:none} .rg-full .content{max-width:none}
 .rg-full .rg-wrap{max-height:calc(100vh - 110px)}
 
-/* =================== Registre en fiches (par type de processus) =================== */
+/* =================== Registre en fiches (par domaine) =================== */
 .rk-filters{display:flex; flex-direction:column; gap:10px; background:var(--surface); border:1px solid var(--line); border-radius:var(--r); padding:14px 16px; margin-bottom:18px}
 .rk-filter{display:grid; grid-template-columns:150px minmax(0,1fr); gap:10px; align-items:start}
 .rk-fl{font-size:.7rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); padding-top:7px}
@@ -2518,6 +2518,46 @@ html body .tablewrap{border:1px solid var(--line); border-radius:14px; backgroun
 .pf-fill{all:unset; box-sizing:border-box; grid-column:1/-1; width:100%; cursor:pointer; display:flex; align-items:center; gap:10px; margin:6px 0 4px; padding:8px 12px; border-radius:12px; background:linear-gradient(90deg,color-mix(in srgb,#8E4FD8 8%,var(--surface)),var(--surface)); border:1px solid color-mix(in srgb,#8E4FD8 25%,var(--line)); color:var(--heading); font-weight:600; font-size:.88rem}
 .pf-fill:hover{border-color:#8E4FD8} .pf-fill[disabled]{opacity:.7; cursor:progress} .pf-fill .ar-svg{flex:none; background:#fff; border-radius:50%}
 #drawerHost .pf-new{background:color-mix(in srgb,#8E4FD8 7%,var(--surface)) !important; border-color:color-mix(in srgb,#8E4FD8 45%,var(--line)) !important}
+
+/* ==== Itération 3 ==== */
+#main .rk-filters.rkd-hidden{display:none}
+.rkd{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:0 0 14px; padding:10px 12px; background:var(--surface); border:1px solid var(--line); border-radius:14px}
+.rkd-w{position:relative}
+.rkd-b{all:unset; box-sizing:border-box; cursor:pointer; display:inline-flex; align-items:center; gap:8px; padding:7px 12px; border-radius:10px; border:1px solid var(--line-2); background:var(--surface); font-size:.86rem; color:var(--ink); max-width:340px}
+.rkd-b:hover{border-color:var(--accent)} .rkd-b[aria-expanded="true"]{border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft)}
+.rkd-b .rkd-l{color:var(--muted)} .rkd-b b{font-weight:700; color:var(--heading); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.rkd-b.on{background:var(--accent-soft); border-color:color-mix(in srgb,var(--accent) 45%,transparent)} .rkd-b.on b{color:var(--accent)}
+.rkd-x{width:18px; height:18px; border-radius:50%; display:grid; place-items:center; font-size:11px; color:var(--accent); background:var(--surface)} .rkd-x:hover{background:var(--accent); color:#fff}
+.rkd-p{position:absolute; z-index:40; top:calc(100% + 6px); left:0; width:min(360px, 86vw); padding:6px; border-radius:14px; background:var(--surface); border:1px solid var(--line); box-shadow:0 18px 40px -16px rgba(0,56,101,.45); animation:rise31 .15s ease both}
+.rkd-q{width:100%; box-sizing:border-box; margin:0 0 6px; padding:8px 10px; border:1px solid var(--line-2); border-radius:9px; font:inherit; font-size:.86rem; background:var(--surface); color:var(--ink)}
+.rkd-o{max-height:320px; overflow:auto; display:flex; flex-direction:column}
+.rkd-i{all:unset; box-sizing:border-box; cursor:pointer; display:grid; grid-template-columns:18px minmax(0,1fr) 70px 34px; align-items:center; gap:8px; padding:7px 8px; border-radius:9px; font-size:.86rem; color:var(--ink)}
+.rkd-i:hover, .rkd-i:focus-visible{background:var(--surface-2)} .rkd-i.on{color:var(--accent); font-weight:700}
+.rkd-c{color:var(--accent); display:grid} .rkd-t{overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.rkd-bar{height:5px; border-radius:9px; background:var(--gauge-track,#E4E8EE); overflow:hidden} .rkd-bar i{display:block; height:100%; background:color-mix(in srgb,var(--accent) 60%,transparent); border-radius:9px}
+.rkd-i small{text-align:right; color:var(--muted); font-variant-numeric:tabular-nums}
+.rkd-reset{font-size:.84rem}
+.rkd-hz{all:unset; cursor:pointer; margin-left:auto; display:inline-flex; align-items:center; gap:7px; padding:7px 12px; border-radius:10px; font-size:.84rem; font-weight:600; color:#6A1B9A; background:color-mix(in srgb,#8E4FD8 9%,var(--surface)); border:1px solid color-mix(in srgb,#8E4FD8 25%,transparent)}
+.rkd-hz span{background:#8E4FD8; color:#fff; border-radius:99px; padding:0 7px; font-size:.76rem} .rkd-hz:hover{border-color:#8E4FD8}
+:root[data-theme="dark"] .rkd-hz{color:#D7B8F5}
+.hz-l{display:flex; flex-direction:column; gap:8px}
+.hz-g{display:grid; grid-template-columns:24px minmax(0,1fr) 20px minmax(160px,240px); gap:10px; align-items:center; padding:10px 12px; border:1px solid var(--line); border-radius:12px; background:var(--surface)} .hz-g:not(.on){opacity:.6}
+.hz-m{display:flex; flex-wrap:wrap; gap:6px} .hz-v{display:inline-flex; flex-direction:column; padding:4px 10px; border-radius:9px; background:var(--surface-2); font-size:.86rem; color:var(--heading)} .hz-v small{font-size:.72rem; color:var(--muted)}
+.hz-ar{color:var(--muted); text-align:center} .hz-t{padding:8px 10px; border:1px solid var(--line-2); border-radius:9px; font:inherit; font-weight:700; background:var(--surface); color:var(--heading)}
+@media (max-width:700px){ .hz-g{grid-template-columns:24px minmax(0,1fr)} .hz-ar{display:none} .hz-t{grid-column:2} }
+.cpl-d{display:grid; grid-template-columns:150px minmax(0,1fr); gap:6px 12px; margin:10px 0 0 28px; font-size:.84rem} .cpl-d dt{color:var(--muted); font-weight:600} .cpl-d dd{margin:0; color:var(--ink)}
+.cpl-bar{width:min(320px,80%)}
+.cot{grid-column:1/-1; margin:6px 0 10px; padding:12px 14px; border-radius:12px; background:var(--surface-2); border:1px solid var(--line); font-size:.86rem; color:var(--ink)}
+.cot-h{display:flex; align-items:center; gap:8px; color:var(--heading)} .cot-h b{flex:1} .cot-h .btn{display:inline-flex; align-items:center; gap:6px}
+.cot p{margin:6px 0 0} .cot small{display:block; margin-top:6px; color:var(--muted); font-size:.78rem; line-height:1.4}
+.cot-sc{display:inline-flex; flex-wrap:wrap; gap:4px; margin-left:4px} .cot-sc i{font-style:normal; font-size:.74rem; font-weight:700; padding:1px 8px; border-radius:99px}
+.cot-sc .c4{background:var(--crit-soft); color:var(--crit)} .cot-sc .c3{background:color-mix(in srgb,#E07B39 16%,var(--surface)); color:#B4561B} .cot-sc .c2{background:var(--warn-soft); color:var(--warn)} .cot-sc .c1{background:var(--ok-soft); color:var(--ok)}
+.cot-r b{font-size:1rem; color:var(--heading)}
+.cot-q{display:flex; flex-direction:column; gap:8px; margin:0 0 18px} .cot-q > b{color:var(--heading)}
+.cot-q label{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.3fr); gap:10px; align-items:center; font-size:.88rem}
+.cot-q select{padding:7px 9px; border:1px solid var(--line-2); border-radius:9px; font:inherit; background:var(--surface); color:var(--ink)}
+.cot-q label.cot-rd{display:flex; gap:8px; padding:7px 10px; border:1px solid var(--line); border-radius:10px; cursor:pointer} .cot-q label.cot-rd:has(input:checked){border-color:var(--accent); background:var(--accent-soft)}
+.cot-res{padding:12px 14px; border-radius:12px; background:var(--accent-soft); color:var(--ink); font-size:.9rem} .cot-res p{margin:6px 0 0; line-height:1.6}
 
 /* ---- identification des risques majeurs ---- */
 .mj-opts{display:flex; flex-wrap:wrap; gap:12px 22px; padding:12px 22px; border-bottom:1px solid var(--line); background:var(--surface-2)}
@@ -6509,7 +6549,7 @@ const SCHEMA = {
     {k:"categorieDetail",l:"Catégorie (libellé de votre cartographie)",t:"text",half:1},
     {k:"majeurId",l:"Cartographie des risques majeurs",t:"ref",ref:"majeurs",half:1},
     {sec:"Processus"},
-    {k:"typeProcessus",l:"Type de processus",t:"text",half:1,ph:"ex. Systèmes d'information"},
+    {k:"typeProcessus",l:"Domaine",t:"text",half:1,ph:"ex. Systèmes d'information"},
     {k:"processus",l:"Processus de référence Vigie",t:"select",o:PROCESSUS,half:1},
     {k:"macroProcessus",l:"Processus",t:"text",half:1,ph:"ex. Informatique"},
     {k:"processusDetail",l:"Sous-processus",t:"text",half:1,ph:"ex. Sauvegarde"},
@@ -8813,7 +8853,7 @@ const NAT_CTL = "Contrôle (respect de la procédure)", NAT_TEST = "Test (robust
 const estTest = t => t.nature ? String(t.nature).startsWith("Test") : !!t.typeTest;
 const natCourte = t => estTest(t) ? "Test" : "Contrôle";
 
-/* ---------- types de processus et codes automatiques ---------- */
+/* ---------- domaines et codes automatiques ---------- */
 const PROC_CODES = {"Direction générale":"DG","Stratégie & marketing":"STR","Stratégie et marketing":"STR","Achats":"ACH","Ventes":"VEN","Trésorerie":"TRE","Paie & RH":"RH","Ressources humaines":"RH","Stocks":"STK","Logistique":"LOG","Production":"PRD","Immobilisations":"IMM","Clôture comptable":"CPT","Comptabilité":"CPT","Systèmes d'information":"SI","Conformité & juridique":"JUR","Juridique":"JUR","RSE":"RSE","Qualité":"QUA","Fiscalité":"FIS","Communication":"COM","Finance":"FIN","Services généraux":"SG","Commercial":"COM"};
 const PROC_DEFAUT = ["Direction générale","Stratégie & marketing","Achats","Ventes","Production","Logistique","Stocks","Trésorerie","Clôture comptable","Fiscalité","Immobilisations","Paie & RH","Systèmes d'information","Conformité & juridique","Qualité","RSE","Services généraux"];
 function procTypes(){
@@ -8874,7 +8914,7 @@ const GRILLE_CTL_DEF = ["La procédure de référence a été appliquée","Les v
   const prop=get(C,"proprietaire"); if(prop) prop.l="Responsable de l'exécution";
   SCHEMA.controles.fields = [
     {sec:"Identification"}, get(C,"titre"), get(C,"risqueId"),
-    {k:"typeProcessus",l:"Type de processus",t:"selplus",half:1}, {k:"codeProcessus",l:"Code processus",t:"code",half:1},
+    {k:"typeProcessus",l:"Domaine",t:"selplus",half:1}, {k:"codeProcessus",l:"Code processus",t:"code",half:1},
     {k:"processusDetail",l:"Processus",t:"text",half:1,ph:"ex. Paiement des fournisseurs"}, prop,
     {sec:"Objectif du contrôle"},
     {k:"objectif",l:"Objectif : s'assurer que…",t:"textarea",ph:"ex. S'assurer que tous les mouvements bancaires sont comptabilisés et que les écarts sont expliqués."},
@@ -8924,11 +8964,11 @@ defaults = function(col){
 /* ---------- rendu des champs particuliers ---------- */
 function selplusField(f, v, ro){
   const fid="f_"+f.k, L=procTypes(); const val=String(v||"");
-  return `<div class="field ${f.half?"half":""}"><label for="${fid}">${f.l}</label><select id="${fid}" data-selplus ${ro?"disabled":""}><option value="">Choisir…</option>${val&&!L.includes(val)?`<option selected>${esc(val)}</option>`:""}${L.map(o=>`<option ${val===o?"selected":""}>${esc(o)}</option>`).join("")}<option value="__nouveau__">+ Nouveau type de processus…</option></select></div>`;
+  return `<div class="field ${f.half?"half":""}"><label for="${fid}">${f.l}</label><select id="${fid}" data-selplus ${ro?"disabled":""}><option value="">Choisir…</option>${val&&!L.includes(val)?`<option selected>${esc(val)}</option>`:""}${L.map(o=>`<option ${val===o?"selected":""}>${esc(o)}</option>`).join("")}<option value="__nouveau__">+ Nouveau domaine…</option></select></div>`;
 }
 function codeField(f, draft, ro){
   const fid="f_"+f.k, v=draft[f.k]||"";
-  return `<div class="field ${f.half?"half":""}"><label for="${fid}">${f.l} <span class="cp-auto">automatique</span></label><input type="text" id="${fid}" value="${esc(v)}" readonly class="cp-code" placeholder="Choisissez un type de processus" ${ro?"disabled":""}><span class="hint">Attribué selon le type de processus et le processus. Ex. ACH-01, ACH-02…</span></div>`;
+  return `<div class="field ${f.half?"half":""}"><label for="${fid}">${f.l} <span class="cp-auto">automatique</span></label><input type="text" id="${fid}" value="${esc(v)}" readonly class="cp-code" placeholder="Choisissez un domaine" ${ro?"disabled":""}><span class="hint">Attribué selon le domaine et le processus. Ex. ACH-01, ACH-02…</span></div>`;
 }
 function grillePoints(draft){
   if(estTest(draft)) return GRILLE_TEST;
@@ -9041,7 +9081,7 @@ insightsFor = function(v){
   const it=(col,L)=>L.map(x=>({col,id:x.id}));
   if(v==="risques" || v==="controles"){
     const col=v, L=S[col].filter(sansCode);
-    if(L.length) I.push({lvl:"info", n:L.length, t:plural(L.length, v==="risques"?"risque sans code processus":"fiche sans code processus", v==="risques"?"risques sans code processus":"fiches sans code processus"), s:"Vigie peut les attribuer automatiquement à partir du type de processus.", items:it(col,L), act:{k:"codes", l:"Attribuer les codes"}});
+    if(L.length) I.push({lvl:"info", n:L.length, t:plural(L.length, v==="risques"?"risque sans code processus":"fiche sans code processus", v==="risques"?"risques sans code processus":"fiches sans code processus"), s:"Vigie peut les attribuer automatiquement à partir du domaine.", items:it(col,L), act:{k:"codes", l:"Attribuer les codes"}});
   }
   if(v==="controles"){
     const L=S.controles.filter(k=>!String(k.objectif||"").trim()||!String(k.pointsControle||"").trim());
@@ -9058,7 +9098,7 @@ insightsFor = function(v){
 document.addEventListener("change", e=>{
   const t=e.target; if(!(t instanceof Element) || !drawer) return;
   if(t.matches("select[data-selplus]") && t.value==="__nouveau__"){
-    const inp=document.createElement("input"); inp.type="text"; inp.id=t.id; inp.placeholder="Nom du nouveau type de processus"; inp.dataset.selplusNew="1"; t.replaceWith(inp); inp.focus(); return;
+    const inp=document.createElement("input"); inp.type="text"; inp.id=t.id; inp.placeholder="Nom du nouveau domaine"; inp.dataset.selplusNew="1"; t.replaceWith(inp); inp.focus(); return;
   }
   const {col}=drawer;
   if((col==="risques"||col==="controles") && ["f_typeProcessus","f_processusDetail","f_macroProcessus"].includes(t.id)){
@@ -9225,7 +9265,7 @@ function ficheSheet(sheets){
 }
 const FIC_COLS = [["refRisque",/^ref.*risque|^# id risque/],["titre",/intitule du controle/],["objectif",/^objectif/],["modeOperatoire",/mode operatoire/],["pointsControle",/points de controle/],
   ["type",/^type$/],["nature",/^nature$/],["frequence",/^frequence/],["proprietaire",/^responsable/],["preuve",/^preuve/],["echantillonnage",/^echantillon/],["traitementAnomalies",/anomalie/],["cle",/controle cle/],
-  ["typeProcessus",/type de processus/],["processusDetail",/^processus$/],["description",/^description|controle existant/]];
+  ["typeProcessus",/domaine/],["processusDetail",/^processus$/],["description",/^description|controle existant/]];
 function ficheRows(fs){
   const idx={}; FIC_COLS.forEach(([k,re])=>{ const i=fs.H.findIndex(x=>re.test(x)); if(i>=0) idx[k]=i; });
   return fs.s.rows.slice(fs.h+1).map(row=>{ const o={}; Object.entries(idx).forEach(([k,i])=>{ o[k]=String(row[i]??"").replace(/\r/g,"").trim(); }); return o; }).filter(o=>o.titre);
@@ -10309,7 +10349,7 @@ function panelChiffre(eyebrow, file){
 }
 /* ---------- import Excel des risques ---------- */
 const IMP_TARGETS = [["","Ne pas importer"],["ref","Référence / N° ID risque"],["titre","Intitulé du risque"],["description","Causes et scénarios"],["consequences","Conséquences directes"],["categorie","Catégorie de risque"],
-  ["typeProcessus","Type de processus"],["macroProcessus","Processus (colonne « # Processus »)"],["processusDetail","Sous-processus (colonne « Processus »)"],["codeProcessus","Code processus"],["activites","Activités"],["taches","Tâches / sous-tâches"],["acteurs","Acteurs en charge"],
+  ["typeProcessus","Domaine"],["macroProcessus","Processus (colonne « # Processus »)"],["processusDetail","Sous-processus (colonne « Processus »)"],["codeProcessus","Code processus"],["activites","Activités"],["taches","Tâches / sous-tâches"],["acteurs","Acteurs en charge"],
   ["proprietaire","Propriétaire"],["proba","Probabilité"],["impact","Impact"],["probaR","Probabilité résiduelle"],["impactR","Impact résiduel"],["traitement","Traitement"],
   ["controleN1","Contrôle niveau 1"],["controleN2","Contrôle niveau 2"],["maitrise","Niveau de maîtrise"],["procedures","Procédures et date de mise à jour"],["objectifsProc","Objectifs des procédures"],["majeur","Risque majeur (cartographie)"],["refPC2","Référence plan de contrôle niveau 2"]];
 function guessTarget(h){
@@ -10317,7 +10357,7 @@ function guessTarget(h){
   const hash=/^[#№]/.test(raw);
   if(/plan de controle/.test(n)) return "refPC2";
   if(/majeur|macro risque|niveau 1 de risque|risque principal|cartographie des risques/.test(n)) return "majeur";
-  if(/type de processus|type processus|famille de processus/.test(n)) return "typeProcessus";
+  if(/typ[e] de processus|type processus|famille de processus|^domaines?$|^domaine (de |d.)?(processus|activite)/.test(n)) return "typeProcessus";
   if(/code processus|code du processus/.test(n)) return "codeProcessus";
   if(/macro processus/.test(n) || (hash && /processus/.test(n))) return "macroProcessus";
   if(hash && /risque/.test(n)) return "ref";
@@ -10738,7 +10778,7 @@ document.addEventListener("submit", e=>{ const f=e.target; if(!f || !f.dataset |
    ========================================================= */
 const RG_FIELDS = ["typeProcessus","macroProcessus","processusDetail","codeProcessus","activites","taches","acteurs","consequences","impactNiveau","controleN1","controleN2","maitrise","procedures","objectifsProc","refPC2"];
 const RG_COLS = [
-  {k:"typeProcessus", l:"Type de processus", w:150, v:o=>o.typeProcessus||o.processus||"", first:1},
+  {k:"typeProcessus", l:"Domaine", w:150, v:o=>o.typeProcessus||o.processus||"", first:1},
   {k:"macroProcessus", l:"Processus", w:160},
   {k:"processusDetail", l:"Sous-processus", w:160},
   {k:"codeProcessus", l:"Code processus", w:110, mono:1},
@@ -10791,13 +10831,13 @@ function rgFilterRows(rows){
   return R;
 }
 const rgFilterCount = () => Object.keys(RG.f).length;
-/* ---------- Registre en fiches : regroupé par type de processus, chaque risque se déplie ---------- */
+/* ---------- Registre en fiches : regroupé par domaine, chaque risque se déplie ---------- */
 const RK_OPEN = new Set();
 let RK_ALL = false;
 const RK = {type:"", imp:"", mait:"", doc:""};
-const rkType = o => rgVal(rgCol("typeProcessus"), o) || "Sans type de processus";
+const rkType = o => rgVal(rgCol("typeProcessus"), o) || "Sans domaine";
 const rkImp = o => rgVal(rgCol("impactNiveau"), o);
-const IMP_ORDER = ["Très fort","Fort","Modéré","Moyen","Faible"];
+const IMP_ORDER = ["Critique","Très fort","Majeur","Fort","Significatif","Modéré","Moyen","Mineur","Faible"];
 function rkItems(s){ const t=String(s||"").replace(/\r/g,"").trim(); if(!t) return [];
   return t.split(/\s*;\s*\n+|\n+|\s+;\s+/).map(x=>x.replace(/\s*;\s*$/,"").trim()).filter(Boolean); }
 function rkVal(s){ const L=rkItems(s); if(!L.length) return '<span class="rk-none">Non renseigné</span>'; return L.length===1 ? `<p>${esc(L[0])}</p>` : `<ul>${L.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`; }
@@ -10828,9 +10868,9 @@ function rkCard(o){
     </button>
     ${open?`<div class="rk-b">
       <section class="rk-col sx-proc"><h3><span class="rk-ic">${svg('<rect x="4" y="4" width="16" height="16" rx="3" fill="currentColor" fill-opacity=".28" stroke="none"/><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 12.5h8M8 16h5"/>',15)}</span>Processus</h3>
-        <dl class="kv">${kv("Type de processus", esc(o.typeProcessus||o.processus||"—"))}${kv("Processus", esc(o.macroProcessus||"—"))}${kv("Sous-processus", esc(o.processusDetail||"—"))}${kv("Code processus", o.codeProcessus?`<span class="mono">${esc(o.codeProcessus)}</span>`:"—")}${kv("Activités", rkVal(o.activites))}${kv("Tâches / sous-tâches", rkVal(o.taches))}${kv("Acteurs en charge", rkVal(o.acteurs))}</dl></section>
+        <dl class="kv">${kv("Domaine", esc(o.typeProcessus||o.processus||"—"))}${kv("Processus", esc(o.macroProcessus||"—"))}${kv("Sous-processus", esc(o.processusDetail||"—"))}${kv("Code processus", o.codeProcessus?`<span class="mono">${esc(o.codeProcessus)}</span>`:"—")}${kv("Activités", rkVal(o.activites))}${kv("Tâches / sous-tâches", rkVal(o.taches))}${kv("Acteurs en charge", rkVal(o.acteurs))}</dl></section>
       <section class="rk-col sx-risk"><h3><span class="rk-ic">${svg('<path d="M12 3l9 16H3z" fill="currentColor" fill-opacity=".28" stroke="none"/><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 16.5v.01"/>',15)}</span>Risque</h3>
-        <dl class="kv">${kv("Risques détaillés", rkVal(o.description))}${kv("Catégorie de risque", esc(cat||"—"))}${kv("Conséquences directes", rkVal(o.consequences))}${kv("Impact", imp?`<span class="pill ${impCls(imp)}">${esc(imp)}</span>`:"—")}${kv("Criticité", `<span class="rk-crit">${scoreChip(inh(o))}${res(o)?`<span class="rg-arrow">→</span>${scoreChip(res(o))}`:""}</span> <span class="rk-sm">${L?L.n.toLowerCase():"non coté"}</span>`)}</dl></section>
+        <dl class="kv">${kv("Causes et scénarios", rkVal(o.description))}${kv("Catégorie de risque", esc(cat||"—"))}${kv("Conséquences directes", rkVal(o.consequences))}${kv("Impact", imp?`<span class="pill ${impCls(imp)}">${esc(imp)}</span>`:"—")}${kv("Criticité", `<span class="rk-crit">${scoreChip(inh(o))}${res(o)?`<span class="rg-arrow">→</span>${scoreChip(res(o))}`:""}</span> <span class="rk-sm">${L?L.n.toLowerCase():"non coté"}</span>`)}</dl></section>
       <section class="rk-col sx-ctl"><h3><span class="rk-ic">${svg('<path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z" fill="currentColor" fill-opacity=".28" stroke="none"/><path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',15)}</span>Dispositif de maîtrise</h3>
         <dl class="kv">${kv("Contrôle niveau 1", rkVal(o.controleN1)+(K.length?`<div class="chips rk-links">${K.map(k=>`<button class="chip" data-open="controles:${k.id}" title="${esc(k.titre)}">${esc(k.ref)}${k.cle?" · clé":""}</button>`).join("")}</div>`:""))}${kv("Contrôle niveau 2", rkVal(o.controleN2))}${kv("Niveau de maîtrise", o.maitrise?`<span class="pill ${RG_MAIT_CLS(o.maitrise)}">${esc(o.maitrise)}</span>`:'<span class="rk-none">À évaluer</span>')}${kv("Stratégie de traitement", trtHtml(o))}${kv("Procédures et politiques", (()=>{ const D=docsOf(o); return D.length?`<div class="rk-docs">${D.map(d=>`<button type="button" class="rk-doc" data-doc-open="${d.id}" title="Ouvrir le document">${docFileBadge(d)}<span><b>${esc(d.titre)}</b><small>${esc([d.ref,d.type,d.version?"v"+d.version:"",d.statut].filter(Boolean).join(" · "))}</small></span></button>`).join("")}</div>`:`<span class="rk-none">Aucune procédure rattachée</span>${canWrite?` <button type="button" class="linkbtn" data-open="risques:${o.id}">Rattacher</button>`:""}`; })())}${o.procedures?kv("Procédure(s) citée(s) (texte)", rkVal(o.procedures)):""}${kv("Objectifs procédures", rkVal(o.objectifsProc))}${kv("Cartographie des risques majeurs", m?`<button class="chip maj" data-open="majeurs:${m.id}">${esc(m.ref)}</button> ${esc(m.titre)}`:'<span class="rk-none">Non rattaché</span>')}${kv("Référence plan de contrôle niveau 2", o.refPC2?(pk&&typeof pkOpen==="function"?`<button class="chip" data-pk-open="${pk.id}">${esc(o.refPC2)}</button>`:`<span class="mono">${esc(o.refPC2)}</span>`):'<span class="rk-none">—</span>')}</dl></section>
       <div class="rk-f"><span class="rk-sm">${o.proprietaire?`Propriétaire : <b>${esc(o.proprietaire)}</b>`:""}</span><span class="actions-row"><button class="btn sm" data-new-ctl="${o.id}">${svg('<path d="M12 5v14M5 12h14"/>',14,2)}Ajouter un contrôle</button><button class="btn sm primary" data-open="risques:${o.id}">${svg('<path d="M4 20h4L19 9l-4-4L4 16v4z"/>',14,2)}Modifier la fiche</button></span></div>
@@ -10843,14 +10883,14 @@ function registreHtml(rows){
   const R=rkFiltered(base);
   const imps=[...new Set(base.map(rkImp).filter(Boolean))].sort((a,b)=>(IMP_ORDER.indexOf(a)+99)%99-(IMP_ORDER.indexOf(b)+99)%99);
   const maits=[...new Set(base.map(o=>o.maitrise).filter(Boolean))].sort((a,b)=>MAITRISE.indexOf(a)-MAITRISE.indexOf(b));
-  const filters = `<div class="rk-filters">${rkChips("Type de processus","type",[["","Tous",base.length],...types.map(t=>[t, t.charAt(0)+t.slice(1).toLowerCase(), base.filter(o=>rkType(o)===t).length])])}
+  const filters = `<div class="rk-filters">${rkChips("Domaine","type",[["","Tous",base.length],...types.map(t=>[t, rkPretty(t), base.filter(o=>rkType(o)===t).length])])}
     ${imps.length?rkChips("Impact","imp",[["","Tous"],...imps.map(v=>[v,v,base.filter(o=>norm(rkImp(o))===norm(v)).length])]):""}
-    ${rkChips("Niveau de maîtrise","mait",[["","Tous"],...maits.map(v=>[v,v,base.filter(o=>norm(o.maitrise)===norm(v)).length]),...(base.some(o=>!o.maitrise)?[["vide","À évaluer",base.filter(o=>!o.maitrise).length]]:[])])}
+    ${rkChips("Niveau de maîtrise","mait",[["","Tous"],...maits.map(v=>[v,v,base.filter(o=>norm(o.maitrise)===norm(v)).length]),...(base.some(o=>!o.maitrise)?[["vide","Non renseigné",base.filter(o=>!o.maitrise).length]]:[])])}
     ${rkChips("Procédure","doc",[["","Tous"],["avec","Avec procédure",base.filter(o=>docsOf(o).length).length],["sans","Sans procédure",base.filter(o=>!docsOf(o).length).length]])}</div>`;
   const groups=[...new Set(R.map(rkType))].sort((a,b)=>a.localeCompare(b,"fr")).map(t=>{ const G=R.filter(o=>rkType(o)===t).sort((a,b)=>String(a.macroProcessus||"").localeCompare(String(b.macroProcessus||""),"fr")||String(a.processusDetail||"").localeCompare(String(b.processusDetail||""),"fr")||sortRef(a,b));
     const mx=G.reduce((m,o)=>Math.max(m,cur(o)),0), L=level(mx), crit=G.filter(o=>cur(o)>=15).length, nm=G.filter(o=>!o.maitrise).length;
-    return {t, G, html:`<section class="rk-grp" id="rk-${slugId(t)}"><div class="rk-gh"><div><span class="eyebrow" style="--c:var(--accent)">Type de processus</span><h2>${esc(t.charAt(0)+t.slice(1).toLowerCase())}</h2></div><span class="rk-gs">${G.length} ${plural(G.length,"risque")}${crit?` · <b style="color:var(--crit)">${crit} ${plural(crit,"critique")}</b>`:""}${nm?` · ${nm} à évaluer`:""}${L?` · ${scoreChip(mx)}`:""}</span></div>${G.map(rkCard).join("")}</section>`}; });
-  const toc = groups.length>1 ? `<nav class="rk-toc" aria-label="Types de processus"><span class="rk-fl">Sommaire</span>${groups.map(g=>`<a href="#rk-${slugId(g.t)}" data-rk-go="rk-${slugId(g.t)}"><span>${esc(g.t.charAt(0)+g.t.slice(1).toLowerCase())}</span><small>${g.G.length}</small></a>`).join("")}</nav>` : "";
+    return {t, G, html:`<section class="rk-grp" id="rk-${slugId(t)}"><div class="rk-gh"><div><span class="eyebrow" style="--c:var(--accent)">Domaine</span><h2>${esc(rkPretty(t))}</h2></div><span class="rk-gs">${G.length} ${plural(G.length,"risque")}${crit?` · <b style="color:var(--crit)">${crit} ${plural(crit,"critique")}</b>`:""}${nm?` · ${nm} à évaluer`:""}${L?` · ${scoreChip(mx)}`:""}</span></div>${G.map(rkCard).join("")}</section>`}; });
+  const toc = groups.length>1 ? `<nav class="rk-toc" aria-label="Domaines"><span class="rk-fl">Sommaire</span>${groups.map(g=>`<a href="#rk-${slugId(g.t)}" data-rk-go="rk-${slugId(g.t)}"><span>${esc(g.t.charAt(0)+g.t.slice(1).toLowerCase())}</span><small>${g.G.length}</small></a>`).join("")}</nav>` : "";
   return filters + (R.length ? `<div class="rk-layout ${toc?"":"solo"}">${toc}<div class="rk-list">${groups.map(g=>g.html).join("")}</div></div>`
     : `<div class="panel"><div class="empty"><b>Aucun risque avec ces filtres</b><p><button class="linkbtn" data-rk-reset>Afficher tous les risques</button></p></div></div>`)
     + `<p class="rg-foot">${R.length} ${plural(R.length,"risque")} sur ${S.risques.length} · cliquez un risque pour afficher le détail de ses rubriques.</p>`;
@@ -10886,7 +10926,7 @@ function xlsxStyled(sheets){
   return new Blob([out instanceof Uint8Array?out:new Uint8Array(out)], {type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
 }
 const RG_XL = [
-  ["TYPE DE PROCESSUS",18,o=>o.typeProcessus||o.processus],["# PROCESSUS",20,o=>o.macroProcessus],["PROCESSUS",20,o=>o.processusDetail],["CODE PROCESSUS",14,o=>o.codeProcessus],
+  ["DOMAINE",18,o=>o.typeProcessus||o.processus],["# PROCESSUS",20,o=>o.macroProcessus],["PROCESSUS",20,o=>o.processusDetail],["CODE PROCESSUS",14,o=>o.codeProcessus],
   ["ACTIVITES",34,o=>o.activites],["TACHES/SOUS TACHES",34,o=>o.taches],["ACTEURS EN CHARGE",24,o=>o.acteurs],["# ID RISQUE",11,o=>o.ref],["RISQUES",30,o=>o.titre],
   ["RISQUES DETAILLES",50,o=>o.description],["CATEGORIE DE RISQUE",26,o=>o.categorieDetail||o.categorie],["CONSEQUENCES DIRECTES",38,o=>o.consequences],["IMPACT",12,o=>o.impactNiveau||(o.impact?IMPACT[o.impact-1]:"")],
   ["CONTRÔLE\nNiveau 1",38,o=>[o.controleN1, ...S.controles.filter(k=>k.risqueId===o.id).map(k=>`${k.ref} ${k.titre}`)].filter(Boolean).join("\n")],["CONTRÔLE\nNiveau 2",38,o=>o.controleN2],["NIVEAU DE MAITRISE",16,o=>o.maitrise],
@@ -11197,7 +11237,7 @@ async function docExportXlsx(){
     docRisks(d.id).map(r=>`${r.ref} ${r.titre}`).join("\n"), docControls(d.id).map(k=>`${k.ref} ${k.titre}`).join("\n"), docTests(d.id).map(t=>`${t.date||""} ${byId("controles",t.controleId)?.titre||""} : ${t.resultat||""}`).join("\n"), d.resume||""]; });
   const sans=S.risques.filter(r=>!docsOf(r).length).sort((a,b)=>cur(b)-cur(a));
   const blob=xlsxStyled([{name:"Référentiel documentaire", cols:cols.map(([h,w])=>({h,w})), rows, firstFill:true, bold:[1], freezeCols:2},
-    {name:"Risques sans procédure", cols:[{h:"# ID RISQUE",w:12},{h:"RISQUE",w:50},{h:"TYPE DE PROCESSUS",w:24},{h:"CRITICITÉ",w:12},{h:"PROCÉDURE CITÉE (TEXTE)",w:50}], rows:sans.map(r=>[r.ref||"", r.titre||"", r.typeProcessus||r.processus||"", cur(r)||"", r.procedures||""]), firstFill:true, freezeCols:1}]);
+    {name:"Risques sans procédure", cols:[{h:"# ID RISQUE",w:12},{h:"RISQUE",w:50},{h:"DOMAINE",w:24},{h:"CRITICITÉ",w:12},{h:"PROCÉDURE CITÉE (TEXTE)",w:50}], rows:sans.map(r=>[r.ref||"", r.titre||"", r.typeProcessus||r.processus||"", cur(r)||"", r.procedures||""]), firstFill:true, freezeCols:1}]);
   await saveFile(`referentiel-documentaire-${TODAY_ISO}.xlsx`, blob);
 }
 function renderDocuments(){
@@ -11783,7 +11823,7 @@ const E8RULES = [
         const res=await e8add("actions", a, `Plan ${a.ref} créé pour ${k.ref||k.titre}`); await W.update("tests", t.id, {actionId:res.id}); return {undo:async()=>{ await W.update("tests",t.id,{actionId:""}); await res.undo(); }, t:res.t}; }}; }).filter(Boolean); }},
   {id:"cloture", lvl:3, auto:true, lib:"Clôturer les actions résolues par un test efficace", scan(){ return S.actions.filter(a=>isOpen(a) && a.controleId).map(a=>{ const t=lastTest(a.controleId); if(!t || t.resultat!=="Efficace" || String(t.date)<=String(a.creeLe||"").slice(0,10)) return null;
       return {col:"actions", oid:a.id, ref:a.ref, t:`Action résolue : ${a.titre}`, d:`Le contrôle a été jugé efficace le ${fmtD(t.date)} (${t.ref}) : l'action peut être clôturée.`, fixL:"Clôturer", fix:()=>e8upd("actions", a.id, {statut:"Réalisé", avancement:100, preuves:[a.preuves, `Test efficace ${t.ref} du ${fmtD(t.date)} | clôture automatique`].filter(Boolean).join("\n")})}; }).filter(Boolean); }},
-  {id:"codes", lvl:3, auto:true, lib:"Attribuer les codes processus manquants", scan(){ if(typeof procCode!=="function") return []; return ["risques","controles"].flatMap(col=>S[col].filter(o=>o.typeProcessus && !o.codeProcessus).map(o=>({col, oid:o.id, ref:o.ref, t:`Code processus manquant : ${o.titre}`, d:`Vigie peut l'attribuer à partir du type de processus « ${o.typeProcessus} ».`, fixL:"Attribuer", fix:()=>e8upd(col, o.id, {codeProcessus:procCode(o.typeProcessus, o.processusDetail||o.macroProcessus||"", col, o.id), codeAuto:true})}))); }},
+  {id:"codes", lvl:3, auto:true, lib:"Attribuer les codes processus manquants", scan(){ if(typeof procCode!=="function") return []; return ["risques","controles"].flatMap(col=>S[col].filter(o=>o.typeProcessus && !o.codeProcessus).map(o=>({col, oid:o.id, ref:o.ref, t:`Code processus manquant : ${o.titre}`, d:`Vigie peut l'attribuer à partir du domaine « ${o.typeProcessus} ».`, fixL:"Attribuer", fix:()=>e8upd(col, o.id, {codeProcessus:procCode(o.typeProcessus, o.processusDetail||o.macroProcessus||"", col, o.id), codeAuto:true})}))); }},
   {id:"coherence", lvl:2, auto:true, lib:"Rendre la cotation résiduelle cohérente avec la brute", scan(){ return S.risques.filter(r=>r.proba && r.impact && ((r.probaR||0)>r.proba || (r.impactR||0)>r.impact)).map(r=>({col:"risques", oid:r.id, ref:r.ref, t:`Résiduel supérieur au brut : ${r.titre}`, d:"Un risque ne peut pas être plus fort après contrôle qu'avant. Vigie ramène le résiduel au niveau du brut.", fixL:"Corriger", fix:()=>e8upd("risques", r.id, {probaR:Math.min(r.probaR||r.proba, r.proba), impactR:Math.min(r.impactR||r.impact, r.impact)})})); }},
   {id:"echeance", lvl:2, auto:true, lib:"Fixer une échéance aux actions qui n'en ont pas", scan(){ return S.actions.filter(a=>isOpen(a) && !a.echeance).map(a=>({col:"actions", oid:a.id, ref:a.ref, t:`Action sans échéance : ${a.titre}`, d:"Une action sans date n'avance pas. Vigie propose une échéance à 60 jours.", fixL:"Fixer à 60 j", fix:()=>e8upd("actions", a.id, {echeance:addDays(60)})})); }},
   {id:"sansctl", lvl:1, auto:false, lib:"Rédiger la fiche des risques critiques sans contrôle", scan(){ return S.risques.filter(r=>cur(r)>=15 && !S.controles.some(k=>k.risqueId===r.id)).map(r=>({col:"risques", oid:r.id, ref:r.ref, t:`Risque critique sans contrôle : ${r.titre}`, d:`Criticité ${cur(r)}. Vigie peut rédiger une fiche de contrôle à partir du registre.`, fixL:"Rédiger la fiche", fix: typeof autoFiche==="function" ? async()=>{ const f=autoFiche(r); const next=refSeq("controles"); return e8add("controles", {...f, ref:next()}, `Fiche de contrôle créée pour ${r.ref}`); } : null})); }},
@@ -12931,7 +12971,7 @@ function procInfer(col, o){
   if(!o.processus){ const r=(T?procRef(T):"")||(hit?hit[4]:"")||procRef(p.typeProcessus)||procRef(M2); if(r) p.processus=r; }
   return p; }
 E8RULES.push({id:"procfill", lvl:3, auto:true, lib:"Compléter les niveaux de processus manquants", scan(){ return ["risques","controles"].flatMap(col=>S[col].map(o=>{ const p=procInfer(col,o); const k=Object.keys(p); if(!k.length) return null;
-  const lab={typeProcessus:"type de processus",macroProcessus:"processus",processusDetail:"sous-processus",processus:"processus de référence"};
+  const lab={typeProcessus:"domaine",macroProcessus:"processus",processusDetail:"sous-processus",processus:"processus de référence"};
   return {col, oid:o.id, ref:o.ref, t:`Processus à compléter : ${o.titre}`, d:`Vigie propose : ${k.map(x=>`${lab[x]} « ${p[x]} »`).join(", ")}.`, fixL:"Compléter", fix:()=>e8upd(col, o.id, p)}; }).filter(Boolean)); }});
 /* dans la fiche : listes de valeurs déjà utilisées, et remplissage dès que l'on tape */
 function procDL(col, key, parentKey, parentVal){ const V=[...new Set(S[col].filter(o=>!parentKey || !parentVal || norm(o[parentKey]||"")===norm(parentVal)).map(o=>o[key]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"fr")); return V; }
@@ -12947,7 +12987,7 @@ function procApply(p, note){ const cur=k=>{ const el=document.getElementById("f_
   return keys.length; }
 document.addEventListener("change", e=>{ const t=e.target; if(!(t instanceof Element) || !drawer || !["risques","controles"].includes(drawer.col)) return;
   if(!["f_titre","f_typeProcessus","f_macroProcessus","f_processusDetail"].includes(t.id)) return;
-  setTimeout(()=>{ const d0={...drawer.draft}; document.querySelectorAll("#drawerHost [id^='f_']").forEach(el=>{ if(("value" in el) && el.value!=="" && el.type!=="checkbox") d0[el.id.slice(2)]=el.value; }); const p=procInfer(drawer.col, d0); delete p.processusDetail; if(t.id!=="f_titre") procApply(p); procDrawer(); }, 30); });
+  setTimeout(()=>{ if(!drawer) return; const d0={...drawer.draft}; document.querySelectorAll("#drawerHost [id^='f_']").forEach(el=>{ if(("value" in el) && el.value!=="" && el.type!=="checkbox") d0[el.id.slice(2)]=el.value; }); const p=procInfer(drawer.col, d0); delete p.processusDetail; if(t.id!=="f_titre") procApply(p); procDrawer(); }, 30); });
 document.addEventListener("click", async e=>{ const b=e.target instanceof Element && e.target.closest("[data-pf-fill]"); if(!b || !drawer) return; e.stopPropagation();
   const d={...drawer.draft}; document.querySelectorAll("#drawerHost [id^='f_']").forEach(el=>{ const k=el.id.slice(2); if(("value" in el) && el.value!=="" && el.type!=="checkbox") d[k]=el.value; }); b.disabled=true; b.querySelector("span").textContent="Je regarde…";
   let p=procInfer("risques", d);
@@ -12965,6 +13005,209 @@ Réponds en JSON avec exactement ces clés.`, {modelTier:"quick"});
   if(n){ E8.advAll=true; e8save(); b.closest(".body")?.classList.add("ess-all"); argosMood("happy",1500); } }, true);
 const _e8pd5 = paintDrawer; paintDrawer = function(){ _e8pd5(); try{ procDrawer(); }catch(_){} };
 
+/* =========================================================
+   Itération 3 : filtres du registre en listes déroulantes, libellés propres, harmonisation des domaines
+   ========================================================= */
+const RKP_ACR=["RH","SI","DSI","RSE","IT","QSE","HSE","BTP","DAF","DG","RGPD","CSE","PCA","ERP","CRM","SAV","R&D"];
+const RKP_ACC={operationnel:"opérationnel",operationnelle:"opérationnelle",securite:"sécurité",developpement:"développement",strategie:"stratégie",generale:"générale",general:"général",systemes:"systèmes",systeme:"système",tresorerie:"trésorerie",comptabilite:"comptabilité",conformite:"conformité",controle:"contrôle",controles:"contrôles",qualite:"qualité",sante:"santé",societe:"société",activite:"activité",activites:"activités",electrique:"électrique",energie:"énergie",etudes:"études",reseau:"réseau",reseaux:"réseaux",surete:"sûreté",cloture:"clôture",immobilisations:"immobilisations",strategique:"stratégique",securites:"sécurités",equipements:"équipements",exploitation:"exploitation",maitrise:"maîtrise",prevention:"prévention",gestion:"gestion",televente:"télévente",telecom:"télécom",telecoms:"télécoms",regulation:"régulation",reglementaire:"réglementaire",ingenierie:"ingénierie"};
+function rkPretty(t){ const s=String(t||"").trim(); if(!s) return s; const up=s===s.toUpperCase() && /[A-Z]/.test(s); const low=s===s.toLowerCase();
+  if(!up && !low) return s; let w=s.toLowerCase().split(/(\s+|[\/&,'’()-])/);
+  w=w.map(x=>{ const U=x.toUpperCase(); if(RKP_ACR.includes(U)) return U; return RKP_ACC[x]||x; });
+  const r=w.join(""); return r.charAt(0).toUpperCase()+r.slice(1); }
+/* ---------- barre de filtres compacte ---------- */
+const RKD={open:null, q:""};
+const RKD_SEV=["critique","tres fort","majeur","fort","significatif","modere","moyen","mineur","faible"];
+function rkdPass(){
+  if(view!=="risques") return; const box=document.querySelector("#main .rk-filters"); if(!box || box.dataset.rkd) return; box.dataset.rkd="1";
+  const F=[...box.querySelectorAll(":scope > .rk-filter")].map(f=>{ const key=f.querySelector(".rk-chip")?.dataset.rkF; const opts=[...f.querySelectorAll(".rk-chip")].map(b=>({v:b.dataset.v, l:(b.childNodes[0]?.textContent||"").trim(), n:+(b.querySelector("small")?.textContent||0), on:b.getAttribute("aria-pressed")==="true", el:b}));
+    if(key==="imp"){ const all=opts.shift(); opts.sort((a,b)=>RKD_SEV.indexOf(norm(a.l))-RKD_SEV.indexOf(norm(b.l))); opts.unshift(all); }
+    return {key, label:cxTxt(f.querySelector(".rk-fl")), opts}; }).filter(x=>x.key);
+  box._F=F; box.classList.add("rkd-hidden");
+  const act=F.filter(f=>f.opts.some(o=>o.on && o.v));
+  const bar=document.createElement("div"); bar.className="rkd"; bar._F=F;
+  const dup=hzScan().filter(g=>g.on).length;
+  bar.innerHTML=F.map((f,i)=>{ const cur=f.opts.find(o=>o.on && o.v); return `<span class="rkd-w"><button type="button" class="rkd-b ${cur?"on":""}" data-rkd="${i}" aria-expanded="${RKD.open===i}" aria-haspopup="listbox"><span class="rkd-l">${esc(f.label)}</span><b>${esc(cur?cur.l:"Tous")}</b>${cur?`<span class="rkd-x" data-rkd-x="${i}" role="button" aria-label="Retirer ce filtre">✕</span>`:svg('<path d="M6 9l6 6 6-6"/>',14,2.4)}</button>${RKD.open===i?rkdPop(f,i):""}</span>`; }).join("")
+    + (act.length>1?`<button type="button" class="linkbtn rkd-reset" data-rkd-reset>Tout réinitialiser</button>`:"")
+    + (dup&&canWrite?`<button type="button" class="rkd-hz" data-hz-open>${svg('<path d="M12 3c.6 4.2 2.8 6.4 7 7-4.2.6-6.4 2.8-7 7-.6-4.2-2.8-6.4-7-7 4.2-.6 6.4-2.8 7-7z"/>',15,2)}Harmoniser les domaines <span>${dup}</span></button>`:"");
+  box.before(bar);
+  if(RKD.open!=null) setTimeout(()=>bar.querySelector(".rkd-q")?.focus(),10);
+}
+function rkdPop(f,i){ const many=f.opts.length>9; const q=norm(RKD.q); const L=f.opts.filter(o=>!q || !o.v || norm(o.l).includes(q)); const max=Math.max(1,...f.opts.filter(o=>o.v).map(o=>o.n||0));
+  return `<div class="rkd-p" role="listbox" aria-label="${esc(f.label)}">${many?`<input class="rkd-q" type="search" placeholder="Rechercher…" value="${esc(RKD.q)}" aria-label="Rechercher dans ${esc(f.label)}">`:""}
+    <div class="rkd-o">${L.map(o=>{ const j=f.opts.indexOf(o); return `<button type="button" role="option" aria-selected="${o.on}" class="rkd-i ${o.on?"on":""}" data-rkd-o="${i}:${j}"><span class="rkd-c">${o.on?svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>',14,2.6):""}</span><span class="rkd-t">${esc(o.v?o.l:"Tous")}</span>${o.v&&o.n?`<span class="rkd-bar"><i style="width:${Math.max(4,Math.round(o.n/max*100))}%"></i></span>`:""}<small>${o.n||""}</small></button>`; }).join("")||`<p class="sub" style="padding:8px 10px;margin:0">Aucun résultat</p>`}</div></div>`; }
+document.addEventListener("click", e=>{
+  const t=e.target; if(!(t instanceof Element)) return; let x;
+  if((x=t.closest("[data-rkd-x]"))){ e.stopPropagation(); const F=x.closest(".rkd")._F[+x.dataset.rkdX]; RKD.open=null; F.opts[0].el.click(); return; }
+  if((x=t.closest("[data-rkd]"))){ e.stopPropagation(); const i=+x.dataset.rkd; RKD.open = RKD.open===i?null:i; RKD.q=""; rkdRefresh(); return; }
+  if((x=t.closest("[data-rkd-o]"))){ e.stopPropagation(); const [i,j]=x.dataset.rkdO.split(":").map(Number); const o=x.closest(".rkd")._F[i].opts[j]; RKD.open=null; RKD.q=""; if(o && !o.on) o.el.click(); else rkdRefresh(); return; }
+  if(t.closest("[data-rkd-reset]")){ e.stopPropagation(); RKD.open=null; const F=t.closest(".rkd")._F; (async()=>{ for(const f of F){ if(f.opts.some(o=>o.on&&o.v)){ const b=document.querySelector(`#main .rk-filters [data-rk-f="${f.key}"][data-v=""]`); if(b) b.click(); await new Promise(r=>setTimeout(r,30)); } } })(); return; }
+  if(RKD.open!=null && !t.closest(".rkd-p")){ RKD.open=null; rkdRefresh(); }
+}, true);
+document.addEventListener("input", e=>{ const t=e.target; if(t instanceof Element && t.matches(".rkd-q")){ RKD.q=t.value; const w=t.closest(".rkd-w"), i=RKD.open, F=t.closest(".rkd")._F; const pos=t.selectionStart; const tmp=document.createElement("div"); tmp.innerHTML=rkdPop(F[i],i); w.querySelector(".rkd-o").replaceWith(tmp.querySelector(".rkd-o")); } });
+document.addEventListener("keydown", e=>{ if(e.key==="Escape" && RKD.open!=null){ RKD.open=null; rkdRefresh(); } });
+function rkdRefresh(){ const bar=document.querySelector("#main .rkd"), box=document.querySelector("#main .rk-filters"); if(!bar||!box) return; bar.remove(); delete box.dataset.rkd; rkdPass(); }
+
+/* ---------- harmoniser les domaines ---------- */
+const HZ_SYN=[["rh","paie & rh","paie et rh","ressources humaines","paie","gestion du personnel"],["juridique","conformite & juridique","conformite et juridique","conformite"],["comptabilite","cloture comptable","comptabilite generale","finance et comptabilite"],["systemes d'information","si","dsi","informatique","systeme d'information"],["achats","achat","approvisionnements"],["ventes","commercial","vente"],["securite","surete","securite & surete"],["direction generale","gouvernance","direction"]];
+const hzKey = v => norm(String(v||"")).replace(/\s+/g," ").trim();
+function hzScan(){
+  const R=S.risques; const C={};
+  R.forEach(o=>{ const v=(o.typeProcessus||"").trim(), ref=!v&&o.processus?o.processus.trim():""; const val=v||ref; if(!val) return; const k=val+"|"+(v?"t":"r"); C[k]=C[k]||{v:val, n:0, src:v?"type":"ref"}; C[k].n++; });
+  const items=Object.values(C); const groups=[]; const used=new Set();
+  const gid=it=>{ const k=hzKey(it.v); const i=HZ_SYN.findIndex(s=>s.includes(k)); return i>=0?"syn"+i:"k:"+k; };
+  const by={}; items.forEach(it=>{ (by[gid(it)]=by[gid(it)]||[]).push(it); });
+  Object.values(by).forEach(M=>{ const typed=M.filter(m=>m.src==="type").sort((a,b)=>b.n-a.n); const best=(typed[0]||M.slice().sort((a,b)=>b.n-a.n)[0]).v; const target=rkPretty(best);
+    const need = M.length>1 || M.some(m=>m.src==="ref") || M.some(m=>m.v!==target); if(!need) return;
+    groups.push({target, members:M.sort((a,b)=>b.n-a.n), on:true, n:M.reduce((s,m)=>s+m.n,0)}); });
+  return groups.sort((a,b)=>b.members.length-a.members.length || b.n-a.n);
+}
+let HZ=null;
+function hzPanel(){
+  if(!HZ) HZ={G:hzScan()}; const G=HZ.G;
+  panel(`<div class="xp-head"><div><div class="eyebrow">Registre des risques</div><h2>Harmoniser les domaines</h2></div><button class="btn ghost" data-close-ov aria-label="Fermer">✕</button></div>
+    <div class="xp-body"><p class="sub" style="margin:0 0 14px">Vigie a repéré des libellés en double, écrits en capitales sans accents, ou des risques sans domaine qui reprennent le processus de référence Vigie. Pour chaque groupe, choisissez le nom à garder : il sera appliqué à tous les risques concernés.</p>
+      ${G.length?`<div class="hz-l">${G.map((g,i)=>`<div class="hz-g ${g.on?"on":""}"><label class="hz-ck"><input type="checkbox" data-hz-on="${i}" ${g.on?"checked":""} aria-label="Appliquer ce regroupement"></label>
+        <div class="hz-m">${g.members.map(m=>`<span class="hz-v">${esc(m.v)}<small>${m.n}${m.src==="ref"?" · sans type, d'après le processus de référence":""}</small></span>`).join("")}</div>
+        <span class="hz-ar" aria-hidden="true">→</span><input class="hz-t" type="text" value="${esc(g.target)}" data-hz-t="${i}" aria-label="Nom à garder" list="hzDL"></div>`).join("")}</div>
+        <datalist id="hzDL">${[...new Set(G.map(g=>g.target))].map(v=>`<option value="${esc(v)}">`).join("")}</datalist>`:`<p>Tout est déjà harmonisé.</p>`}</div>
+    <div class="xp-foot"><span class="sub">Seul le domaine change ; tout s'annule en un clic.</span><span class="actions-row"><button class="btn" data-close-ov>Annuler</button>${G.length?`<button class="btn primary" data-hz-go>Harmoniser ${G.filter(g=>g.on).reduce((s,g)=>s+g.n,0)} risques</button>`:""}</span></div>`, "wide");
+}
+async function hzApply(){
+  const G=HZ.G.filter(g=>g.on && String(g.target).trim()); const done=[]; E8APPLY=true;
+  try{ for(const g of G){ const tgt=String(g.target).trim(); const keys=new Set(g.members.map(m=>m.v+"|"+(m.src==="type"?"t":"r")));
+      for(const o of S.risques){ const v=(o.typeProcessus||"").trim(), ref=!v&&o.processus?o.processus.trim():""; const k=v?v+"|t":ref?ref+"|r":""; if(!k || !keys.has(k) || v===tgt) continue;
+        const prev={typeProcessus:o.typeProcessus||""}; await W.update("risques", o.id, {typeProcessus:tgt, modifieLe:nowIso()}); done.push({t:`${o.ref||""} : ${tgt}`, undo:()=>W.update("risques",o.id,prev)}); } } }
+  finally{ setTimeout(()=>E8APPLY=false,500); }
+  HZ=null; closeOverlay(); E8CACHE=null;
+  if(done.length){ const j={le:new Date(), items:done}; e8jrPush(j); logHist("risques","",{titre:`Harmonisation des domaines (${done.length} risques)`},"modification"); toastUndo(`${done.length} risques harmonisés`, ()=>e8undoPass(j)); argosMood("happy",2000); }
+  RK.type=""; render();
+}
+document.addEventListener("change", e=>{ const t=e.target; if(!(t instanceof Element) || !HZ) return;
+  if(t.matches("[data-hz-on]")){ HZ.G[+t.dataset.hzOn].on=t.checked; hzPanel(); }
+  if(t.matches("[data-hz-t]")){ HZ.G[+t.dataset.hzT].target=t.value; } }, true);
+document.addEventListener("click", e=>{ const t=e.target; if(!(t instanceof Element)) return;
+  if(t.closest("[data-hz-open]")){ e.stopPropagation(); HZ=null; hzPanel(); return; }
+  if(t.closest("[data-hz-go]")){ e.stopPropagation(); document.querySelectorAll("[data-hz-t]").forEach(i=>{ HZ.G[+i.dataset.hzT].target=i.value; }); hzApply(); return; } }, true);
+E8RULES.push({id:"hztypes", lvl:3, auto:false, lib:"Harmoniser les domaines", scan(){ const G=hzScan(); const n=G.reduce((s,g)=>s+g.n,0); return G.length?[{col:"", oid:"hz", ref:"Registre", t:`${G.length} domaines à harmoniser`, d:`Doublons, capitales ou risques sans type (${n} risques concernés).`, fixL:"Harmoniser", panel:()=>{ HZ=null; hzPanel(); }, go:()=>{ HZ=null; hzPanel(); }}]:[]; }});
+const _e8r6 = render; render = function(){ _e8r6(); try{ rkdPass(); }catch(err){ console.warn(err); } };
+
+/* ---------- Itération 3 : compléter toute la cartographie ---------- */
+const LIBF={
+ "Traitement des factures fournisseurs":["Réception et enregistrement des factures\nRapprochement facture, commande et réception\nValidation et mise en paiement","Saisir la facture dans l'ERP\nVérifier le rapprochement à trois voies\nObtenir la validation du budgétaire\nTransmettre au paiement","Facture enregistrée deux fois\nFacture sans commande ni réception\nFacture fictive émise par un faux fournisseur","Paiement indu ou en double\nPerte financière\nComptes fournisseurs faux"],
+ "Paiements fournisseurs":["Préparation des campagnes de paiement\nValidation des paiements\nGestion des coordonnées bancaires","Extraire les factures échues\nFaire valider la campagne par deux personnes\nVérifier toute modification de RIB par contre-appel","Changement de RIB frauduleux\nPaiement sans double validation\nVirement émis vers un compte non vérifié","Perte financière directe\nFraude difficile à récupérer\nAtteinte à la relation fournisseur"],
+ "Notes de frais":["Saisie et justification des dépenses\nValidation hiérarchique\nRemboursement","Joindre les justificatifs\nContrôler le respect de la politique de dépenses\nValider puis rembourser","Dépense fictive ou majorée\nJustificatif réutilisé\nValidation par la personne elle-même","Perte financière\nRedressement social ou fiscal\nCulture de tolérance aux écarts"],
+ "Paie":["Collecte des éléments variables\nCalcul et contrôle de la paie\nDéclarations sociales","Recueillir absences, primes et heures\nContrôler les écarts d'un mois sur l'autre\nValider avant virement","Erreur de saisie d'un élément variable\nSalarié fictif ou parti encore payé\nModification non autorisée d'un salaire","Trop-perçu ou rappel de salaire\nRedressement URSSAF\nClimat social dégradé"],
+ "Entrées et sorties du personnel":["Recrutement et intégration\nCréation des accès et du dossier salarié\nDépart et restitution","Vérifier les pièces à l'embauche\nOuvrir les accès nécessaires\nFermer les accès et récupérer le matériel au départ","Accès laissés actifs après un départ\nDossier d'embauche incomplet\nMatériel non restitué","Accès frauduleux aux systèmes\nNon-conformité sociale\nPerte de matériel"],
+ "Inventaires":["Suivi des entrées et sorties de stock\nInventaires physiques\nAnalyse des écarts","Enregistrer chaque mouvement\nCompter régulièrement les articles sensibles\nJustifier et valider les écarts","Vol ou perte de marchandises\nÉcarts non analysés\nStock mal valorisé","Perte financière\nComptes faux à la clôture\nRuptures de stock"],
+ "Sauvegarde":["Planification des sauvegardes\nSurveillance des sauvegardes\nTests de restauration","Programmer les sauvegardes quotidiennes\nVérifier les comptes rendus d'échec\nRestaurer un échantillon chaque trimestre","Sauvegarde en échec non détectée\nSauvegarde jamais testée\nSauvegarde stockée au même endroit que les données","Perte définitive de données\nArrêt prolongé de l'activité\nCoût de reconstitution"],
+ "Gestion des accès":["Attribution des droits\nRevue périodique des habilitations\nRetrait des accès","Valider chaque demande d'accès\nRevoir les droits avec les responsables\nSupprimer les comptes inutilisés","Droits excessifs ou incompatibles\nCompte d'un ancien salarié encore actif\nMots de passe partagés","Fraude ou fuite de données\nModification non autorisée\nNon-conformité RGPD"],
+ "Sécurité informatique":["Protection des postes et serveurs\nSensibilisation des utilisateurs\nGestion des incidents","Mettre à jour les correctifs\nFaire des campagnes contre l'hameçonnage\nSuivre les alertes de sécurité","Rançongiciel\nHameçonnage réussi\nFaille non corrigée","Arrêt de l'activité\nFuite de données\nRançon et coûts de remise en état"],
+ "Clôture des comptes":["Préparation des écritures de clôture\nRapprochements et justifications\nRevue des états financiers","Passer les provisions et régularisations\nJustifier les comptes sensibles\nFaire relire par une seconde personne","Écriture oubliée ou erronée\nCompte non justifié\nEstimation non documentée","Comptes inexacts\nRéserve des commissaires aux comptes\nMauvaise décision de gestion"],
+ "Facturation et encaissement clients":["Émission des factures\nSuivi des encaissements\nRelance des impayés","Facturer à partir des livraisons\nLettrer les encaissements\nRelancer selon un calendrier","Prestation non facturée\nAvoir non justifié\nImpayé non relancé","Perte de chiffre d'affaires\nTension de trésorerie\nCréances irrécouvrables"],
+ "Commandes et sélection des fournisseurs":["Expression du besoin\nMise en concurrence\nPassation de la commande","Comparer au moins trois offres\nVérifier le fournisseur (documents légaux)\nFaire valider la commande selon les délégations","Achat sans mise en concurrence\nConflit d'intérêts\nCommande hors délégation","Surcoût\nRisque de corruption\nDépendance à un fournisseur"],
+ "Immobilisations":["Acquisition et mise en service\nSuivi du registre\nSorties d'actifs","Enregistrer chaque acquisition\nRapprocher registre et inventaire physique\nDocumenter les cessions et mises au rebut","Actif non enregistré\nAmortissement erroné\nSortie non comptabilisée","Comptes faux\nPerte d'actifs\nFiscalité erronée"],
+ "Gestion de caisse":["Encaissements et décaissements en espèces\nArrêtés de caisse\nDépôts en banque","Tenir un brouillard de caisse\nCompter la caisse à deux\nDéposer régulièrement les fonds","Écart de caisse inexpliqué\nVol d'espèces\nDépense sans justificatif","Perte financière\nFraude\nComptes faux"],
+ "Protection des données personnelles":["Tenue du registre des traitements\nGestion des droits des personnes\nGestion des violations","Mettre à jour le registre\nRépondre aux demandes dans le délai d'un mois\nNotifier la CNIL sous 72 heures si besoin","Donnée conservée trop longtemps\nDonnée envoyée au mauvais destinataire\nSous-traitant non encadré","Sanction de la CNIL\nAtteinte à la vie privée\nPerte de confiance"],
+ "Veille et conformité réglementaire":["Veille réglementaire\nMise en conformité\nSuivi des contentieux","Recenser les nouvelles obligations\nDésigner un responsable par obligation\nSuivre les échéances déclaratives","Obligation nouvelle non détectée\nDéclaration faite en retard\nContrat non conforme","Amende ou sanction\nContentieux\nAtteinte à l'image"],
+ "Santé et sécurité au travail":["Évaluation des risques professionnels\nFormation et habilitations\nSuivi des accidents","Mettre à jour le document unique\nVérifier la validité des habilitations\nAnalyser chaque accident","Habilitation périmée\nConsigne de sécurité non respectée\nDocument unique obsolète","Accident grave\nResponsabilité pénale du dirigeant\nArrêt de chantier"],
+ "Reporting extra-financier":["Collecte des indicateurs\nConsolidation\nPublication","Définir chaque indicateur\nContrôler les données collectées\nFaire valider avant publication","Donnée erronée ou non documentée\nIndicateur mal défini\nCollecte incomplète","Information publiée fausse\nNon-conformité CSRD\nAccusation d'écoblanchiment"],
+ "Pilotage de la production":["Planification\nContrôle qualité\nMaintenance","Planifier la charge\nContrôler les produits avant livraison\nSuivre le plan de maintenance","Défaut non détecté\nPanne d'un équipement critique\nRetard de production","Réclamations clients\nPénalités de retard\nCoûts de non-qualité"],
+ "Gouvernance et pilotage":["Délégations de pouvoirs\nPilotage des projets\nReporting à la direction","Tenir à jour les délégations\nSuivre budget et délais des projets\nPrésenter les indicateurs clés","Décision prise hors délégation\nDérive de projet non signalée\nIndicateur non fiable","Engagement non maîtrisé\nPerte financière\nMauvaise décision stratégique"]};
+const CPL_F=[["activites","Activités"],["taches","Tâches / sous-tâches"],["description","Causes et scénarios"],["consequences","Conséquences directes"]];
+let CPL=null;
+function cplTodo(){ return S.risques.filter(o=>CPL_F.some(([k])=>!String(o[k]||"").trim())); }
+function cplLocal(o){ const p={}; const pi=procInfer("risques",o); const sub=o.processusDetail||pi.processusDetail; const n=norm([o.titre,o.description,o.macroProcessus,sub].join(" ")); let key=sub&&LIBF[sub]?sub:""; if(!key){ const h=SUBP.find(([re])=>re.test(n)); if(h) key=h[1]; }
+  Object.assign(p, pi); if(key){ const L=LIBF[key]; CPL_F.forEach(([k],i)=>{ if(!String(o[k]||"").trim()) p[k]=L[i]; }); }
+  Object.keys(p).forEach(k=>{ if(String(o[k]||"").trim()) delete p[k]; }); return p; }
+async function cplRun(){
+  const L=cplTodo(); CPL={state:"run", done:0, total:L.length, items:[]}; cplPanel();
+  const sample = typeof samplerP!=="undefined" ? await samplerP : null; let viaClaude=!!(sample && sample.json);
+  for(let i=0;i<L.length;i+=8){ const B=L.slice(i,i+8); let R=null;
+    if(viaClaude){ try{ R=await sample.json(`Tu complètes la cartographie des risques d'une entreprise française pour un outil de contrôle interne. Français simple, sans emoji, concret.
+Pour chaque risque, complète UNIQUEMENT les champs vides parmi : typeProcessus (domaine), macroProcessus (processus), processusDetail (sous-processus), activites (2 à 4 activités, une par ligne), taches (3 à 5 tâches concrètes, une par ligne), description (causes et scénarios, 2 à 4, un par ligne), consequences (2 à 4 conséquences directes, une par ligne).
+Reprends le vocabulaire déjà utilisé : domaines ${JSON.stringify(procDL("risques","typeProcessus").slice(0,25))}, processus ${JSON.stringify(procDL("risques","macroProcessus").slice(0,40))}.
+Risques : ${JSON.stringify(B.map(o=>({id:o.id, titre:o.titre, categorie:o.categorie||"", majeur:byId("majeurs",o.majeurId)?.titre||"", deja:Object.fromEntries(["typeProcessus","macroProcessus","processusDetail","activites","taches","description","consequences"].filter(k=>String(o[k]||"").trim()).map(k=>[k,String(o[k]).slice(0,200)]))})))}
+Réponds en JSON : {"risques":[{"id":"…", "champs":{…}}]}`, {modelTier:"default"}); }catch(_){ R=null; viaClaude=false; } }
+    B.forEach(o=>{ let p=null; const hit=R&&Array.isArray(R.risques)&&R.risques.find(x=>x.id===o.id);
+      if(hit && hit.champs){ p={}; Object.entries(hit.champs).forEach(([k,v])=>{ if(["typeProcessus","macroProcessus","processusDetail","activites","taches","description","consequences"].includes(k) && v && !String(o[k]||"").trim()) p[k]=String(v).slice(0,900); }); if(!p.processus && !o.processus){ const r=procRef(p.typeProcessus||o.typeProcessus)||procRef(p.macroProcessus||o.macroProcessus); if(r) p.processus=r; } }
+      if(!p || !Object.keys(p).length) p=cplLocal(o);
+      if(Object.keys(p).length) CPL.items.push({o, p, on:true, src:hit?"claude":"bib"}); });
+    CPL.done=Math.min(L.length,i+8); if(CPL.state==="run") cplPanel(); }
+  CPL.state="list"; cplPanel();
+}
+function cplPanel(){
+  const C=CPL; const lab=Object.fromEntries([...CPL_F,["typeProcessus","Domaine"],["macroProcessus","Processus"],["processusDetail","Sous-processus"],["processus","Processus de référence"]]);
+  if(!C){ const n=cplTodo().length; panel(`<div class="xp-head"><div><div class="eyebrow">Cartographie</div><h2>Compléter la cartographie</h2></div><button class="btn ghost" data-close-ov aria-label="Fermer">✕</button></div>
+    <div class="xp-body"><div class="sug-run">${arSvg(64)}${n?`<p><b>${n} ${plural(n,"risque a","risques ont")} des champs vides</b> : activités, tâches, causes et scénarios, conséquences, niveaux de processus.</p><p class="sub">Je prépare des propositions pour chacun, en reprenant votre vocabulaire. Vous les relisez avant tout enregistrement.</p>`:`<p><b>Toutes vos fiches de risque sont complètes.</b></p><p class="sub">Dès qu'un risque aura un champ vide, je pourrai vous proposer de quoi le remplir.</p>`}</div></div>
+    <div class="xp-foot"><span class="sub">${typeof samplerP!=="undefined"?"Propositions rédigées avec Claude quand il est disponible, sinon avec la bibliothèque de Vigie.":"Propositions tirées de la bibliothèque de Vigie."}</span><span class="actions-row"><button class="btn" data-close-ov>Annuler</button>${n?`<button class="btn primary" data-cpl-run>Préparer les propositions</button>`:""}</span></div>`, "wide"); return; }
+  if(C.state==="run"){ panel(`<div class="xp-head"><div><div class="eyebrow">Cartographie</div><h2>Je complète vos risques…</h2></div></div><div class="xp-body"><div class="sug-run">${arSvg(64)}<p>${C.done} sur ${C.total} risques analysés</p><span class="kp-bar cpl-bar"><i style="width:${Math.round(C.done/Math.max(1,C.total)*100)}%"></i></span></div></div>`, "wide"); return; }
+  const on=C.items.filter(x=>x.on).length;
+  panel(`<div class="xp-head"><div><div class="eyebrow">Cartographie</div><h2>${C.items.length} risques complétés, à relire</h2></div><button class="btn ghost" data-close-ov aria-label="Fermer">✕</button></div>
+    <div class="xp-body">${C.items.length?`<div class="sug-l">${C.items.map((x,i)=>`<div class="sug-m ${x.on?"on":""}"><label class="sug-h"><input type="checkbox" data-cpl-on="${i}" ${x.on?"checked":""}><span><b>${esc(x.o.ref||"")} ${esc(x.o.titre)}</b><small>${Object.keys(x.p).length} champ${Object.keys(x.p).length>1?"s":""} · ${x.src==="claude"?"rédigé avec Claude":"bibliothèque de Vigie"}</small></span></label>
+      <dl class="cpl-d">${Object.entries(x.p).map(([k,v])=>`<dt>${esc(lab[k]||k)}</dt><dd>${esc(v).replace(/\n/g,"<br>")}</dd>`).join("")}</dl></div>`).join("")}</div>`:`<p>Je n'ai rien trouvé à proposer avec assez de certitude. Complétez quelques fiches à la main : je m'en servirai comme modèle.</p>`}</div>
+    <div class="xp-foot"><span class="sub">Tout s'annule en un clic après application.</span><span class="actions-row"><button class="btn" data-close-ov>Annuler</button>${on?`<button class="btn primary" data-cpl-go>Appliquer à ${on} risque${on>1?"s":""}</button>`:""}</span></div>`, "wide");
+}
+async function cplApply(){ const done=[]; E8APPLY=true;
+  try{ for(const x of CPL.items.filter(x=>x.on)){ done.push(await e8upd("risques", x.o.id, x.p)); } } finally{ setTimeout(()=>E8APPLY=false,500); }
+  CPL=null; closeOverlay(); E8CACHE=null;
+  if(done.length){ const j={le:new Date(), items:done}; e8jrPush(j); toastUndo(`${done.length} risques complétés`, ()=>e8undoPass(j)); argosMood("happy",2000); } render(); }
+document.addEventListener("change", e=>{ const t=e.target; if(t instanceof Element && t.matches("[data-cpl-on]") && CPL){ CPL.items[+t.dataset.cplOn].on=t.checked; cplPanel(); } }, true);
+document.addEventListener("click", e=>{ const t=e.target; if(!(t instanceof Element)) return;
+  if(t.closest("[data-cpl-open]")){ e.stopPropagation(); CPL=null; cplPanel(); return; }
+  if(t.closest("[data-cpl-run]")){ e.stopPropagation(); cplRun(); return; }
+  if(t.closest("[data-cpl-go]")){ e.stopPropagation(); cplApply(); return; } }, true);
+E8RULES.push({id:"cplcarto", lvl:3, auto:false, lib:"Compléter la cartographie", scan(){ const n=cplTodo().length; return n?[{col:"", oid:"cpl", ref:"Cartographie", t:`${n} risques à compléter (activités, tâches, causes, conséquences)`, d:"Je peux préparer des propositions pour tous, à relire avant enregistrement.", fixL:"Compléter", panel:()=>{ CPL=null; cplPanel(); }, go:()=>{ CPL=null; cplPanel(); }}]:[]; }});
+function cplBtnPass(){ if(view!=="risques" || !canWrite) return; const ar=document.querySelector("#main > .head .actions-row"); if(!ar || ar.querySelector("[data-cpl-open]")) return; const b=document.createElement("button"); b.type="button"; b.className="btn sug-btn"; b.dataset.cplOpen="1"; b.innerHTML=`${svg('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/>',16,2)}Compléter la cartographie`; const s=ar.querySelector("[data-sug-start]"); if(s) s.after(b); else ar.prepend(b); }
+
+/* ---------- Itération 3 : expliquer et aider la cotation ---------- */
+const COT_IMP=[["fin","Conséquence financière",["Moins de 10 k€","10 à 100 k€","100 k€ à 1 M€","1 à 10 M€","Plus de 10 M€"]],["jur","Conséquence juridique ou réglementaire",["Aucune","Remarque d'un contrôleur","Mise en demeure ou amende limitée","Sanction lourde ou contentieux","Retrait d'agrément, poursuites pénales"]],["img","Atteinte à l'image",["Pas visible","Connue en interne","Clients ou partenaires informés","Presse locale ou réseaux sociaux","Presse nationale, crise durable"]],["per","Conséquence pour les personnes",["Aucune","Gêne ou inconfort","Blessure légère","Blessure grave","Atteinte vitale"]],["act","Interruption de l'activité",["Aucune","Quelques heures","Quelques jours","Plusieurs semaines","Arrêt durable d'une activité"]]];
+const COT_PRO=["Jamais arrivé, presque impossible","Pourrait arriver, mais rarement (moins d'une fois en 10 ans)","Déjà arrivé ailleurs ou il y a longtemps (une fois en 3 à 10 ans)","Arrive de temps en temps (environ une fois par an)","Arrive souvent (plusieurs fois par an)"];
+const COT_CTL=[["Aucun contrôle",0],["Contrôle informel, non documenté",0],["Contrôle documenté mais pas encore testé",1],["Contrôle testé et efficace",2]];
+const COT={imp:{}, pro:0, ctl:-1};
+function cotExplain(){ const d=drawer&&drawer.draft||{}; const p=+d.proba||0, i=+d.impact||0, pr=+d.probaR||0, ir=+d.impactR||0; const s=p*i, sr=pr*ir; const L=x=>x?level(x).n:"";
+  return `<div class="cot"><div class="cot-h">${svg('<circle cx="12" cy="12" r="9"/><path d="M12 8v.01M11 12h1v5h1"/>',16,2)}<b>Comment Vigie calcule la criticité</b>${canWrite?`<button type="button" class="btn sm" data-cot-open>${arSvg(18)}M'aider à coter</button>`:""}</div>
+    <p>Criticité = probabilité × impact, de 1 à 25. <span class="cot-sc"><i class="c4">15 à 25 Critique</i><i class="c3">10 à 14 Élevé</i><i class="c2">5 à 9 Modéré</i><i class="c1">1 à 4 Faible</i></span></p>
+    <p class="cot-r">${s?`Brute : ${p} × ${i} = <b>${s}</b> · ${L(s)}`:"Brute : choisissez la probabilité et l'impact ci-dessous."}${sr?` &nbsp;→&nbsp; Résiduelle (après contrôles) : ${pr} × ${ir} = <b>${sr}</b> · ${L(sr)}`:""}</p>
+    <small>La brute décrit le risque sans contrôle ; la résiduelle, ce qui reste une fois les contrôles en place. Vigie affiche la résiduelle quand elle existe. Un risque majeur prend la criticité de son risque élémentaire le plus critique.</small></div>`; }
+function cotPass(){ if(!drawer || drawer.col!=="risques") return; const body=document.querySelector("#drawerHost .drawer .body"); if(!body) return; const sc=body.querySelector('[data-scale="proba"]'); if(!sc) return; const f=sc.closest(".field")||sc;
+  const ex=body.querySelector(".cot"); const html=cotExplain(); if(ex){ ex.outerHTML=html; } else f.insertAdjacentHTML("beforebegin", html); }
+function cotPanel(){ const res=cotResult();
+  panel(`<div class="xp-head"><div><div class="eyebrow">Aide à la cotation</div><h2>Trois questions pour coter ce risque</h2></div><button class="btn ghost" data-close-ov aria-label="Fermer">✕</button></div>
+    <div class="xp-body"><p class="sub" style="margin:0 0 14px">Pensez au scénario le plus vraisemblable, pas au pire imaginable. Si une question ne s'applique pas, laissez « Aucune ».</p>
+    <div class="cot-q"><b>1. Si le risque se produit, quelles seraient les conséquences ?</b>${COT_IMP.map(([k,l,o])=>`<label><span>${l}</span><select data-cot-i="${k}">${o.map((x,i)=>`<option value="${i+1}" ${(COT.imp[k]||1)===i+1?"selected":""}>${i+1} · ${x}</option>`).join("")}</select></label>`).join("")}</div>
+    <div class="cot-q"><b>2. À quelle fréquence cela pourrait-il arriver ?</b>${COT_PRO.map((x,i)=>`<label class="cot-rd"><input type="radio" name="cotP" value="${i+1}" ${COT.pro===i+1?"checked":""}><span>${i+1} · ${x}</span></label>`).join("")}</div>
+    <div class="cot-q"><b>3. Quels contrôles sont en place aujourd'hui ?</b>${COT_CTL.map(([x],i)=>`<label class="cot-rd"><input type="radio" name="cotC" value="${i}" ${COT.ctl===i?"checked":""}><span>${x}</span></label>`).join("")}</div>
+    <div class="cot-res">${res}</div></div>
+    <div class="xp-foot"><span class="sub">Vous pourrez toujours ajuster la cotation à la main.</span><span class="actions-row"><button class="btn" data-close-ov>Annuler</button><button class="btn primary" data-cot-go ${COT.pro?"":"disabled"}>Appliquer cette cotation</button></span></div>`, "wide"); }
+function cotCalc(){ const iv=Math.max(1,...COT_IMP.map(([k])=>COT.imp[k]||1)); const why=COT_IMP.filter(([k])=>(COT.imp[k]||1)===iv && iv>1).map(([k,l,o])=>`${l.toLowerCase()} (${o[iv-1].toLowerCase()})`);
+  const p=COT.pro||0; const red=COT.ctl>=0?COT_CTL[COT.ctl][1]:0; const pr=p?Math.max(1,p-red):0; return {i:iv, p, pr, ir:iv, why, red}; }
+function cotResult(){ const c=cotCalc(); if(!c.p) return `<p class="sub">Répondez à la question 2 pour obtenir une proposition.</p>`;
+  return `<b>Ma proposition</b><p>Impact <b>${c.i} · ${IMPACT[c.i-1]}</b>${c.why.length?` : c'est la conséquence la plus forte, ${c.why.join(" et ")}.`:" : aucune conséquence importante."}<br>Probabilité <b>${c.p} · ${PROBA[c.p-1]}</b>, d'après la fréquence que vous avez indiquée.<br>Criticité brute <b>${c.p} × ${c.i} = ${c.p*c.i}</b> (${level(c.p*c.i).n}).${COT.ctl>=0?`<br>Résiduelle <b>${c.pr} × ${c.ir} = ${c.pr*c.ir}</b> (${level(c.pr*c.ir).n}) : ${c.red?`les contrôles en place réduisent la probabilité de ${c.red} cran${c.red>1?"s":""}`:"sans contrôle efficace, le risque résiduel reste au niveau du risque brut"}.`:""}</p>`; }
+function cotSet(k,v){ const b=document.querySelector(`#drawerHost [data-scale="${k}"] [data-val="${v}"]`); if(b && b.getAttribute("aria-pressed")!=="true") b.click(); }
+document.addEventListener("change", e=>{ const t=e.target; if(!(t instanceof Element)) return;
+  if(t.matches("[data-cot-i]")){ COT.imp[t.dataset.cotI]=+t.value; document.querySelector(".cot-res").innerHTML=cotResult(); }
+  if(t.matches('input[name="cotP"]')){ COT.pro=+t.value; document.querySelector(".cot-res").innerHTML=cotResult(); const g=document.querySelector("[data-cot-go]"); if(g) g.disabled=false; }
+  if(t.matches('input[name="cotC"]')){ COT.ctl=+t.value; document.querySelector(".cot-res").innerHTML=cotResult(); } }, true);
+document.addEventListener("click", e=>{ const t=e.target; if(!(t instanceof Element)) return;
+  if(t.closest("[data-cot-open]")){ e.stopPropagation(); const d=drawer.draft||{}; COT.imp={}; COT.pro=+d.proba||0; COT.ctl=-1; cotPanel(); return; }
+  if(t.closest("[data-cot-go]")){ e.stopPropagation(); const c=cotCalc(); if(!c.p) return; closeOverlay();
+    setTimeout(()=>{ cotSet("proba",c.p); cotSet("impact",c.i); if(COT.ctl>=0){ cotSet("probaR",c.pr); cotSet("impactR",c.ir); } setTimeout(cotPass,60); toast("Cotation appliquée : vérifiez puis enregistrez."); argosMood("happy",1500); }, 60); return; }
+  if(t.closest('#drawerHost [data-scale] button')) setTimeout(cotPass,60); }, true);
+const _e8pd6 = paintDrawer; paintDrawer = function(){ _e8pd6(); try{ cotPass(); }catch(_){} };
+/* l'assistant sait expliquer la cotation, et Argos sait compléter la cartographie */
+const _askLocal3 = askLocal; askLocal = function(q){ const n=norm(q);
+  if(/criticit|cotation|coter|calcul.*(impact|risque)|impact.*(calcul|determin)|comment.*impact/.test(n)) return {text:"Vigie ne devine pas l'impact : c'est vous qui cotez deux notes de 1 à 5, la probabilité (de Rare à Quasi certain) et l'impact (de Mineur à Critique).\nLa criticité est leur produit, de 1 à 25 : 15 à 25 Critique, 10 à 14 Élevé, 5 à 9 Modéré, 1 à 4 Faible.\nLa cotation brute décrit le risque sans contrôle, la résiduelle ce qui reste avec les contrôles ; Vigie affiche la résiduelle quand elle existe.\nUn risque majeur prend la criticité de son risque élémentaire le plus critique.\nPour vous aider, ouvrez une fiche de risque : le bouton « M'aider à coter » pose cinq questions et propose une cotation expliquée.", acts:[{l:"Ouvrir les risques élémentaires", run:()=>{ dockClose(); go("risques"); }}]};
+  return _askLocal3(q); };
+const _arParse3 = arParse; arParse = function(q){ const n=norm(q); if(/(complet|rempli).*(cartographie|risques|activites|taches|consequences)/.test(n)) return {cmd:"cpl"}; if(/harmonis/.test(n)) return {cmd:"hz"}; return _arParse3(q); };
+const _arBuild3 = arBuild; arBuild = function(c){ if(c&&c.cmd==="cpl") return {lib:"Compléter la cartographie", now:()=>{ CPL=null; cplPanel(); }}; if(c&&c.cmd==="hz") return {lib:"Harmoniser les domaines", now:()=>{ HZ=null; hzPanel(); }}; return _arBuild3(c); };
+AR_SUG.splice(1,0,"Complète ma cartographie");
+const _e8pi3 = paletteIndex; paletteIndex = function(){ const o=_e8pi3(); o.unshift({g:"Commandes", t:"Compléter la cartographie", s:"Activités, tâches, causes et conséquences", ic:"risques", run:()=>{ CPL=null; cplPanel(); }}, {g:"Commandes", t:"Harmoniser les domaines", s:"Doublons et libellés en capitales", ic:"risques", run:()=>{ HZ=null; hzPanel(); }}); return o; };
+const _e8r7 = render; render = function(){ _e8r7(); try{ cplBtnPass(); }catch(_){} };
+
+
+/* la mise en page épurée se réapplique à chaque redessin de la page, quel qu'en soit le chemin */
+(function(){ const m=document.getElementById("main"); if(!m || !window.MutationObserver) return; let q=0;
+  new MutationObserver(()=>{ if(q) return; q=requestAnimationFrame(()=>{ q=0; try{ cxPass(); sugBtnPass(); cplBtnPass(); rkdPass(); lexPass(); }catch(_){} }); }).observe(m, {childList:true}); })();
 try{ renderNav(); }catch(_){}
 /* ---------- fin 8.0 ---------- */
 
